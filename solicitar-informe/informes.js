@@ -6,6 +6,7 @@
   const id = clave => document.getElementById(clave);
   const portada = panel.dataset.exploradorInformes === "portada";
   const ruta = "/solicitar-informe/";
+  const pausaEncuesta = 1350;
   const limite = portada ? 2 : 10;
   const formato = new Intl.NumberFormat("es-DO");
   const consulta = id("consulta"), fase = id("fase"), buscador = id("buscador");
@@ -14,6 +15,7 @@
   const tipos = opciones.map(boton => boton.value);
   const lista = id("lista"), estado = id("estado"), mas = id("mas-resultados");
   const solicitud = id("solicitud"), envio = id("envio"), entrega = id("entrega");
+  const encuesta = id("encuesta-solicitud");
   const mensajes = {
     consentimiento_requerido: "Actualiza la página y acepta el texto vigente para solicitar el informe técnico.",
     correo_invalido: "Revisa la dirección de correo.",
@@ -24,7 +26,7 @@
     envio_por_confirmar: "El servicio de correo todavía no ha confirmado el envío. Revisa tu buzón antes de volver a intentarlo."
   };
   let tipo = "", pagina = 1, consentimiento, seleccion, pendiente;
-  let cargando, reloj, ultimoCodigo = "", devolverFoco = false;
+  let cargando, reloj, relojEncuesta, ultimoCodigo = "", devolverFoco = false;
   let resultados = new Map();
 
   function elemento(etiqueta, clase, texto) {
@@ -80,6 +82,7 @@
     if (solicitud && !solicitud.hidden) {
       solicitud.hidden = true;
       envio.reset();
+      limpiarConfirmacion();
     }
     id("explorar-informes").hidden = false;
     seleccion = null;
@@ -97,6 +100,13 @@
     return elemento("span", monto ? "ir-importe" : "", monto || "Sin dato publicado");
   }
 
+  function limpiarConfirmacion() {
+    clearTimeout(relojEncuesta);
+    encuesta?.replaceChildren();
+    delete panel.dataset.informeEnviado;
+    panel.setAttribute("aria-labelledby", "titulo-buscador");
+  }
+
   function abrirSolicitud(item) {
     if (!solicitud || !consentimiento || !item) return;
     seleccion = item;
@@ -104,6 +114,8 @@
     id("explorar-informes").hidden = true;
     resumen.hidden = true;
     solicitud.hidden = false;
+    limpiarConfirmacion();
+    solicitud.prepend(id("cerrar"));
     envio.reset();
     envio.hidden = false;
     id("cerrar").disabled = false;
@@ -119,6 +131,18 @@
     entrega.textContent = "";
     delete entrega.dataset.error;
     id("titulo-solicitud").focus();
+  }
+
+  function mostrarEncuesta(informacion) {
+    const encuestas = window.EncuestasPrivadas;
+    if (!encuesta || !informacion || !encuestas?.informeSolicitado) return;
+    relojEncuesta = setTimeout(() => {
+      if (solicitud.hidden || !panel.hasAttribute("data-informe-enviado")) return;
+      const espacio = elemento("div"), aviso = elemento("p", "ir-opinion-estado");
+      aviso.setAttribute("role", "status");
+      encuesta.replaceChildren(espacio, aviso);
+      encuestas.informeSolicitado(espacio, informacion, texto => { aviso.textContent = texto; });
+    }, pausaEncuesta);
   }
 
   function fila(item) {
@@ -349,18 +373,17 @@
         if (seleccion !== item) return;
         envio.reset();
         envio.hidden = true;
-        id("titulo-solicitud").textContent = "Informe técnico enviado";
-        entrega.textContent = "Enviamos el PDF a " + correo + ". Si no aparece en tu bandeja de entrada, revisa el correo no deseado.";
+        panel.dataset.informeEnviado = "";
+        panel.setAttribute("aria-labelledby", "titulo-solicitud");
+        solicitud.append(id("cerrar"));
+        id("titulo-solicitud").textContent = "Tu informe técnico ha sido enviado a tu correo";
+        entrega.textContent = "Busca el PDF adjunto en tu correo.";
+        mostrarEncuesta(datos.encuesta);
         id("titulo-solicitud").focus();
       } catch (error) {
         if (seleccion !== item) return;
         entrega.dataset.error = "";
         entrega.textContent = Object.values(mensajes).includes(error.message) ? error.message : "No pudimos confirmar el envío. Revisa tu correo antes de intentarlo de nuevo.";
-        if (error.message === mensajes.correo_no_disponible) {
-          const enlace = elemento("a","","Descargar desde mi cuenta Gratis");
-          enlace.href = "/app/#/licitacion/" + encodeURIComponent(item.codigo);
-          entrega.append(document.createElement("br"),enlace);
-        }
       } finally {
         pendiente = null;
         id("enviar").disabled = id("cerrar").disabled = false;

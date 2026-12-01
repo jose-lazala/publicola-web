@@ -10,8 +10,10 @@
   <link rel="canonical" href="https://publicola.com.do/solicitar-informe/">
   <link rel="icon" href="/favicon-v3.ico">
   <link rel="stylesheet" href="/sitio-b.css">
-  <link rel="stylesheet" href="/solicitar-informe/informes.css?v=016686e8e29f">
-  <script defer src="/solicitar-informe/informes.js?v=baceae8ca486"></script>
+  <link rel="stylesheet" href="/app/encuestas-privadas.css?v=20261201f">
+  <link rel="stylesheet" href="/solicitar-informe/informes.css?v=20261201correo">
+  <script defer src="/app/encuestas-privadas.js?v=20261201f"></script>
+  <script defer src="/solicitar-informe/informes.js?v=20261201correo"></script>
   <script defer src="/sitio-b.js"></script>
 </head>
 <body class="ir-pagina">
@@ -112,16 +114,18 @@
 </section>
 <section id="solicitud" aria-labelledby="titulo-solicitud" hidden>
   <button type="button" id="cerrar" class="ir-enlace">← Volver a los resultados</button>
+  <span class="ir-marca-envio" aria-hidden="true">✓</span>
   <h2 id="titulo-solicitud" tabindex="-1">Recibir gratis el informe técnico por correo</h2>
   <div class="ir-elegida"><p id="ref" class="ir-codigo"></p><strong id="objeto"></strong><p id="entidad-elegida"></p></div>
   <form id="envio">
-    <p class="ir-instruccion">Recibirás el mismo PDF que puedes descargar desde la cuenta gratuita de Publicola.</p>
+    <p class="ir-instruccion">Te enviaremos el informe en PDF adjunto a tu correo.</p>
     <label for="correo">Tu correo electrónico</label>
     <input type="email" id="correo" autocomplete="email" maxlength="254" required placeholder="nombre@empresa.com">
     <label class="ir-acepto"><input type="checkbox" id="acepta" required><span id="consentimiento"></span></label>
     <button type="submit" class="b-btn b-primario" id="enviar">Enviarme el informe técnico gratis</button>
   </form>
   <p id="entrega" role="status" aria-live="polite"></p>
+  <div id="encuesta-solicitud"></div>
 </section>
 </section>
   </main>

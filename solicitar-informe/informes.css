@@ -81,6 +81,27 @@
 .ir-panel #entrega { margin-top: 14px; font-size: 15px; line-height: 1.5; color: var(--texto-2); overflow-wrap: anywhere; }
 .ir-panel #entrega:empty { margin: 0; }
 .ir-panel #entrega[data-error] { color: var(--oro-hover); }
+.ir-marca-envio { display: none; }
+.ir-panel[data-informe-enviado] > .ir-cabecera,
+.ir-panel[data-informe-enviado] .ir-elegida { display: none; }
+.ir-panel[data-informe-enviado] #solicitud {
+  padding: clamp(34px, 6vw, 72px) clamp(20px, 4vw, 44px);
+  text-align: center;
+}
+.ir-panel[data-informe-enviado] .ir-marca-envio {
+  display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 20px;
+  border: 1px solid #f4b74061; border-radius: 50%; background: #f4b74018;
+  color: var(--oro-hover); font-size: 27px;
+}
+.ir-panel[data-informe-enviado] #titulo-solicitud {
+  margin: 0 auto 15px; max-width: 26ch; color: var(--oro-hover);
+  font: 750 clamp(29px, 5.3vw, 52px)/1.13 var(--fuente); letter-spacing: -.035em; text-wrap: balance;
+}
+.ir-panel[data-informe-enviado] #entrega { margin-top: 0; color: var(--texto-claro); font-size: clamp(16px, 2.4vw, 19px); }
+.ir-panel[data-informe-enviado] #cerrar { margin-top: 18px; }
+#encuesta-solicitud .encuesta-flotante { background: rgb(4 8 20 / .5); }
+.ir-opinion-estado { margin: 14px 0 0; color: var(--texto-2); font-size: 15px; text-align: center; }
+.ir-opinion-estado:empty { display: none; }
 .ir-panel #buscador > .ir-historico { display: inline-flex; align-items: center; gap: 8px; margin: 7px 0 -6px; min-height: 34px; color: var(--texto-2); font-size: 13px; cursor: pointer; }
 .ir-historico input { appearance: auto; width: 16px; height: 16px; accent-color: var(--azul); }
 .ir-lista-fila { position: relative; }
