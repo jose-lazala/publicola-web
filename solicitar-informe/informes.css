@@ -94,7 +94,7 @@
   color: var(--verde); font-size: 27px;
 }
 .ir-panel[data-informe-enviado] #titulo-solicitud {
-  margin: 0 auto 15px; max-width: 26ch; color: var(--verde);
+  margin: 0 auto 15px; max-width: 26ch; color: var(--blanco);
   font: 750 clamp(29px, 5.3vw, 52px)/1.13 var(--fuente); letter-spacing: -.035em; text-wrap: balance;
 }
 .ir-panel[data-informe-enviado] #entrega { margin-top: 0; color: var(--texto-claro); font-size: clamp(16px, 2.4vw, 19px); }
