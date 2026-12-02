@@ -90,11 +90,11 @@
 }
 .ir-panel[data-informe-enviado] .ir-marca-envio {
   display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 20px;
-  border: 1px solid #f4b74061; border-radius: 50%; background: #f4b74018;
-  color: var(--oro-hover); font-size: 27px;
+  border: 1px solid #4cd69a61; border-radius: 50%; background: #4cd69a18;
+  color: var(--verde); font-size: 27px;
 }
 .ir-panel[data-informe-enviado] #titulo-solicitud {
-  margin: 0 auto 15px; max-width: 26ch; color: var(--oro-hover);
+  margin: 0 auto 15px; max-width: 26ch; color: var(--verde);
   font: 750 clamp(29px, 5.3vw, 52px)/1.13 var(--fuente); letter-spacing: -.035em; text-wrap: balance;
 }
 .ir-panel[data-informe-enviado] #entrega { margin-top: 0; color: var(--texto-claro); font-size: clamp(16px, 2.4vw, 19px); }
