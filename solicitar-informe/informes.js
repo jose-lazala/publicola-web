@@ -9,8 +9,8 @@
   const pausaEncuesta = 1350;
   const limite = portada ? 2 : 10;
   const formato = new Intl.NumberFormat("es-DO");
-  const consulta = id("consulta"), fase = id("fase"), buscador = id("buscador");
-  const historico = id("historico"), resumen = id("resumen-publico");
+  const consulta = id("consulta"), buscador = id("buscador");
+  const resumen = id("resumen-publico");
   const opciones = Array.from(buscador.querySelectorAll("[name=tipo_compra]"));
   const tipos = opciones.map(boton => boton.value);
   const lista = id("lista"), estado = id("estado"), mas = id("mas-resultados");
@@ -42,20 +42,12 @@
     tipo = tipos.includes(params.get("tipo_compra")) ? params.get("tipo_compra") : "";
     const numero = Number(params.get("pagina"));
     pagina = Number.isSafeInteger(numero) && numero >= 1 && numero <= 2147483647 ? numero : 1;
-    if (fase) {
-      fase.value = params.get("fase") || "todas";
-      if (!fase.value) fase.value = "todas";
-      if (fase.value !== "todas") fase.closest("details").open = true;
-    }
-    historico.checked = params.get("etapa") === "todas" || Boolean(fase && !["todas", "abierta"].includes(fase.value));
   }
 
   function urlCompleta(numero = 1, codigo = "", accion = "solicitar") {
     const params = new URLSearchParams();
     if (consulta.value.trim()) params.set("q",consulta.value.trim());
     if (tipo) params.set("tipo_compra",tipo);
-    if (fase && fase.value !== "todas") params.set("fase",fase.value);
-    if (historico.checked) params.set("etapa","todas");
     if (numero > 1) params.set("pagina",String(numero));
     if (codigo) params.set(accion,codigo);
     return ruta + (params.size ? "?" + params : "");
@@ -247,9 +239,8 @@
     }
     if (enfocar) estado.focus({preventScroll:true});
     estado.textContent = "Buscando licitaciones…";
-    const parametros = new URLSearchParams({q, etapa:historico.checked ? "todas" : "abierta", pagina:String(pagina), limite:String(limite)});
+    const parametros = new URLSearchParams({q, etapa:"abierta", pagina:String(pagina), limite:String(limite)});
     if (tipo) parametros.set("tipo_compra",tipo);
-    if (fase && fase.value !== "todas") parametros.set("fase",fase.value);
     try {
       const datos = await pedirLista(parametros,control.signal);
       if (control.signal.aborted) return;
@@ -319,15 +310,7 @@
   });
   id("borrar-consulta").addEventListener("click", () => { consulta.value = ""; aplicar(); consulta.focus(); });
   id("limpiar-filtros").addEventListener("click", () => {
-    consulta.value = ""; tipo = ""; historico.checked = false; if (fase) fase.value = "todas"; aplicar(); consulta.focus();
-  });
-  historico.addEventListener("change", () => {
-    if (!historico.checked && fase && fase.value !== "abierta") fase.value = "todas";
-    aplicar();
-  });
-  fase?.addEventListener("change", () => {
-    if (!["todas","abierta"].includes(fase.value)) historico.checked = true;
-    aplicar();
+    consulta.value = ""; tipo = ""; aplicar(); consulta.focus();
   });
   id("anterior").addEventListener("click", () => aplicar(pagina-1,false,true));
   id("siguiente").addEventListener("click", () => aplicar(pagina+1,false,true));
