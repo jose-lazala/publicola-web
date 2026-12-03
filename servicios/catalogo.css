@@ -1,0 +1,139 @@
+/* Catálogo de Servicios. La cabecera y el pie usan el diseño común del sitio. */
+.pu-catalogo {
+  --pu-papel: #fcfcfe;
+  --pu-texto: #111e38;
+  --pu-sec: #4c5a70;
+  --pu-filete: #d7dfec;
+  --pu-sutil: #eff3fb;
+  --pu-enlace: #194fca;
+  --pu-espacio: clamp(1.65em, 3.8cqw, 2.4em);
+  color-scheme: light;
+  color: var(--pu-texto);
+  background: var(--pu-papel);
+  font: 450 1rem/1.55 var(--fuente);
+}
+.pu-wrap {max-width: 1160px; margin-inline: auto; container-type: inline-size;}
+.pu-pad {padding: clamp(22px, 4.7cqw, 48px) clamp(17px, 4.8cqw, 54px);}
+.pu-catalogo :is(h1, h2, p, ol, ul, dl, dd) {margin: 0;}
+.pu-catalogo h1 {max-width: 24ch; font-size: clamp(2em, 5.6cqw, 3.5em); line-height: 1.06; letter-spacing: -.052em; font-weight: 720; text-wrap: pretty;}
+.pu-catalogo h2 {font-size: 1.24em; line-height: 1.25; letter-spacing: -.025em; font-weight: 690;}
+.pu-catalogo a {color: var(--pu-enlace); text-decoration: underline; text-underline-offset: .16em; overflow-wrap: anywhere;}
+.pu-catalogo :is(a, summary):focus-visible {outline: 3px solid #558cff; outline-offset: 3px;}
+.pu-catalogo .pu-intro {max-width: 67ch; margin-top: .65em; color: var(--pu-sec); font-size: 1.04em; line-height: 1.55;}
+.pu-cover {color: #f4f6fc; background: #08132c;}
+.pu-home {min-height: clamp(380px, 41cqw, 438px);}
+.pu-cover .pu-intro {color: #c3cfe4;}
+.pu-choices {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.7cqw, 18px); margin-top: 1.7em;}
+.pu-choices .pu-choice {
+  display: flex; flex-direction: column; align-items: flex-start; gap: .65em; min-height: 224px;
+  padding: clamp(15px, 2.3cqw, 26px); border: 1px solid #34476b; border-radius: 12px;
+  background: linear-gradient(155deg, #16284b, #0d1933 82%); color: #f7f9fd; text-decoration: none;
+}
+.pu-icon {display: inline-flex; align-items: center; height: 28px; margin-bottom: .28em; color: #a9c3ff;}
+.pu-icon svg {width: 25px; height: 25px;}
+.pu-ctitle {font-size: clamp(1.08em, 2.4cqw, 1.42em); line-height: 1.17; letter-spacing: -.034em; font-weight: 680;}
+.pu-cdesc {color: #c2cde1; font-size: .93em; line-height: 1.45;}
+.pu-caction {display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: .65em; color: #d5e3ff; font-size: .85em; font-weight: 650;}
+.pu-caction b {font-size: 1.3em; line-height: 1; font-weight: 500;}
+.pu-crumb {display: flex; align-items: center; flex-wrap: wrap; gap: .65em; margin: -.45em 0 1.1em; color: var(--pu-sec); font-size: .85em;}
+.pu-crumb a {display: inline-flex; align-items: center; min-height: 40px; font-weight: 600;}
+.pu-catalogo .pu-rows {margin-top: 1.35em; padding: 0; list-style: none; border-top: 1px solid var(--pu-filete);}
+.pu-rows li {margin: 0; padding: 0; list-style: none;}
+.pu-rows .pu-row {display: grid; grid-template-columns: minmax(0, 1fr) 24px; align-items: center; gap: 1em; padding: 1.04em .18em; border-bottom: 1px solid var(--pu-filete); text-decoration: none;}
+.pu-row strong {display: block; color: var(--pu-texto); font-size: 1.08em; font-weight: 680; line-height: 1.35;}
+.pu-row small {display: block; margin-top: .18em; color: var(--pu-sec); font-size: .91em;}
+.pu-glyph {justify-self: end; color: var(--pu-enlace); font-size: 1.25em; line-height: 1;}
+@media (hover: hover) {
+  .pu-choice:hover {background: #1a2e54; border-color: #8aa8eb;}
+  .pu-row:hover {background: var(--pu-sutil);}
+}
+
+/* Fichas, modalidades y listas de entregables. */
+.pu-feature {margin-bottom: var(--pu-espacio);}
+.pu-facts {margin-top: 1.1em; padding: .9em 0; border-block: 1px solid var(--pu-filete);}
+.pu-facts dl {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.2fr); gap: .8em 2em;}
+.pu-facts dt {color: var(--pu-sec); font-size: .81em; font-weight: 650;}
+.pu-facts dd {margin-top: .12em; font-size: 1.14em; font-weight: 650; line-height: 1.4; letter-spacing: -.025em;}
+.pu-facts small, .pu-facts .pu-timing {display: block; margin-top: .25em; color: var(--pu-sec); font-size: .87em; line-height: 1.45; font-weight: 450;}
+.pu-facts dd small {font-size: .763em; letter-spacing: normal;}
+.pu-options, .pu-catalog {width: 100%; border-collapse: collapse; color: var(--pu-texto); text-align: left;}
+.pu-options {font-size: .94em;}
+.pu-options :is(th, td) {padding: .48em .7em .48em 0; text-align: left; vertical-align: top;}
+.pu-options thead th {padding-top: 0; color: var(--pu-sec); font-size: .86em; font-weight: 650;}
+.pu-options tbody tr + tr :is(th, td) {border-top: 1px solid var(--pu-filete);}
+.pu-options tbody th, .pu-options td strong {font-weight: 650;}
+.pu-mainlist {max-width: 75ch; margin-top: var(--pu-espacio); overflow-wrap: anywhere;}
+.pu-mainlist + .pu-mainlist, .pu-inicio-tramite, .pu-faq {padding-top: 1.1em; border-top: 1px solid var(--pu-filete);}
+.pu-mainlist p {margin-top: .5em;}
+.pu-mainlist ol {padding-left: 1.8em; margin-top: .6em;}
+.pu-mainlist li {display: list-item; list-style: decimal; padding: .42em 0 .42em .3em;}
+.pu-mainlist li::marker {color: var(--pu-enlace); font-weight: 680; font-variant-numeric: tabular-nums;}
+.pu-mainlist strong, .pu-extras strong {font-weight: 680;}
+
+/* Los inventarios y las preguntas se pueden abrir con teclado o con el dedo. */
+.pu-extras {margin-top: var(--pu-espacio);}
+.pu-catalogo details {padding: 0; margin: 0;}
+.pu-extras details, details.pu-inventory {border-bottom: 1px solid var(--pu-filete);}
+.pu-extras details:first-child {border-top: 1px solid var(--pu-filete);}
+.pu-catalogo summary {display: flex; align-items: center; justify-content: space-between; gap: 1em; min-height: 44px; padding: .83em 0; list-style: none; cursor: pointer; color: var(--pu-texto); font-weight: 620; line-height: 1.4;}
+.pu-catalogo summary::-webkit-details-marker {display: none;}
+.pu-catalogo summary::after {content: "+"; margin-left: auto; color: var(--pu-enlace); font-size: 1.25em; font-weight: 450; line-height: 1;}
+.pu-catalogo details[open] > summary::after {content: "−";}
+.pu-detailbody {max-width: 75ch; padding: .1em 0 1.1em; color: var(--pu-sec);}
+.pu-detailbody p + p, .pu-detailbody p + :is(ul, ol) {margin-top: .55em;}
+.pu-detailbody :is(ul, ol) {padding-left: 1.4em;}
+.pu-detailbody ul {list-style: disc;}
+.pu-detailbody ol {list-style: decimal;}
+.pu-detailbody li {margin: .28em 0;}
+.pu-detailbody .pu-links {display: flex; flex-wrap: wrap; gap: .35em 1.1em; margin-top: .7em;}
+.pu-links a {display: inline-flex; align-items: center; min-height: 37px;}
+.pu-inventory > summary {color: var(--pu-enlace);}
+.pu-inventory .pu-detailbody {max-width: none;}
+.pu-catalog {margin: .75em 0 .65em; font-size: .93em;}
+.pu-catalog :is(th, td) {padding: .48em .5em; border-bottom: 1px solid var(--pu-filete); vertical-align: top; text-align: left;}
+.pu-catalog th {font-weight: 650;}
+.pu-group th {padding: .55em .5em; background: var(--pu-sutil); font-size: .9em;}
+.pu-catalog td:last-child {width: 26%; color: var(--pu-sec);}
+.pu-note {font-size: .88em;}
+.pu-catalogo .pu-contact {margin-top: var(--pu-espacio);}
+.pu-contact > summary, .pu-catalogo a.pu-whatsapp-directo {display: inline-flex; align-items: center; gap: .8em; min-height: 44px; padding: .65em 1em; border-radius: 7px; background: #254fc5; color: white; text-decoration: none; font-weight: 650;}
+.pu-whatsapp-directo {margin-top: .8em;}
+.pu-contact > summary::after {content: "→"; font-size: 1em; color: white;}
+.pu-contact[open] > summary::after {color: white;}
+.pu-contact .pu-detailbody {padding-top: .8em;}
+.pu-extras > section + section {margin-top: var(--pu-espacio);}
+.pu-extras > .pu-faq + section {border-top: 0; padding-top: 0;}
+.pu-inicio-tramite p {max-width: 75ch; margin-top: .55em;}
+.pu-faq > h2 {margin-bottom: .65em;}
+.pu-faq .pu-detailbody {overflow-wrap: anywhere;}
+.pu-foot {border-top: 1px solid var(--pu-filete); color: var(--pu-sec); font-size: .84em;}
+.pu-foot p {padding: 13px clamp(17px, 4.8cqw, 54px);}
+
+@container (min-width: 446px) {
+  .pu-options {table-layout: fixed;}
+  .pu-options thead th:first-child {width: 52%;}
+}
+@container (max-width: 620px) {
+  .pu-home {min-height: auto;}
+  .pu-choices {grid-template-columns: 1fr; gap: 9px; margin-top: 1.15em;}
+  .pu-choices .pu-choice {display: grid; grid-template-columns: 24px minmax(0, 1fr) 16px; align-items: start; gap: .28em 12px; min-height: 0; padding: 15px;}
+  .pu-icon {grid-column: 1; grid-row: 1/3; height: 24px; margin: 0;}
+  .pu-icon svg {width: 21px; height: 21px;}
+  .pu-ctitle, .pu-cdesc {grid-column: 2;}
+  .pu-caction {grid-column: 3; grid-row: 1/3; align-self: center; margin: 0; padding: 0;}
+  .pu-caction span {display: none;}
+  .pu-facts dl {gap: .65em 1em;}
+  .pu-catalogo h1 {max-width: none;}
+}
+@container (max-width: 445px) {
+  .pu-facts dl {grid-template-columns: 1fr;}
+  .pu-options, .pu-options tbody {display: block; width: 100%;}
+  .pu-options {font-size: .9em;}
+  .pu-options thead {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;}
+  .pu-options tbody tr {display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: .45em .65em; padding: .3em 0 .65em;}
+  .pu-options tbody tr + tr {padding-top: .7em; border-top: 1px solid var(--pu-filete);}
+  .pu-options tbody tr > :first-child {grid-column: 1/-1; width: auto; font-size: 1.08em;}
+  .pu-options tbody :is(th, td), .pu-options tbody tr + tr :is(th, td) {border: 0; padding: 0;}
+  .pu-options tbody small {margin-top: .12em;}
+  .pu-options td[data-label]::before {display: block; content: attr(data-label); font-size: .9em; color: var(--pu-sec);}
+}
