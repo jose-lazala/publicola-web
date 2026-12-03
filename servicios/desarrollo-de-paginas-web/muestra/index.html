@@ -6,6 +6,11 @@
   <title>Crea una muestra de tu página web — Publicola</title>
   <meta name="description" content="Diseña una muestra navegable con el nombre, la actividad y los colores de tu empresa.">
   <link rel="canonical" href="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">
+  <script>
+    if (window.location.protocol === "file:") {
+      window.location.replace(document.querySelector('link[rel="canonical"]').href);
+    }
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Publicola">
   <meta property="og:title" content="Crea una muestra de tu página web — Publicola">
@@ -18,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/marca/icono-64-v3.png">
   <link rel="apple-touch-icon" href="/marca/icono-180-v3.png">
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/sitio-b.css?v=20261115a">
+  <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
   <link rel="stylesheet" href="./muestra.css?v=2">
   <script type="module" src="./muestra.js?v=2"></script>
 </head>
@@ -26,7 +31,7 @@
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
 <header class="b-cabecera b-cabecera-sitio">
   <div class="b-wrap b-cabecera-interior">
-    <a class="b-logo" href="/" aria-label="Publicola, ir al inicio"><img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168"></a>
+    <a class="b-logo" href="/" aria-label="Publicola, ir al inicio"><img src="../../../marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168"></a>
     <nav class="b-nav" aria-label="Principal">
         <a href="/">Inicio</a>
         <a href="/plataforma/">Plataforma</a>
@@ -56,7 +61,7 @@
   </nav>
 </header>
 <main id="contenido"><div id="muestra-web-publicola" lang="es-DO">
-  <noscript><p>Activa JavaScript en tu navegador para generar tu muestra.</p></noscript>
+  <noscript><p>Activa JavaScript para generar tu muestra. <a href="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">Abrir el formulario en Publicola</a></p></noscript>
   <section class="pw-sheet" data-view="formulario" aria-labelledby="pw-form-title">
     <a class="pw-back" href="../">Volver a Desarrollo de páginas web</a>
     <h1 id="pw-form-title">Crea una muestra de tu web</h1>
@@ -193,7 +198,7 @@
   <div class="b-wrap b-pie-interior">
     <div class="b-pie-columnas">
       <div class="b-pie-marca">
-        <img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168" loading="lazy">
+        <img src="../../../marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168" loading="lazy">
         <p>Compras públicas. Análisis profundo, respuestas sencillas.</p>
       </div>
       <div class="b-pie-col">
