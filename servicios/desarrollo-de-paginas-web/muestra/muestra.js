@@ -1,5 +1,6 @@
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js";
 import {crearBuscador, indexar} from "./buscador.js";
+import {conectarEnvio} from "./envio-muestra.js";
 
 const root = document.getElementById("muestra-web-publicola");
 const q = selector => root.querySelector(selector);
@@ -14,6 +15,7 @@ let actividadPropia = "";
 let miPerfil = null;
 let pagina = "inicio";
 let paginaAlGenerar = "inicio";
+let sinFotoCompartida = false;
 
 for (const [clave, nombre] of [["grafito","Grafito y ámbar"],["arcilla","Arcilla y lino"]]) {
   fields.paleta.add(new Option(nombre,clave),fields.paleta.querySelector('[value="propia"]'));
@@ -111,7 +113,7 @@ q("[data-sample-chat]").addEventListener("click",() => {
 });
 function aplicarPortada() {
   const clave = sectores[actividad]?.foto;
-  const imagen = clave && !portadasNoDisponibles.has(clave) && fotos[clave];
+  const imagen = clave && !sinFotoCompartida && !portadasNoDisponibles.has(clave) && fotos[clave];
   q(".pw-cover").hidden = !imagen;
   q("[data-form-banner]").hidden = !imagen;
   q(".pw-hero").classList.toggle("pw-has-cover",Boolean(imagen));
@@ -168,7 +170,6 @@ function aplicarIdentidad() {
   llenar("[data-custom-summary]",catalogo ? "Añadir mis líneas de productos" : "Añadir mis servicios");
   llenar("[data-custom-label]",catalogo ? "Hasta tres líneas de productos, una por renglón" : "Hasta tres servicios, uno por línea");
   all("[data-quote='']").forEach(b => {b.textContent = datos.sector.cotizar;});
-  q("[data-hire]").href = "https://wa.me/18297856028?text=" + encodeURIComponent("Me interesa una página web como esta para " + datos.nombre + ".");
   const propios = listaPropia().slice(0,3);
   const listado = new Intl.ListFormat("es").format(propios);
   const presentacion = propios.length
@@ -388,13 +389,35 @@ root.addEventListener("click",e=>{
     recordarVista("muestra");
   }
 });
+const leerPdf = conectarEnvio(root, () => ({
+  ...perfil(), sinFoto:Boolean(sectores[actividad]?.foto && q(".pw-cover").hidden)
+}), datos => {
+  sinFotoCompartida = datos.sinFoto;
+  cargarPerfil(datos);
+  dibujarServicios(aplicarIdentidad());
+});
+function mostrarPdfCompartido() {
+  if (!location.hash.startsWith("#pdf=")) return false;
+  mostrarVista("pdf", false);
+  leerPdf(location.hash.slice(5));
+  return true;
+}
 window.addEventListener("popstate",()=>{
+  if (mostrarPdfCompartido()) return;
+  if (!q('[data-view="pdf"]').hidden) {
+    // Regresar desde un enlace recibido restaura el formulario y su historial habitual.
+    sinFotoCompartida = false;
+    if (miPerfil) cargarPerfil(miPerfil);
+    dibujarServicios(aplicarIdentidad());
+  }
   const destino = location.hash.slice(1);
   if (miPerfil && ["inicio","servicios","contacto"].includes(destino)) {
     paginaDeMuestra(destino,undefined,false);
     mostrarVista("muestra",true);
   } else mostrarVista("formulario",true);
 });
-if (location.hash) history.replaceState(null,"",location.pathname+location.search);
-dibujarServicios(aplicarIdentidad());
-validar();
+if (!mostrarPdfCompartido()) {
+  if (location.hash) history.replaceState(null,"",location.pathname+location.search);
+  dibujarServicios(aplicarIdentidad());
+  validar();
+}

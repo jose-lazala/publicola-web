@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">
   <script>
     if (window.location.protocol === "file:") {
-      window.location.replace(document.querySelector('link[rel="canonical"]').href);
+      window.location.replace(document.querySelector('link[rel="canonical"]').href + window.location.hash);
     }
   </script>
   <meta property="og:type" content="website">
@@ -24,8 +24,8 @@
   <link rel="apple-touch-icon" href="/marca/icono-180-v3.png">
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
-  <link rel="stylesheet" href="./muestra.css?v=2">
-  <script type="module" src="./muestra.js?v=2"></script>
+  <link rel="stylesheet" href="./muestra.css?v=3">
+  <script type="module" src="./muestra.js?v=3"></script>
 </head>
 <body class="b-sitio">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -120,7 +120,7 @@
           <span class="pw-sr" role="status" aria-live="polite"></span>
         </div>
         <span id="pw-example-ayuda" class="pw-pista-rapida">Escribe para buscar tu actividad.</span></div>
-      <div><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><a class="pw-hire" data-hire href="https://wa.me/18297856028" target="_blank" rel="noopener">Quiero una web así</a><a class="pw-back" href="../">Ver planes</a></div>
+      <div><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><button class="pw-hire" data-hire type="button" aria-haspopup="dialog">Quiero una web así</button><a class="pw-back" href="../">Ver planes</a></div>
     </div>
     <div class="pw-site" aria-label="Diseño de la página de muestra">
       <header class="pw-site-head">
@@ -191,6 +191,27 @@
       </section>
       <footer class="pw-site-foot"><span data-company>Tu empresa</span><button type="button" data-page="contacto">Contacto</button></footer>
     </div>
+  </section>
+  <dialog class="pw-envio" aria-labelledby="pw-envio-titulo">
+    <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
+    <h2 id="pw-envio-titulo">Envía tu diseño a Publicola</h2>
+    <p class="pw-envio-nombre" data-pdf-nombre></p>
+    <p role="status" data-pdf-estado></p>
+    <div class="pw-pdf-acciones">
+      <button type="button" class="pw-button pw-action-solid" data-compartir-archivo hidden>Compartir archivo PDF</button>
+      <a class="pw-button pw-action-outline" data-enviar-enlace target="_blank" rel="noopener">Enviar enlace al PDF por WhatsApp</a>
+      <a class="pw-back" data-descargar-envio hidden>Descargar PDF</a>
+    </div>
+  </dialog>
+  <section data-view="pdf" class="pw-sheet pw-lector" hidden aria-labelledby="pw-lector-titulo">
+    <h1 id="pw-lector-titulo">Diseño web en PDF</h1>
+    <p role="status" data-lector-estado></p>
+    <div class="pw-pdf-acciones">
+      <a class="pw-button pw-action-solid" data-descargar-lector hidden>Descargar PDF</a>
+      <a class="pw-back" data-abrir-pdf target="_blank" rel="noopener" hidden>Abrir PDF</a>
+      <button type="button" data-reintentar class="pw-button pw-action-outline" hidden>Volver a intentar</button>
+    </div>
+    <iframe title="Vista del diseño web en PDF" data-visor-pdf hidden></iframe>
   </section>
   <p class="pw-sr" role="status" aria-live="polite" data-status></p>
 </div></main>
