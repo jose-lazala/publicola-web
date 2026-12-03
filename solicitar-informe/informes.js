@@ -352,6 +352,17 @@
           headers:{"Content-Type":"application/json"}, body:JSON.stringify({codigo:item.codigo, correo,
             acepta_publicidad:id("acepta").checked, version_consentimiento:consentimiento.version})});
         const datos = await res.json();
+        if (res.status === 202 && datos.estado === "en_preparacion") {
+          if (seleccion !== item) return;
+          envio.reset();
+          envio.hidden = true;
+          panel.setAttribute("aria-labelledby", "titulo-solicitud");
+          solicitud.append(id("cerrar"));
+          id("titulo-solicitud").textContent = "Estamos preparando tu informe técnico";
+          entrega.textContent = "Publicola está leyendo el pliego y sus anexos. Recibirás el PDF en tu correo cuando esté listo.";
+          id("titulo-solicitud").focus();
+          return;
+        }
         if (!res.ok || datos.estado !== "enviado") throw new Error(mensajes[datos.error || datos.detail] || "");
         if (seleccion !== item) return;
         envio.reset();
