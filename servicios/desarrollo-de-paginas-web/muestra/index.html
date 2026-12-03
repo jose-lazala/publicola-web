@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crea una muestra de tu página web — Publicola</title>
+  <meta name="description" content="Diseña una muestra navegable con el nombre, la actividad y los colores de tu empresa.">
+  <link rel="canonical" href="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Publicola">
+  <meta property="og:title" content="Crea una muestra de tu página web — Publicola">
+  <meta property="og:description" content="Diseña una muestra navegable con el nombre, la actividad y los colores de tu empresa.">
+  <meta property="og:url" content="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">
+  <meta property="og:image" content="https://publicola.com.do/marca/og-image-v4.jpg">
+  <meta name="theme-color" content="#050b1e">
+  <link rel="icon" href="/favicon-v3.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/marca/icono-32-v3.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/marca/icono-64-v3.png">
+  <link rel="apple-touch-icon" href="/marca/icono-180-v3.png">
+  <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/sitio-b.css?v=20261115a">
+<link rel="stylesheet" href="./muestra.css">
+  <script type="module" src="./muestra.js"></script>
+</head>
+<body class="b-sitio">
+<a class="b-salto" href="#contenido">Saltar al contenido</a>
+<header class="b-cabecera b-cabecera-sitio">
+  <div class="b-wrap b-cabecera-interior">
+    <a class="b-logo" href="/" aria-label="Publicola, ir al inicio"><img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168"></a>
+    <nav class="b-nav" aria-label="Principal">
+        <a href="/">Inicio</a>
+        <a href="/plataforma/">Plataforma</a>
+        <a href="/planes/">Planes</a>
+        <a href="/servicios/" aria-current="page">Servicios</a>
+        <a href="/recursos/">Recursos</a>
+        <a href="/contacto/">Contacto</a>
+    </nav>
+    <div class="b-acciones">
+      <a class="b-btn b-fantasma" href="/app/?acceso=entrar"><span class="b-entrar-largo">Iniciar sesión</span><span class="b-entrar-corto">Entrar</span></a>
+      <a class="b-btn b-primario" href="/app/?acceso=crear">Crear mi cuenta gratis</a>
+      <button class="b-menu" type="button" aria-expanded="false" aria-controls="b-menu-movil">
+        <span class="b-sr">Menú</span>
+        <svg class="b-abrir-icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="b-cerrar-icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="b-nav-movil" id="b-menu-movil" aria-label="Principal en el celular">
+        <a href="/">Inicio</a>
+        <a href="/plataforma/">Plataforma</a>
+        <a href="/planes/">Planes</a>
+        <a href="/servicios/" aria-current="page">Servicios</a>
+        <a href="/recursos/">Recursos</a>
+        <a href="/contacto/">Contacto</a>
+    <a class="b-btn b-primario" href="/app/?acceso=crear">Crear mi cuenta gratis</a>
+  </nav>
+</header>
+<main id="contenido"><div id="muestra-web-publicola" lang="es-DO">
+  <noscript><p>Activa JavaScript en tu navegador para generar tu muestra.</p></noscript>
+  <section class="pw-sheet" data-view="formulario" aria-labelledby="pw-form-title">
+    <a class="pw-back" href="../">Volver a Desarrollo de páginas web</a>
+    <h1 id="pw-form-title">Crea una muestra de tu web</h1>
+    <p class="pw-lead">Elige una actividad y los colores de tu empresa. Podrás recorrer tu página de muestra y probar su sección de contacto.</p>
+    <div class="pw-compose">
+      <form id="pw-config" method="dialog">
+        <label for="pw-name">Nombre que quieres en la página</label>
+        <input id="pw-name" name="nombre" required maxlength="60" placeholder="Nombre de tu empresa" autocomplete="off">
+        <label for="pw-sector">Actividad de tu empresa</label>
+        <div class="pw-busca" data-buscador="pw-sector">
+          <input id="pw-sector" type="text" role="combobox" aria-expanded="false" aria-controls="pw-sector-opciones" aria-autocomplete="list" aria-describedby="pw-sector-ayuda" autocomplete="off" spellcheck="false" maxlength="70" placeholder="Escribe para buscar tu actividad" required>
+          <button class="pw-desplegar" type="button" tabindex="-1" aria-label="Mostrar actividades" aria-controls="pw-sector-opciones"><span aria-hidden="true"></span></button>
+          <ul id="pw-sector-opciones" class="pw-resultados" role="listbox" aria-label="Actividades" hidden></ul>
+          <span class="pw-sr" role="status" aria-live="polite"></span>
+        </div>
+        <span id="pw-sector-ayuda" class="pw-ayuda">Busca por nombre o por lo que haces. También puedes escribir tu propia actividad.</span>
+        <label for="pw-palette">Colores de tu marca</label>
+        <select id="pw-palette" name="paleta"><option value="marino" selected>Azul marino y celeste</option><option value="petroleo">Azul petróleo y arena</option><option value="bosque">Verde bosque y salvia</option><option value="vino">Vino y rosa</option><option value="propia">Elegir mis colores</option></select>
+        <div id="pw-colors" class="pw-colors" hidden>
+          <label>Color principal <input type="color" id="pw-primary" value="#13475a" name="principal"></label>
+          <label>Color de acento <input type="color" id="pw-accent" value="#efd59e" name="acento"></label>
+        </div>
+        <div id="pw-cover-options">
+          <label for="pw-cover">Foto de portada</label>
+          <select id="pw-cover" name="portada"><option value="actividad">Foto de la actividad</option><option value="ninguna">Sin foto</option></select>
+        </div>
+        <details class="pw-optional" id="pw-own-services">
+          <summary><b data-custom-summary>Añadir mis líneas de productos</b> <span>(opcional)</span></summary>
+          <label for="pw-services" data-custom-label>Hasta tres líneas de productos, una por renglón</label>
+          <textarea id="pw-services" name="servicios" rows="3" maxlength="180"></textarea>
+        </details>
+        <details class="pw-optional" id="pw-contact-settings">
+          <summary>Datos de contacto <span>(opcional)</span></summary>
+          <div class="pw-contact-edit-grid">
+            <label for="pw-address">Dirección<input id="pw-address" name="direccion" type="text" maxlength="180" autocomplete="off" placeholder="Calle del Comercio 24, Santo Domingo, República Dominicana"></label>
+            <label for="pw-phone">Teléfono<input id="pw-phone" name="telefono" type="tel" maxlength="45" autocomplete="off" placeholder="(809) 555-0100"></label>
+          </div>
+        </details>
+        <button class="pw-button pw-action-solid" type="submit">Generar mi página de muestra</button>
+      </form>
+      <aside class="pw-swatch" aria-label="Vista del nombre y los colores elegidos">
+        <div class="pw-swatch-top"><span class="pw-monogram" data-initials>TE</span><span data-company>Tu empresa</span></div>
+        <div class="pw-swatch-photo" data-form-banner hidden><img data-form-cover class="pw-form-cover" width="660" height="440" alt=""><span data-company class="pw-swatch-company">Tu empresa</span></div>
+        <div class="pw-swatch-art">
+          <span class="pw-swatch-activity" data-sector-label>Tu actividad</span>
+          <p class="pw-swatch-title" data-hero>Tu empresa</p>
+          <div class="pw-tone-strip" aria-hidden="true"><span></span><span></span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section data-view="muestra" class="pw-generated" hidden aria-label="Página web de muestra">
+    <div class="pw-tools">
+      <div class="pw-selector-negocio"><label for="pw-example" class="pw-preview-label">Ver negocio</label>
+        <div class="pw-busca" data-buscador="pw-example">
+          <input id="pw-example" type="text" role="combobox" aria-expanded="false" aria-controls="pw-example-opciones" aria-autocomplete="list" aria-describedby="pw-example-ayuda" autocomplete="off" spellcheck="false" maxlength="70" placeholder="Busca una actividad">
+          <button class="pw-desplegar" type="button" tabindex="-1" aria-label="Mostrar actividades" aria-controls="pw-example-opciones"><span aria-hidden="true"></span></button>
+          <ul id="pw-example-opciones" class="pw-resultados" role="listbox" aria-label="Actividades" hidden></ul>
+          <span class="pw-sr" role="status" aria-live="polite"></span>
+        </div>
+        <span id="pw-example-ayuda" class="pw-pista-rapida">Escribe para buscar tu actividad.</span></div>
+      <div><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><a class="pw-hire" data-hire href="https://wa.me/18297856028" target="_blank" rel="noopener">Quiero una web así</a><a class="pw-back" href="../">Ver planes</a></div>
+    </div>
+    <div class="pw-site" aria-label="Diseño de la página de muestra">
+      <header class="pw-site-head">
+        <button type="button" class="pw-wordmark" data-page="inicio"><span class="pw-monogram" data-initials>TE</span><span data-company>Tu empresa</span></button>
+        <nav class="pw-site-nav" aria-label="Navegación de la página de muestra">
+          <button type="button" data-page="inicio" aria-current="page">Inicio</button>
+          <button type="button" data-page="servicios" data-offer-name>Catálogo</button>
+          <button type="button" data-page="contacto">Contacto</button>
+        </nav>
+      </header>
+      <section data-site-view="inicio" aria-labelledby="pw-hero">
+        <div class="pw-hero">
+          <figure class="pw-cover" hidden>
+            <img data-page-cover width="1000" height="667" alt="">
+            <figcaption class="pw-cover-heading"><h1 data-company id="pw-banner-name">Tu empresa</h1></figcaption>
+          </figure>
+          <div class="pw-hero-story">
+            <p class="pw-activity" data-sector-label>Tu actividad</p>
+            <h2 id="pw-hero" class="pw-display" data-hero>Tu empresa</h2>
+            <div class="pw-hero-details">
+              <p class="pw-hero-copy" data-intro></p>
+              <div class="pw-story-links"><button type="button" class="pw-site-cta pw-story-cta" data-quote="">Cotizar mi pedido</button><button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver el catálogo</span> <span aria-hidden="true">→</span></button></div>
+            </div>
+          </div>
+          <div class="pw-request" aria-labelledby="pw-request-title">
+              <h3 id="pw-request-title" data-request-title>Pide una cotización</h3>
+              <div class="pw-request-field"><label for="pw-hero-interest" data-interest-prompt>¿Qué productos buscas?</label><select id="pw-hero-interest"></select></div>
+              <button type="button" class="pw-site-cta" data-quote-choice><span data-request-action>Cotizar mi pedido</span><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="pw-featured"><div class="pw-featured-heading"><h3 data-services-heading>Líneas de productos</h3></div><div class="pw-hero-list" data-home-services></div></div>
+        <div class="pw-close-sale"><div><h3 data-invite>Hablemos de tu pedido.</h3><p data-intake></p></div><button type="button" class="pw-site-cta" data-quote="">Cotizar mi pedido</button>
+        </div>
+      </section>
+      <section data-site-view="servicios" class="pw-inside" aria-labelledby="pw-services-title" hidden>
+        <p class="pw-activity" data-company>Tu empresa</p>
+        <h2 class="pw-display" id="pw-services-title" data-offer-name>Catálogo</h2>
+        <p data-services-intro class="pw-services-intro"></p>
+        <div class="pw-service-list" data-service-list></div>
+        <div data-catalog-request></div>
+        <button type="button" class="pw-site-cta" data-catalog-cta data-quote="">Solicitar una cotización</button>
+      </section>
+      <section data-site-view="contacto" class="pw-inside" aria-labelledby="pw-contact-title" hidden>
+        <div class="pw-contact-layout"><div class="pw-contact-story">
+          <p class="pw-activity" data-company>Tu empresa</p>
+          <h2 class="pw-display" id="pw-contact-title">Contacto</h2>
+          <p class="pw-contact-example" data-example-contact>Datos de ejemplo</p>
+          <address class="pw-business-address">
+            <dl><div class="pw-contact-row" data-contacto="direccion"><dt>Dirección</dt><dd data-address-value></dd></div>
+            <div class="pw-contact-row" data-contacto="telefono"><dt>Teléfono</dt><dd data-phone-value></dd></div></dl>
+          </address>
+          <div class="pw-contact-chat"><a class="pw-site-cta" data-business-chat target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a><button class="pw-site-cta" type="button" data-sample-chat>Escribir por WhatsApp</button></div>
+          <p class="pw-chat-status" role="status" data-chat-status hidden></p>
+        </div>
+        <form class="pw-contact-form" id="pw-demo-contact" method="dialog">
+          <h3>Escríbenos por correo</h3>
+          <p class="pw-contact-intro" data-intake></p>
+          <label for="pw-interest" data-interest-label>Línea de productos</label>
+          <select id="pw-interest"></select>
+          <label for="pw-reply">Correo o WhatsApp</label>
+          <input type="text" id="pw-reply" maxlength="90" autocomplete="off" placeholder="Puedes usar un dato de ejemplo">
+          <label for="pw-inquiry">Tu consulta</label>
+          <textarea id="pw-inquiry" rows="3" required maxlength="400" placeholder="Me interesa saber más sobre…"></textarea>
+          <div class="pw-contact-bottom"><button type="submit" class="pw-site-cta" data-demo-action>Probar solicitud de cotización</button><span>El mensaje de prueba se queda en esta muestra.</span></div>
+        </form>
+        </div>
+        <p class="pw-demo-status" role="status" hidden>Prueba completada. En tu web publicada, la consulta llegaría al correo de tu empresa.</p>
+      </section>
+      <footer class="pw-site-foot"><span data-company>Tu empresa</span><button type="button" data-page="contacto">Contacto</button></footer>
+    </div>
+  </section>
+  <p class="pw-sr" role="status" aria-live="polite" data-status></p>
+</div></main>
+<footer class="b-pie">
+  <div class="b-wrap b-pie-interior">
+    <div class="b-pie-columnas">
+      <div class="b-pie-marca">
+        <img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168" loading="lazy">
+        <p>Compras públicas. Análisis profundo, respuestas sencillas.</p>
+      </div>
+      <div class="b-pie-col">
+        <h2 id="pie-plataforma">Plataforma</h2>
+        <nav aria-labelledby="pie-plataforma"><a href="/app/#/oportunidades">Explorador</a><a href="/expedientes/" data-solo-con-expediente hidden>Expediente público</a><a href="/app/#/inteligencia/instituciones">Instituciones</a><a href="/planes/">Planes</a></nav>
+      </div>
+      <div class="b-pie-col">
+        <h2 id="pie-publicola">Publicola</h2>
+        <nav aria-labelledby="pie-publicola"><a href="/servicios/">Servicios</a><a href="/recursos/">Recursos</a><a href="/contacto/">Contacto</a><a href="/fuentes/">Fuentes y metodología</a></nav>
+      </div>
+      <div class="b-pie-col">
+        <h2 id="pie-legal">Legal</h2>
+        <nav aria-labelledby="pie-legal"><a href="/legal/">Términos de uso y condiciones</a><a href="/privacidad/">Privacidad</a></nav>
+      </div>
+      <div class="b-pie-col b-pie-col-ancha">
+        <h2 id="pie-contacto">Contacto</h2>
+        <nav aria-labelledby="pie-contacto"><a href="mailto:info@publicola.com.do">info@publicola.com.do</a><a href="https://linkedin.com/company/publicolasrl" rel="noopener">LinkedIn</a><a href="https://instagram.com/publicolard" rel="noopener">Instagram · @publicolard</a></nav>
+        <address class="b-pie-direccion">Av. Abraham Lincoln no. 1003, Torre Profesional Biltmore I, Suite 301, Piantini, Santo Domingo</address>
+      </div>
+    </div>
+    <div class="b-pie-legal">
+      <p>Publicola es una plataforma privada independiente. No está afiliada, patrocinada ni respaldada por la Dirección General de Contrataciones Públicas.</p>
+      <p>Datos de fuentes oficiales · <a href="/fuentes/">Fuentes y metodología</a></p>
+    </div>
+  </div>
+</footer>
+<script src="/sitio-b.js?v=20261117facebook" defer></script>
+</body>
+</html>
