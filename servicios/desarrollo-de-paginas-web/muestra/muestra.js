@@ -15,7 +15,6 @@ let miPerfil = null;
 let pagina = "inicio";
 let paginaAlGenerar = "inicio";
 
-for (const [clave, imagen] of Object.entries(fotos)) fields.portada.add(new Option(imagen.nombre,clave));
 for (const [clave, nombre] of [["grafito","Grafito y ámbar"],["arcilla","Arcilla y lino"]]) {
   fields.paleta.add(new Option(nombre,clave),fields.paleta.querySelector('[value="propia"]'));
 }
@@ -111,13 +110,8 @@ q("[data-sample-chat]").addEventListener("click",() => {
   estadoChat.hidden = false;
 });
 function aplicarPortada() {
-  const sugerida = sectores[actividad]?.foto;
-  const admiteFoto = Boolean(sugerida && valido(fotos,sugerida));
-  q("#pw-cover-options").hidden = !admiteFoto;
-  fields.portada.disabled = !admiteFoto;
-  if (!admiteFoto && fields.portada.value !== "ninguna") fields.portada.value = "actividad";
-  const clave = fields.portada.value === "actividad" ? sugerida : fields.portada.value;
-  const imagen = admiteFoto && !portadasNoDisponibles.has(clave) && fotos[clave];
+  const clave = sectores[actividad]?.foto;
+  const imagen = clave && !portadasNoDisponibles.has(clave) && fotos[clave];
   q(".pw-cover").hidden = !imagen;
   q("[data-form-banner]").hidden = !imagen;
   q(".pw-hero").classList.toggle("pw-has-cover",Boolean(imagen));
@@ -232,7 +226,7 @@ function dibujarServicios(datos) {
 }
 function perfil() {
   return {nombre:fields.nombre.value,sector:actividad,otra:actividadPropia,
-    paleta:fields.paleta.value,principal:fields.principal.value,acento:fields.acento.value,servicios:fields.servicios.value,portada:fields.portada.value,contacto:leerContacto()};
+    paleta:fields.paleta.value,principal:fields.principal.value,acento:fields.acento.value,servicios:fields.servicios.value,contacto:leerContacto()};
 }
 
 const opciones = indexar(Object.entries(sectores).filter(([id])=>id !== "otra").map(([key,ficha])=>({
@@ -242,10 +236,8 @@ const porClave = new Map(opciones.map(item=>[item.key,item]));
 const buscadorFormulario = crearBuscador(q('[data-buscador="pw-sector"]'), {
   opciones:()=>opciones,
   alElegir(item) {
-    const siguiente = item.key || "otra";
-    if (siguiente !== actividad) fields.portada.value = "actividad";
-    actividad = siguiente;
-    actividadPropia = siguiente === "otra" ? item.label : "";
+    actividad = item.key || "otra";
+    actividadPropia = actividad === "otra" ? item.label : "";
     aplicarIdentidad();
     validar();
   },
@@ -273,7 +265,7 @@ const buscadorMuestra = crearBuscador(q('[data-buscador="pw-example"]'), {
       opcionActual = actividadDeMiPagina();
     } else if (item.key === "otra") {
       const base = miPerfil || {nombre:item.label,paleta:"petroleo"};
-      cargarPerfil({...base,sector:"otra",otra:item.label,servicios:"",portada:"ninguna"});
+      cargarPerfil({...base,sector:"otra",otra:item.label,servicios:""});
       opcionActual = item;
     } else {
       const ejemplo = sectores[item.key];
@@ -298,7 +290,6 @@ function cargarPerfil(d) {
   fields.servicios.value = limitar(d.servicios,180);
   fields.principal.value = color(d.principal,"#13475a");
   fields.acento.value = color(d.acento,"#efd59e");
-  fields.portada.value = d.portada === "ninguna" || valido(fotos,d.portada) ? d.portada : "actividad";
   cargarContacto(d.contacto);
   sincronizarActividad();
 }

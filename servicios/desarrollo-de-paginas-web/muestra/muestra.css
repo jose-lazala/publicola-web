@@ -164,7 +164,6 @@
   #muestra-web-publicola [data-catalog-request] .pw-request h3 {margin:0;font-size:clamp(1.2em,2.65cqw,1.75em);}
   #muestra-web-publicola [data-catalog-request] .pw-request .pw-site-cta {margin:0;align-self:end;}
 }
-#muestra-web-publicola #pw-cover-options {margin-top:.88em;}
 #muestra-web-publicola .pw-contact-edit-grid {display:grid;gap:.8em;padding:.55em 0 1em;}
 #muestra-web-publicola .pw-contact-edit-grid label {min-width:0;margin:0;}
 #muestra-web-publicola .pw-contact-edit-grid input {margin-top:.3em;font-weight:450;}
