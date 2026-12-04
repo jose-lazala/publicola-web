@@ -1,0 +1,173 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Publi · Conversación de muestra</title><link rel="icon" href="/marca/icono-32-v3.png"><link rel="stylesheet" href="muestra.css"></head><body class="app-body"><div id="aplicacion" class="aplicacion"><header class="cabecera">
+    <div class="cabecera-izquierda">
+      <button id="abrir-menu" class="boton-icono icon-control app-menu-toggle" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú de navegación">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <!-- La marca es el enlace a casa (el Explorador, OWNER-QA-M7 F1): el símbolo oficial y el nombre escrito,
+           como en la vitrina. Nunca un ícono suelto. -->
+      <a class="cabecera-marca" href="https://publicola.com.do/app/#/oportunidades" aria-label="Publicola — ir al Explorador">
+        <!-- Marca nueva (Owner, 2-nov-2026): el logo horizontal completo ya trae la palabra «Publicola»; no se repite. -->
+        <img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168">
+      </a>
+    </div>
+
+    <!-- Diseño B: buscador global. Lleva al Explorador con lo escrito; «/» lo enfoca (app.js, conectarBuscadorGlobalB). -->
+    <form id="buscador-global" class="buscador-global" role="search" data-listo="1">
+      <label class="etiqueta-oculta" for="buscador-global-campo">Buscar licitaciones</label>
+      <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+      <input id="buscador-global-campo" type="search" autocomplete="off" placeholder="Buscar por licitación, código, producto, servicio, institución…">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+
+    <div class="cabecera-derecha">
+      <!-- Con la sesión abierta, la portada (/) devuelve a /app/; /?publico es la entrada pública prevista que la muestra
+           igual (recorrido del Owner, 2-nov-2026). -->
+      <a class="app-home-link" href="/?publico">Ver la portada<span class="flecha-fuera" aria-hidden="true"></span></a>
+      <label class="etiqueta-oculta" for="selector-organizacion">Organización activa</label>
+      <select id="selector-organizacion" class="selector-org" hidden=""><option value="75c1052d-c51a-4bba-a112-3778fa8351ba" selected>
+      PUBLICOLA</option></select>
+      <!-- Con UNA sola empresa el selector no se muestra: este rótulo fijo dice cuál es la empresa activa (el nombre
+           completo va en `title` y en «Mi cuenta»). Lo llena app.js con textContent. -->
+      <span id="empresa-activa" class="empresa-activa" title="Empresa activa: PUBLICOLA">PUBLICOLA</span>
+
+      <div class="campana" id="campana">
+        <button id="abrir-campana" class="boton-campana icon-control" aria-expanded="false" aria-haspopup="dialog" aria-controls="panel-campana" aria-label="13 avisos sin leer">
+          <!-- Campana 2D de línea, blanca (mismo lenguaje plano del resto del diseño). -->
+          <svg class="icono-campana" viewbox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"></path>
+            <path d="M10 19.5a2 2 0 0 0 4 0"></path>
+          </svg>
+          <span id="campana-cuenta" class="campana-cuenta">13</span>
+        </button>
+
+      </div>
+
+      <!-- «Mi cuenta»: una sola puerta. «Mi» es un rótulo fijo, no las iniciales de la persona
+           (MI-PUBLICOLA-REDESIGN-02 §5: el nombre y el correo solo se ven dentro del panel). -->
+      <div class="menu-cuenta">
+        <button id="abrir-cuenta" class="boton-cuenta" aria-expanded="false" aria-haspopup="menu" aria-controls="menu-cuenta">
+          <span class="avatar-cuenta" aria-hidden="true">Mi</span>
+          <span class="boton-cuenta-texto">Mi cuenta <span aria-hidden="true">⌄</span></span>
+        </button>
+
+      </div>
+    </div>
+  </header><div class="cuerpo app-shell"><nav id="navegacion" class="navegacion app-sidebar" aria-label="Secciones de Mi Publicola">
+      <div class="sidebar-drawer-top">
+        <strong>Mi Publicola</strong>
+        <button type="button" id="cerrar-menu" class="icon-control" aria-label="Cerrar menú de secciones">×</button>
+      </div>
+      <ul id="lista-navegacion"><li class="nav-inicio"><a href="https://publicola.com.do/app/#/radar" class="app-nav" data-destino="inicio"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"></path></svg></span><span class="nav-texto">Inicio</span></a></li><li><details class="nav-familia" name="secciones-de-la-plataforma"><summary><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="m16 8-2 6-6 2 2-6z"></path></svg></span><span class="nav-texto">Oportunidades</span></summary><ul><li><a href="https://publicola.com.do/app/#/oportunidades" class="app-nav" data-destino="oportunidades"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></span><span class="nav-texto">Explorar</span></a></li><li><a href="https://publicola.com.do/app/#/organizacion/mis-oportunidades" class="app-nav" data-destino="seguidas"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4z"></path></svg></span><span class="nav-texto">Mis oportunidades</span></a></li><li><a href="https://publicola.com.do/app/#/calendario" class="app-nav" data-destino="agenda"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"></rect><path d="M4 10h16M9 3v4m6-4v4m-5 8 1.5 1.5L15 13"></path></svg></span><span class="nav-texto">Calendario y avisos</span></a></li></ul></details></li><li><details class="nav-familia" name="secciones-de-la-plataforma"><summary><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a22 22 0 0 0 18 0M12 13v2"></path></svg></span><span class="nav-texto">Ofertas</span></summary><ul><li><a href="https://publicola.com.do/app/#/analisis-ia" class="app-nav" data-destino="analisis-ia"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 13h6M10 17h4"></path></svg></span><span class="nav-texto">Análisis con IA</span></a></li><li><a href="https://publicola.com.do/app/#/preparar-oferta" class="app-nav" data-destino="preparar-oferta"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16M15 4v16"></path></svg></span><span class="nav-texto">Workflow</span></a></li><li><a href="https://publicola.com.do/app/#/presentadas" class="app-nav" data-destino="presentadas"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21H6V3h8l4 4v5M14 3v4h4M9 10h5m-5 4h3m2 3 2.5 2.5L21 15"></path></svg></span><span class="nav-texto">Después de presentar</span></a></li></ul></details></li><li><details class="nav-familia" name="secciones-de-la-plataforma" open=""><summary><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 5h17v13H9l-5.5 3zM10 9a2 2 0 1 1 3 1.7c-.7.4-1 .7-1 1.3m0 3h.01"></path></svg></span><span class="nav-texto">Consultas</span></summary><ul><li><a href="https://publicola.com.do/app/#/publi-plus" class="app-nav active" data-destino="publi-plus" aria-current="page"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"></path><path d="M9.5 10.5h5"></path></svg></span><span class="nav-texto">Publi</span></a></li><li><a href="https://publicola.com.do/app/#/publi-plus?conversaciones=1" class="app-nav" data-destino="biblioteca"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zM9 4h4v16H9zM14 5l4-1 3 15-4 1z"></path></svg></span><span class="nav-texto">Biblioteca de Publi</span></a></li><li><a href="https://publicola.com.do/app/#/publi-compartidos" class="app-nav" data-destino="publi-compartidos"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h13v9H8.5l-4 3.5V17H3z"></path><path d="M8 8V4h13v9h-5"></path></svg></span><span class="nav-texto">Compartidos de Publi</span></a></li></ul></details></li><li><details class="nav-familia" name="secciones-de-la-plataforma"><summary><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 16v-3m5 3V9m5 7V6"></path></svg></span><span class="nav-texto">Mercado</span></summary><ul><li><a href="https://publicola.com.do/app/#/precios" class="app-nav" data-destino="precios"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg></span><span class="nav-texto">Referencias de precios</span></a></li><li><a href="https://publicola.com.do/app/#/instituciones" class="app-nav" data-destino="instituciones"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-6 10 6"></path></svg></span><span class="nav-texto">Instituciones</span></a></li><li><a href="https://publicola.com.do/app/#/competidores" class="app-nav" data-destino="competidores"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M3 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M16 4.5a3.5 3.5 0 0 1 0 7M21 20c-.5-2.6-1.9-4.4-3.8-5.1"></path></svg></span><span class="nav-texto">Competidores</span></a></li></ul></details></li><li><details class="nav-familia" name="secciones-de-la-plataforma"><summary><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4h14v17M3 21h18M10 21v-4h4v4M9 8h1m4 0h1m-6 4h1m4 0h1"></path></svg></span><span class="nav-texto">Mi empresa</span></summary><ul><li><a href="https://publicola.com.do/app/#/organizacion" class="app-nav" data-destino="organizacion"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M9 7h6M9 11h6M9 15h4"></path></svg></span><span class="nav-texto">Perfil de la empresa</span></a></li><li><a href="https://publicola.com.do/app/#/organizacion/equipo" class="app-nav" data-destino="equipo"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"></circle><circle cx="17" cy="9" r="2.5"></circle><path d="M2 20v-1a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v1m2-5h2a4 4 0 0 1 4 4v1"></path></svg></span><span class="nav-texto">Equipo</span></a></li><li><a href="https://publicola.com.do/app/#/perfil" class="app-nav" data-destino="perfil"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-1a4.5 4.5 0 0 1 4.5-4.5h5A4.5 4.5 0 0 1 19 19v1"></path></svg></span><span class="nav-texto">Mi cuenta</span></a></li><li><a href="https://publicola.com.do/app/#/ayuda" class="app-nav" data-destino="ayuda"><span class="nav-symbol" aria-hidden="true"><svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"></path></svg></span><span class="nav-texto">Ayuda</span></a></li></ul></details></li><li class="tarjeta-radar-menu" id="tarjeta-radar-menu"><strong>Radar activado</strong><span id="tarjeta-radar-estado">Tus licitaciones por correo.</span><br>
+    <a href="https://publicola.com.do/app/#/configuracion">Configurar Radar</a></li></ul>
+    </nav><main id="contenido" class="contenido app-content" tabindex="-1" data-foco-de-ruta="" data-seccion-privada="publi-plus"><section class="publi-chat" aria-labelledby="publi-titulo">
+    <header class="publi-cabecera">
+      <div class="publi-identidad">
+        <div><h1 id="publi-titulo">Publi</h1><p class="publi-expediente" data-publi-expediente="" hidden=""></p></div>
+        <span class="publi-plan">Pro</span>
+      </div>
+      <p class="publi-muestra-nota">Demostración de una conversación real · <a href="/?publico#publi">Volver a Inicio</a></p><div class="publi-accesos">
+        <button type="button" class="publi-utilidad" data-historial-charlas="" aria-haspopup="dialog" aria-controls="publi-panel">Conversaciones</button>
+        <details class="publi-saldo">
+          <summary>Opciones</summary>
+          <div class="publi-opciones">
+            <h2>Disponibilidad de consultas</h2><p id="publi-presupuesto-pruebas" role="status">Pruebas de Publi · US$3.0336 usados · US$15.2114 disponibles de US$20.00 · US$1.7549 pendientes de confirmar</p>
+            <a class="boton-secundario" href="/app/#/publi-plus?modo=plus">Abrir Publi Plus</a>
+          </div>
+        </details>
+      </div>
+    </header>
+    <div class="publi-flujo" id="publi-flujo">
+      <div class="publi-inicio" id="publi-inicio">
+        <div class="publi-simbolo" aria-hidden="true">
+          <svg viewbox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 11.5a7 7 0 0 1-7 7H9l-4 2v-5a7 7 0 0 1 6-11h2a7 7 0 0 1 7 7Z"></path><path d="M9 11h6m-6 3h4"></path>
+          </svg>
+        </div>
+        <h2>¿En qué te ayudamos hoy?</h2>
+        <p>Busca licitaciones y consulta sus documentos con citas a la fuente.</p>
+        <div class="publi-atajos" role="group" aria-label="Accesos rápidos">
+          <button type="button" class="publi-atajo" id="publi-ejemplo">Buscar licitaciones</button>
+        </div>
+      </div>
+      <button type="button" class="publi-anteriores" data-publi-anteriores="" aria-controls="publi-conversacion" aria-expanded="false" hidden="">Ver intercambios anteriores</button>
+      <div id="publi-conversacion" class="publi-conversacion" role="log" aria-label="Conversación con Publi" aria-live="polite"></div>
+    </div>
+    <form id="publi-formulario" class="publi-compositor">
+      <div id="publi-subida-cotizaciones" class="publi-campos" hidden="">
+        <label for="publi-archivos">Cotizaciones de suplidores</label>
+        <input id="publi-archivos" type="file" multiple accept=".pdf,.docx,.xlsx,.txt" disabled aria-describedby="publi-ayuda-archivos">
+        <p id="publi-ayuda-archivos" class="ayuda">De 2 a 4 archivos PDF, Word, Excel o TXT. Hasta 5 MB y 10 páginas por archivo. Las cifras de páginas escaneadas se deben cotejar con el original.</p>
+      </div>
+      <div id="publi-consulta-campos" class="publi-campos" hidden="">
+        <label for="publi-codigo-consulta">Código de la licitación</label>
+        <input id="publi-codigo-consulta" minlength="3" maxlength="80" autocomplete="off" disabled placeholder="Copia el código del proceso en Publicola" aria-describedby="publi-consulta-ayuda">
+        <p class="ayuda" id="publi-consulta-ayuda">Usamos el pliego y las adendas archivados para preparar las preguntas que vas a revisar.</p>
+      </div>
+      <div id="publi-subida-solicitud" class="publi-campos" hidden="">
+        <label for="publi-archivo-solicitud">Solicitud de la institución</label>
+        <input id="publi-archivo-solicitud" type="file" accept=".pdf,.docx,.txt" disabled aria-describedby="publi-ayuda-solicitud">
+        <p class="ayuda" id="publi-ayuda-solicitud">Sube un PDF con texto, Word (.docx) o TXT de hasta 5 MB y 10 páginas. Retira firmas y datos personales antes de subirlo. OpenAI analiza el texto para preparar el borrador.</p>
+      </div>
+      <div id="publi-subida-actas" class="publi-campos" hidden="">
+        <label for="publi-empresa-actas">Razón social en las actas</label>
+        <input id="publi-empresa-actas" minlength="3" maxlength="160" autocomplete="off" disabled value="PUBLICOLA">
+        <label for="publi-archivos-actas">Actas de evaluación o adjudicación</label>
+        <input id="publi-archivos-actas" type="file" multiple accept=".pdf,.docx,.txt" disabled aria-describedby="publi-ayuda-actas">
+        <p class="ayuda" id="publi-ayuda-actas">Selecciona de 1 a 4 actas, hasta 5 MB y 10 páginas por archivo. PDF con texto, Word (.docx) o TXT. Retira datos personales antes de subir. OpenAI analiza el texto y guardamos los hallazgos con sus citas en el historial de tu empresa.</p>
+        <button type="button" class="boton-secundario" id="publi-historial-actas">Ver historial de resultados</button>
+      </div>
+      <div id="publi-contexto-acta" class="publi-contexto-acta" hidden="">
+        <span id="publi-contexto-etiqueta" role="status"></span>
+        <button type="button" id="publi-quitar-contexto" class="publi-utilidad">Quitar contexto</button>
+      </div>
+      <div id="publi-contexto-informe" class="publi-contexto-acta" hidden="">
+        <span id="publi-contexto-informe-etiqueta" role="status"></span>
+        <button type="button" id="publi-quitar-informe" class="publi-utilidad">Quitar</button>
+      </div>
+      <div id="publi-correccion" class="publi-contexto-acta" hidden="">
+        <span id="publi-correccion-estado" role="status"></span>
+        <label class="publi-guardar-correccion" hidden=""><input type="checkbox" id="publi-caso-prueba"> Compartir esta pregunta y mi corrección con Publicola para mejorar Publi</label>
+        <button type="button" id="publi-cancelar-correccion" class="publi-utilidad">Cancelar</button>
+      </div>
+      <div id="publi-escritura">
+        <label id="publi-etiqueta-mensaje" class="solo-lectores" for="publi-mensaje">Mensaje para Publi</label>
+        <textarea id="publi-mensaje" name="mensaje" rows="2" maxlength="420" placeholder="Pregunta por una licitación o un pliego…" required="" autocomplete="off" enterkeyhint="send"></textarea>
+      </div>
+      <div class="publi-compositor-barra">
+        <div class="publi-selector">
+          <label class="solo-lectores" for="publi-alcance">Herramienta de Publi</label>
+          <select id="publi-alcance">
+            <option value="oficial">Licitaciones y pliegos</option>
+            <option value="precios">Comparador de precios</option><option value="suplidores">Suplidores</option><option value="maquina">Máquina del Tiempo</option><option value="consultas">Consulta a la institución</option><option value="subsanaciones">Subsanaciones y aclaraciones</option><option value="resultados">Análisis de resultados</option><option value="cotizaciones">Comparar cotizaciones</option><option value="catalogo">Licitaciones para mi empresa</option><option value="ofertas">Ofertas y biblioteca</option>
+          </select>
+        </div>
+        <button type="submit" class="boton-principal publi-enviar"><span>Enviar</span>
+          <svg aria-hidden="true" viewbox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 16V4m-4.5 4.5L10 4l4.5 4.5"></path>
+          </svg>
+        </button>
+      </div>
+    </form>
+    <dialog id="publi-panel" class="publi-panel" aria-labelledby="publi-panel-titulo">
+      <header><h2 id="publi-panel-titulo"></h2>
+        <form method="dialog"><button type="submit" class="publi-utilidad" autofocus="">Cerrar</button></form>
+      </header>
+      <div id="publi-panel-contenido" class="publi-panel-contenido"></div>
+    </dialog>
+
+    <dialog id="publi-dialogo-compartir" class="publi-dialogo" aria-labelledby="publi-compartir-titulo">
+      <header><h2 id="publi-compartir-titulo">Compartir con el equipo</h2></header>
+      <form id="publi-compartir-formulario" class="publi-compartir-formulario">
+        <p>Vista previa del mensaje que recibiría tu equipo con la respuesta y sus fuentes.</p>
+        <p id="publi-compartir-aviso-local" class="aviso" role="status" hidden="">Se comparte el resultado; el archivo local no se incluye.</p>
+        <label for="publi-compartir-asunto">Título</label>
+        <input id="publi-compartir-asunto" required="" minlength="3" maxlength="180">
+        <label for="publi-compartir-texto">Texto para el equipo</label>
+        <textarea id="publi-compartir-texto" required="" minlength="5" maxlength="12000" rows="8"></textarea>
+        <div id="publi-compartir-fuentes"></div>
+        <button type="submit" class="boton-principal" disabled>Enviar al equipo</button>
+        <button type="button" class="boton-secundario" id="publi-compartir-cerrar">Cancelar</button>
+        <p id="publi-compartir-estado" role="status"></p>
+      </form>
+    </dialog>
+  </section></main></div></div><script src="muestra.js"></script></body></html>

@@ -41,7 +41,9 @@
 
   /* 2. Expediente destacado */
   var ficha = document.querySelector("[data-ficha-portada]");
-  if (!ficha || typeof window.fetch !== "function") return;
+  var botonExpediente = document.querySelector("[data-boton-expediente]");
+  var enlacesExpediente = document.querySelectorAll("[data-solo-con-expediente]");
+  if ((!ficha && !botonExpediente && !enlacesExpediente.length) || typeof window.fetch !== "function") return;
 
   var texto = function (valor) {
     return String(valor == null ? "" : valor).replace(/[&<>"']/g, function (c) {
@@ -78,6 +80,13 @@
   }
 
   function pintar(x) {
+    if (botonExpediente) {
+      botonExpediente.href = "/expedientes/";
+      botonExpediente.textContent = "Ver un expediente";
+    }
+    enlacesExpediente.forEach(function (a) { a.hidden = false; });
+    if (!ficha) return;
+
     var requisitos = [];
     ((x.cotejo && x.cotejo.grupos) || []).forEach(function (g) {
       (g.requisitos || []).forEach(function (r) { if (r && r.titulo) requisitos.push(r); });
@@ -111,10 +120,6 @@
     ficha.setAttribute("data-expediente-real", "");
     // La fila resaltada del Explorador es parte del ejemplo: ya no corresponde a la ficha real.
     document.querySelectorAll("[data-fila-ejemplo]").forEach(function (f) { f.classList.remove("b-fila-activa"); });
-    // El expediente público vuelve a funcionar: se restituye el botón y los enlaces.
-    var botonExpediente = document.querySelector("[data-boton-expediente]");
-    if (botonExpediente) { botonExpediente.href = "/expedientes/"; botonExpediente.textContent = "Ver un expediente"; }
-    document.querySelectorAll("[data-solo-con-expediente]").forEach(function (a) { a.hidden = false; });
   }
 
   var controlador = typeof AbortController === "function" ? new AbortController() : null;
