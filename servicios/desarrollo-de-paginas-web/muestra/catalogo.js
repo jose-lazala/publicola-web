@@ -401,6 +401,7 @@ export const sectores = {
   },
   "inmobiliaria": {
     nombre: "Servicios inmobiliarios",
+    propiedades: true,
     etiqueta: "Servicios inmobiliarios",
     empresa: "Inmobiliaria Mirador",
     paleta: "petroleo",
@@ -409,13 +410,12 @@ export const sectores = {
     titular: "Encuentra un lugar para vivir o invertir.",
     intro: "te acompañamos en la búsqueda, la visita y la negociación de tu próxima propiedad.",
     cotizar: "Consultar una propiedad",
-    encabezado: "Compra, venta y alquiler",
+    encabezado: "Propiedades disponibles",
     invitacion: "Hablemos de tu solicitud.",
     solicitud: "Cuéntanos en qué zona buscas, tu presupuesto y qué tipo de inmueble te interesa.",
     servicios: [
-      ["Compra de inmuebles","Explora casas y apartamentos según tu zona y presupuesto."],
-      ["Alquileres","Consulta propiedades en renta y coordina una visita."],
-      ["Venta de propiedades","Comparte los detalles de tu inmueble para preparar su promoción."]
+      ["En venta","Conoce las viviendas disponibles para comprar."],
+      ["En alquiler","Conoce las viviendas disponibles para alquilar."]
     ]
   },
   "electronica": {
@@ -766,7 +766,7 @@ export const sectores = {
     solicitud: "Cuéntanos qué mascota tienes, el motivo de la visita y cuándo puedes venir.",
     servicios: [
       ["Consulta veterinaria","Coordina una evaluación para tu perro o gato."],
-      ["Vacunación","Consulta la disponibilidad de citas para revisar el esquema de tu mascota."],
+      ["Prevención y vacunas","Consulta qué cuidados preventivos corresponden a tu mascota y coordina una revisión."],
       ["Controles de seguimiento","Agenda la próxima revisión indicada por el equipo veterinario."]
     ],
     citas: true
@@ -1004,9 +1004,18 @@ export const textosDeOferta = {
   },
   "servicios": {
     nombre: "Servicios",
+    titulo: "Catálogo de servicios",
     enlace: "Ver los servicios",
     pregunta: "¿Qué servicio te interesa?",
     interes: "Servicio de interés",
     introduccion: "Explora los servicios y solicita una propuesta para lo que necesitas."
+  },
+  "propiedades": {
+    nombre: "Propiedades",
+    titulo: "Propiedades disponibles",
+    enlace: "Ver propiedades disponibles",
+    pregunta: "¿Qué propiedad te interesa?",
+    interes: "Propiedad de interés",
+    introduccion: "Explora las casas en venta y alquiler. Estas dos fichas son ejemplos de publicación."
   }
 };

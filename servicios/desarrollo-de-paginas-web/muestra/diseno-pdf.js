@@ -25,6 +25,8 @@ async function prepararLienzo(marco, muestra, estilo, plan) {
   raiz.id = "muestra-web-publicola";
   raiz.style.cssText = estilo;
   raiz.dataset.plan = plan;
+  raiz.toggleAttribute("data-sin-catalogo", muestra.querySelector('.pw-site-nav [data-page="servicios"]').hidden);
+  raiz.toggleAttribute("data-sin-contacto", muestra.querySelector('.pw-site-nav [data-page="contacto"]').hidden);
   raiz.append(muestra);
   doc.body.append(raiz);
   const foto = muestra.querySelector("img[data-page-cover][src]");
@@ -36,6 +38,10 @@ async function prepararLienzo(marco, muestra, estilo, plan) {
   )) aviso.hidden = true;
   muestra.querySelector("[data-chat-toggle]")?.setAttribute("aria-expanded", "false");
   for (const detalle of muestra.querySelectorAll("details:not([data-site-more])")) detalle.open = true;
+  if (!raiz.hasAttribute("data-sin-catalogo")) {
+    const fotos = Array.from(muestra.querySelectorAll(".pw-item-photo"), imagen => imagen.decode());
+    await Promise.allSettled(fotos);
+  }
   await doc.fonts.ready;
 }
 

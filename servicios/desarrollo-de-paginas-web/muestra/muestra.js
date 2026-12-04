@@ -1,9 +1,9 @@
-import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js";
+import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js?v=20261204catalogos";
 import {crearBuscador, indexar, mismoNombre} from "./buscador.js?v=20261204planes";
-import {conectarEnvio} from "./envio-muestra.js?v=20261204planes";
-import {planesWeb, esPlanWeb, seccionDisponible} from "./planes-web.js?v=20261204planes";
-import {articulos} from "./contenido-planes.js?v=20261204planes";
-import {conectarCatalogo} from "./catalogo-planes.js?v=20261204planes";
+import {conectarEnvio} from "./envio-muestra.js?v=20261204catalogos";
+import {planesWeb, esPlanWeb, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261204personalizar";
+import {articulos} from "./contenido-planes.js?v=20261204catalogos";
+import {conectarCatalogo} from "./catalogo-planes.js?v=20261204catalogos";
 
 const root = document.getElementById("muestra-web-publicola");
 const q = selector => root.querySelector(selector);
@@ -22,9 +22,14 @@ let sinFotoCompartida = false;
 
 const planInicial = new URLSearchParams(location.search).get("plan");
 const selectorPlan = q("[data-plan-demo]");
+const opcionesDeSeccion = all("[data-seccion-opcional]");
+const seccionesOmitidas = new Set();
 const ayuda = q("[data-help]");
 const chatDemo = q("#pw-chat-demo");
-const actualizarCatalogo = conectarCatalogo(root, () => paginaDeMuestra("servicios", undefined, false));
+const actualizarCatalogo = conectarCatalogo(root, () => {
+  paginaDeMuestra("servicios", false);
+  recordarVista("muestra");
+});
 let planActual = esPlanWeb(planInicial) ? planInicial : "esencial";
 
 for (const [clave, nombre] of [["grafito","Grafito y ámbar"],["arcilla","Arcilla y lino"]]) {
@@ -110,37 +115,57 @@ function mostrarContacto(datos) {
   chat.hidden = !enlaces.chat;
   if (enlaces.chat) chat.href = enlaces.chat;
   else chat.removeAttribute("href");
-  q("[data-chat-status]").hidden = true;
+  all("[data-chat-status]").forEach(aviso => {aviso.hidden = true;});
 }
-function mostrarCotizacionPorWhatsApp(indice) {
+function mostrarCotizacionPorWhatsApp(destino = "contacto") {
   const datos = seleccion();
-  const articulo = indice === "" ? "" : datos.servicios[Number(indice)]?.[0];
-  const consulta = articulo ? "Me interesa cotizar «" + articulo + "»." : "Quisiera solicitar una cotización.";
-  const vista = q("[data-chat-status]");
+  const [opcion] = q("#pw-interest").selectedOptions;
+  const articulo = opcion?.value ? opcion.textContent : "";
+  const consulta = articulo ? "Me interesa «" + articulo + "»." : "Quisiera más información.";
+  const pregunta = datos.sector.propiedades
+    ? "¿Me indican las condiciones y cómo puedo visitar la propiedad?"
+    : "¿Me indican precio y disponibilidad?";
+  const vista = q('[data-site-view="' + destino + '"] [data-chat-status]');
   vista.hidden = false;
-  vista.textContent = "Mensaje de ejemplo para WhatsApp\nHola, " + datos.nombre + ". " + consulta + " ¿Me indican precio y disponibilidad?";
+  vista.textContent = "Mensaje de ejemplo para WhatsApp\nHola, " + datos.nombre + ". " + consulta + " " + pregunta;
+  if (destino === "servicios") vista.scrollIntoView({block:"nearest"});
 }
+function tieneSeccion(seccion) {
+  return seccionDisponible(planActual, seccion) && !seccionesOmitidas.has(seccion);
+}
+
+function aplicarSecciones() {
+  const enlaces = all(".pw-site-nav [data-page]");
+  const delPlan = enlaces.filter(enlace => seccionDisponible(planActual, enlace.dataset.page)).length;
+  for (const enlace of enlaces) enlace.hidden = !tieneSeccion(enlace.dataset.page);
+
+  const submenu = q("[data-site-more]");
+  submenu.hidden = !submenu.querySelector("[data-page]:not([hidden])");
+  if (submenu.hidden) submenu.open = false;
+
+  for (const opcion of opcionesDeSeccion) {
+    const seccion = opcion.dataset.seccionOpcional;
+    opcion.closest("label").hidden = !seccionDisponible(planActual, seccion);
+    opcion.checked = !seccionesOmitidas.has(seccion);
+  }
+  q(".pw-choose-sections").hidden = false;
+  q("[data-section-count]").textContent = "Hasta " + delPlan + " secciones";
+  q("#pw-picked-sections").textContent = enlaces.filter(el => !el.hidden).length + " de " + delPlan + " secciones elegidas.";
+  q("[data-faq-in-contact]").hidden = seccionDisponible(planActual, "preguntas");
+  root.toggleAttribute("data-sin-catalogo", !tieneSeccion("servicios"));
+  root.toggleAttribute("data-sin-contacto", !tieneSeccion("contacto"));
+}
+
 function fijarPlan(plan) {
   planActual = plan;
   root.dataset.plan = plan;
   selectorPlan.value = plan;
-  const enlaces = all(".pw-site-nav [data-page]");
-  for (const enlace of enlaces) enlace.hidden = !seccionDisponible(planActual, enlace.dataset.page);
-  q("[data-section-count]").textContent = "Hasta " + enlaces.filter(el => !el.hidden).length + " secciones";
-  const submenu = q("[data-site-more]");
-  submenu.hidden = !seccionDisponible(planActual, "recursos");
-  submenu.open = false;
-  q("[data-faq-in-contact]").hidden = seccionDisponible(planActual, "preguntas");
+  aplicarSecciones();
+  q("[data-site-more]").open = false;
   const avanzado = planActual !== "esencial";
-  q("[data-service-list]").hidden = avanzado;
-  q("[data-home-services]").hidden = avanzado;
   q("[data-catalog-request]").hidden = avanzado;
-  q("[data-home-catalog-link]").hidden = !avanzado;
-  q("[data-home-catalog]").hidden = !avanzado;
-  q("[data-catalogo-avanzado]").hidden = !avanzado;
   ayuda.hidden = plan !== "inteligente";
   q(".pw-hero").classList.toggle("pw-hero-avanzada", avanzado);
-  llenar("[data-limit]", avanzado ? "Demostración · hasta 30 productos o servicios" : "Hasta 10 productos o servicios");
   mostrarChat(false);
 }
 
@@ -230,19 +255,28 @@ function aplicarIdentidad() {
   llenar("[data-services-heading]",datos.sector.encabezado);
   llenar("[data-invite]",datos.sector.invitacion);
   llenar("[data-intake]",datos.sector.solicitud);
-  const {catalogo, consultas} = datos.sector;
-  const textos = consultas && planActual === "esencial" ? textosDeOferta.pedidos : catalogo ? textosDeOferta.catalogo : textosDeOferta.servicios;
+  const {catalogo, consultas, propiedades} = datos.sector;
+  const tipo = propiedades ? "propiedades" : catalogo ? "catalogo" : "servicios";
+  const textos = consultas && planActual === "esencial" ? textosDeOferta.pedidos : textosDeOferta[tipo];
+  q(".pw-site").dataset.tipoOferta = tipo;
   llenar("[data-services-intro]",textos.introduccion);
   llenar("[data-offer-name]",textos.nombre);
+  if (actividad === "otra" && !actividadPropia) {
+    q(".pw-choose-sections [data-offer-name]").textContent = "Catálogo o servicios";
+  }
+  llenar("[data-offer-title]",textos.titulo || textos.nombre);
   llenar("[data-explore]",textos.enlace);
+  const limite = planActual === "esencial" ? 10 : 30;
+  llenar("[data-limit]",propiedades ? "" : "Demostración · hasta " + limite + (catalogo ? " productos" : " servicios"));
   llenar("[data-interest-prompt]",textos.pregunta);
   llenar("[data-interest-label]",textos.interes);
   llenar("[data-request-title]","Pide una cotización");
   const accion = datos.sector.citas ? "Solicitar información" : datos.sector.cotizar;
   llenar("[data-request-action]",accion);
   llenar("[data-demo-action]","Probar solicitud de cotización");
-  llenar("[data-custom-summary]",catalogo ? "Añadir mis líneas de productos" : "Añadir mis servicios");
-  llenar("[data-custom-label]",catalogo ? "Hasta tres líneas de productos, una por renglón" : "Hasta tres servicios, uno por línea");
+  const lineasPropias = propiedades ? "propiedades" : catalogo ? "líneas de productos" : "servicios";
+  llenar("[data-custom-summary]","Añadir mis " + lineasPropias);
+  llenar("[data-custom-label]","Escribe hasta tres " + lineasPropias + " con un nombre por renglón");
   all("[data-quote='']").forEach(b => {b.textContent = accion;});
   const propios = listaPropia().slice(0,3);
   const listado = new Intl.ListFormat("es").format(propios);
@@ -256,57 +290,23 @@ function aplicarIdentidad() {
   return datos;
 }
 function dibujarServicios(datos) {
-  const acceso = q("[data-home-services]");
-  const listado = q("[data-service-list]");
-  acceso.replaceChildren();
-  listado.replaceChildren();
+  const fichas = actualizarCatalogo(actividad, datos, planActual);
   const variasLineas = planActual !== "esencial" && datos.sector.catalogo && !datos.sector.consultas;
-  const general = variasLineas ? "Pedido con varios productos" : "Orientación general";
-  q("#pw-interest").replaceChildren(new Option(general,""));
-  q("#pw-hero-interest").replaceChildren();
-  datos.servicios.forEach(([nombre,descripcion],i) => {
-    q("#pw-interest").append(new Option(nombre,String(i)));
-    q("#pw-hero-interest").append(new Option(nombre,String(i)));
-    const fila = document.createElement("div");
-    fila.className = "pw-service-row";
-    const boton = document.createElement("button");
-    boton.type = "button";
-    boton.className = "pw-service-open";
-    boton.dataset.servicio = String(i);
-    const rotulo = document.createElement("strong");
-    rotulo.textContent = nombre;
-    const resumen = document.createElement("span");
-    resumen.textContent = descripcion;
-    boton.append(rotulo,resumen);
-    const cotizar = document.createElement("button");
-    cotizar.type = "button";
-    cotizar.className = "pw-row-quote";
-    cotizar.dataset.whatsapp = String(i);
-    cotizar.setAttribute("aria-label","Cotizar por WhatsApp " + nombre);
-    cotizar.textContent = "Cotizar por WhatsApp";
-    fila.append(boton,cotizar);
-    acceso.append(fila);
-    const detalle = document.createElement("details");
-    const titulo = document.createElement("summary");
-    titulo.textContent = nombre;
-    const p = document.createElement("p");
-    p.textContent = descripcion;
-    const pedir = cotizar.cloneNode(true);
-    pedir.textContent = "Cotizar por WhatsApp";
-    detalle.append(titulo,p,pedir);
-    listado.append(detalle);
-  });
+  const general = variasLineas ? "Pedido con varios productos" : "Consulta general";
+  const opcionesDeOferta = () => fichas.map(({nombre, clave}) => new Option(nombre, clave));
+  q("#pw-interest").replaceChildren(new Option(general,""), ...opcionesDeOferta());
+  q("#pw-hero-interest").replaceChildren(...opcionesDeOferta());
   if (variasLineas) q("#pw-hero-interest").append(new Option(general,""));
   q("[data-about-services]").replaceChildren(...datos.servicios.map(([nombre]) => {
     const servicio = document.createElement("li");
     servicio.textContent = nombre;
     return servicio;
   }));
-  if (planActual !== "esencial") actualizarCatalogo(actividad, datos);
 }
 function perfil() {
   return {nombre:fields.nombre.value,sector:actividad,otra:actividadPropia,
-    paleta:fields.paleta.value,principal:fields.principal.value,acento:fields.acento.value,servicios:fields.servicios.value,contacto:leerContacto()};
+    paleta:fields.paleta.value,principal:fields.principal.value,acento:fields.acento.value,servicios:fields.servicios.value,contacto:leerContacto(),
+    omitidas:[...seccionesOmitidas].filter(seccion => seccionDisponible(planActual, seccion))};
 }
 
 const opciones = indexar(Object.entries(sectores).filter(([id])=>id !== "otra").map(([key,ficha])=>({
@@ -371,6 +371,11 @@ function cargarPerfil(d) {
   fields.principal.value = color(d.principal,"#13475a");
   fields.acento.value = color(d.acento,"#efd59e");
   cargarContacto(d.contacto);
+  if (Array.isArray(d.omitidas)) {
+    seccionesOmitidas.clear();
+    d.omitidas.filter(esSeccionOpcional).forEach(seccion => seccionesOmitidas.add(seccion));
+    aplicarSecciones();
+  }
   sincronizarActividad();
 }
 
@@ -388,27 +393,21 @@ function mostrarVista(vista, enfocar) {
   window.scrollTo({top:0,behavior:"instant"});
   q("[data-status]").textContent = vista === "formulario" ? "Formulario para personalizar tu página." : "Muestra de " + seleccion().nombre + " generada.";
 }
-function paginaDeMuestra(proxima, indice, enfocar) {
-  pagina = seccionDisponible(planActual, proxima) ? proxima : "inicio";
+function paginaDeMuestra(proxima, enfocar) {
+  pagina = tieneSeccion(proxima) ? proxima : "inicio";
   colocarAyuda();
   all("[data-site-view]").forEach(el=>{el.hidden = el.dataset.siteView !== pagina;});
   all(".pw-site-nav [data-page]").forEach(b=>{
     if (b.dataset.page === pagina) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
-  let foco = q(".pw-site-nav [aria-current]");
-  if (pagina === "servicios" && Number.isInteger(indice) && planActual === "esencial") {
-    const detalles = all("[data-service-list] details");
-    detalles.forEach((n,i)=>{n.open = i === indice;});
-    if (detalles[indice]) foco = detalles[indice].querySelector("summary");
-  }
   if (enfocar) {
+    let foco = q(".pw-site-nav [aria-current]");
     const menu = q("[data-site-more]");
     if (foco.closest("[data-site-more]")) foco = menu.querySelector("summary");
     menu.open = false;
     foco.focus({preventScroll:true});
-    if (Number.isInteger(indice)) foco.scrollIntoView({block:"center"});
-    else q(".pw-tools").scrollIntoView({block:"start"});
+    q(".pw-tools").scrollIntoView({block:"start"});
     q("[data-status]").textContent = foco.textContent;
   }
 }
@@ -422,7 +421,7 @@ function iniciarMuestra(destino,enfocar) {
   q("#pw-reply").value = "";
   consulta.setCustomValidity("");
   q(".pw-demo-status").hidden = true;
-  paginaDeMuestra(destino,undefined,false);
+  paginaDeMuestra(destino,false);
   mostrarVista("muestra",enfocar);
 }
 selectorPlan.addEventListener("change", () => {
@@ -432,17 +431,28 @@ selectorPlan.addEventListener("change", () => {
   history.replaceState(null, "", url);
   dibujarServicios(aplicarIdentidad());
   if (!q('[data-view="muestra"]').hidden) {
-    paginaDeMuestra(pagina, undefined, false);
+    paginaDeMuestra(pagina, false);
     recordarVista("muestra");
   }
   q("[data-status]").textContent = "Estás viendo " + planesWeb[planActual] + ".";
 });
 
 form.addEventListener("input",e=>{
+  if (e.target.hasAttribute("data-seccion-opcional")) return;
   if (!e.target.matches('[role="combobox"]')) aplicarIdentidad();
   validar();
 });
-form.addEventListener("change",()=>{aplicarIdentidad();validar();});
+form.addEventListener("change", evento => {
+  const seccion = evento.target.dataset.seccionOpcional;
+  if (seccion) {
+    if (evento.target.checked) seccionesOmitidas.delete(seccion);
+    else seccionesOmitidas.add(seccion);
+    aplicarSecciones();
+    return;
+  }
+  aplicarIdentidad();
+  validar();
+});
 form.addEventListener("invalid",e=>{
   const seccion = e.target.closest("details");
   if (seccion) seccion.open = true;
@@ -480,12 +490,15 @@ root.addEventListener("click",e=>{
     estado.hidden = false;
     estado.textContent = "Vista previa del enlace a " + seleccion().nombre + " en " + b.dataset.red + ".";
   } else if (b.hasAttribute("data-sample-chat")) {
-    mostrarCotizacionPorWhatsApp(q("#pw-interest").value);
+    mostrarCotizacionPorWhatsApp();
   } else if (b.hasAttribute("data-whatsapp")) {
     q("#pw-interest").value = b.dataset.whatsapp;
-    paginaDeMuestra("contacto", undefined, true);
-    mostrarCotizacionPorWhatsApp(b.dataset.whatsapp);
-    recordarVista("muestra");
+    const destino = tieneSeccion("contacto") ? "contacto" : "servicios";
+    if (destino === "contacto") {
+      paginaDeMuestra(destino, true);
+      recordarVista("muestra");
+    }
+    mostrarCotizacionPorWhatsApp(destino);
   } else if (b.dataset.action === "configurar") {
     paginaAlGenerar = pagina === "contacto" ? "contacto" : "inicio";
     q("#pw-contact-settings").open = paginaAlGenerar === "contacto";
@@ -494,12 +507,11 @@ root.addEventListener("click",e=>{
   } else if (b.hasAttribute("data-quote") || b.hasAttribute("data-quote-choice")) {
     q("#pw-interest").value = b.hasAttribute("data-quote-choice") ? q("#pw-hero-interest").value : b.dataset.quote;
     q(".pw-demo-status").hidden = true;
-    q("[data-chat-status]").hidden = true;
-    paginaDeMuestra("contacto",undefined,true);
+    all("[data-chat-status]").forEach(aviso => {aviso.hidden = true;});
+    paginaDeMuestra("contacto",true);
     recordarVista("muestra");
-  } else if (b.dataset.page || b.hasAttribute("data-servicio")) {
-    const indice = b.hasAttribute("data-servicio") ? Number(b.dataset.servicio) : undefined;
-    paginaDeMuestra(b.dataset.page || "servicios",indice,true);
+  } else if (b.dataset.page) {
+    paginaDeMuestra(b.dataset.page,true);
     recordarVista("muestra");
   }
 });
@@ -518,7 +530,7 @@ const leerPdf = conectarEnvio(root, () => ({
   sinFotoCompartida = datos.sinFoto;
   cargarPerfil(datos);
   dibujarServicios(aplicarIdentidad());
-  paginaDeMuestra("inicio", undefined, false);
+  paginaDeMuestra("inicio", false);
 });
 function mostrarPdfCompartido() {
   if (!location.hash.startsWith("#pdf=")) return false;
@@ -531,29 +543,31 @@ window.addEventListener("popstate",()=>{
   if (!q('[data-view="pdf"]').hidden) {
     // Regresar desde un enlace recibido restaura el formulario y su historial habitual.
     sinFotoCompartida = false;
+    const anterior = new URLSearchParams(location.search).get("plan");
+    fijarPlan(esPlanWeb(anterior) ? anterior : "esencial");
     if (miPerfil) cargarPerfil(miPerfil);
+    else {
+      form.reset();
+      actividad = "otra";
+      actividadPropia = "";
+      seccionesOmitidas.clear();
+      sincronizarActividad();
+      aplicarSecciones();
+    }
     dibujarServicios(aplicarIdentidad());
+    validar();
   }
   const destino = location.hash.slice(1);
-  if (destino !== "formulario" && (miPerfil || esPlanWeb(new URLSearchParams(location.search).get("plan")))) {
-    paginaDeMuestra(destino || "inicio",undefined,false);
+  if (miPerfil && destino && destino !== "formulario") {
+    paginaDeMuestra(destino,false);
     mostrarVista("muestra",true);
   } else mostrarVista("formulario",true);
 });
 fijarPlan(planActual);
 if (!mostrarPdfCompartido()) {
-  if (esPlanWeb(planInicial)) {
-    const ejemplo = sectores.ferreteria;
-    cargarPerfil({sector:"ferreteria", nombre:ejemplo.empresa, paleta:ejemplo.paleta});
-    opcionActual = porClave.get("ferreteria");
-    buscadorMuestra.fijar(opcionActual);
-    if (location.hash === "#formulario") {
-      dibujarServicios(aplicarIdentidad());
-      validar();
-    } else iniciarMuestra(location.hash.slice(1) || "inicio", false);
-  } else {
-    if (location.hash) history.replaceState(null,"",location.pathname+location.search);
-    dibujarServicios(aplicarIdentidad());
-    validar();
+  if (location.hash && location.hash !== "#formulario") {
+    history.replaceState(null, "", location.pathname + location.search);
   }
+  dibujarServicios(aplicarIdentidad());
+  validar();
 }

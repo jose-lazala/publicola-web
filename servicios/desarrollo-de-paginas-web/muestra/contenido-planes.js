@@ -43,12 +43,38 @@ export const articulos = {
 
 export const fichasDeCatalogo = {
   comercio: [["Resma de papel carta", "Carpetas con anillas"], ["Jarras de acero", "Contenedores herméticos"], ["Cafetera de goteo", "Licuadora de mostrador"]],
-  construccion: [["Construcción de vivienda", "Obra civil para locales"], ["Remodelación de cocina", "Adecuación de oficinas"], ["Visita de supervisión", "Seguimiento de avance de obra"]],
+  construccion: [
+    [
+      { nombre: "Construcción de casas", descripcion: "Construimos tu vivienda según los planos acordados, desde la cimentación hasta las terminaciones." },
+      { nombre: "Obra civil para locales", descripcion: "Ejecutamos la estructura y las instalaciones previstas para tu local comercial." }
+    ],
+    [
+      { nombre: "Remodelación de cocina", descripcion: "Renovamos la distribución, los revestimientos y las instalaciones de la cocina para aprovechar el espacio." },
+      { nombre: "Adecuación de oficinas", descripcion: "Redistribuimos las áreas de trabajo y adecuamos muros, iluminación y terminaciones." }
+    ],
+    [
+      { nombre: "Visita de supervisión", descripcion: "Revisamos la ejecución en el sitio y entregamos observaciones para el equipo de obra." },
+      { nombre: "Seguimiento de avance de obra", descripcion: "Comparamos el avance con los planos y el cronograma durante visitas programadas." }
+    ]
+  ],
   logistica: [["Almacenamiento por palé", "Almacenamiento de cajas"], ["Recepción programada", "Conteo de mercancía recibida"], ["Preparación de pedidos", "Empaque para despacho"]],
   tecnologia: [["Mantenimiento de computadoras", "Diagnóstico de equipos"], ["Monitor de oficina", "Computadora de escritorio"], ["Instalación de red Wi-Fi", "Cableado de oficina"]],
   odontologia: [["Primera evaluación dental", "Evaluación de seguimiento"], ["Cita de limpieza dental", "Control de higiene"], ["Valoración de ortodoncia", "Control de ortodoncia"]],
   insumos: [["Gasas estériles", "Vendas de gasa"], ["Guantes de examen", "Mascarillas desechables"], ["Papel para camilla", "Bandejas de curación"]],
-  ferreteria: [["Taladro percutor de ½ pulgada", "Juego de llaves combinadas"], ["Tornillos para madera", "Anclajes para concreto"], ["Pintura acrílica interior", "Rodillo para pintura"]],
+  ferreteria: [
+    [
+      { nombre: "Taladro percutor de ½ pulgada", descripcion: "Mandril de 13 mm y mango auxiliar para perforar madera, metal o mampostería con la broca adecuada." },
+      { nombre: "Juego de llaves combinadas", descripcion: "Juego métrico con llaves de boca abierta y de estrella para mantenimiento y montajes." }
+    ],
+    [
+      { nombre: "Tornillos para madera", descripcion: "Tornillos de cabeza avellanada para carpintería. Consulta las medidas disponibles por caja." },
+      { nombre: "Anclajes para concreto", descripcion: "Anclajes de expansión para fijar soportes y bases en superficies de concreto." }
+    ],
+    [
+      { nombre: "Pintura acrílica interior", descripcion: "Pintura de acabado mate para paredes interiores, disponible por galón." },
+      { nombre: "Rodillo para pintura", descripcion: "Rodillo de 9 pulgadas para aplicar pintura en paredes lisas o de textura ligera." }
+    ]
+  ],
   papeleria: [["Cuaderno rayado", "Papel multipropósito carta"], ["Carpeta clasificadora", "Archivador de palanca"], ["Marcadores de pizarra", "Grapadora de escritorio"]],
   textiles: [["Lino para confección", "Popelina de algodón"], ["Tela de tapicería lisa", "Jacquard para muebles"], ["Rollo de algodón crudo", "Rollo de tela canvas"]],
   muebles: [["Sofá de tres plazas", "Sillón de lectura"], ["Mesa de comedor", "Juego de sillas de madera"], ["Escritorio de trabajo", "Archivador de oficina"]],
@@ -62,7 +88,30 @@ export const fichasDeCatalogo = {
   arquitectura: [["Anteproyecto residencial", "Diseño de local comercial"], ["Propuesta de sala y comedor", "Diseño de recepción"], ["Planos de distribución", "Detalles constructivos"]],
   profesionales: [["Diagnóstico empresarial", "Plan de mejora comercial"], ["Revisión de flujos de trabajo", "Organización de indicadores"], ["Sesión de seguimiento", "Acompañamiento de implementación"]],
   clinica: [["Consulta de medicina general", "Cita de evaluación inicial"], ["Consulta especializada", "Orientación para reservar cita"], ["Control médico programado", "Consulta de seguimiento"]],
-  inmobiliaria: [["Apartamento residencial", "Casa familiar"], ["Apartamento en alquiler", "Local comercial en renta"], ["Promoción de una vivienda", "Promoción de un terreno"]],
+  inmobiliaria: [
+    [{
+      nombre: "Casa con jardín",
+      ubicacion: "Santo Domingo Este",
+      caracteristicas: "3 habitaciones · 2 baños · 145 m²",
+      precio: "RD$ 8,900,000",
+      descripcion: "Vivienda de un nivel con sala y comedor integrados, jardín lateral y marquesina techada.",
+      fotos: [
+        ["casa-jardin-fachada.jpg", "Fachada de la casa de un nivel, con jardín y marquesina."],
+        ["casa-jardin-interior.jpg", "Sala de la casa con puertas corredizas hacia el jardín."]
+      ]
+    }],
+    [{
+      nombre: "Casa de dos niveles con terraza",
+      ubicacion: "Santiago de los Caballeros",
+      caracteristicas: "3 habitaciones · 2½ baños · 168 m²",
+      precio: "RD$ 46,000 al mes",
+      descripcion: "Casa de dos niveles con cocina abierta y terraza techada en la planta alta.",
+      fotos: [
+        ["casa-terraza-fachada.jpg", "Fachada blanca de dos niveles con detalles de piedra y madera."],
+        ["casa-terraza-exterior.jpg", "Terraza del segundo nivel con mesa, celosía de madera y vista a las lomas."]
+      ]
+    }]
+  ],
   electronica: [["Televisor de 43 pulgadas", "Monitor de 24 pulgadas"], ["Bocina portátil", "Barra de sonido"], ["Cable HDMI", "Soporte de pared para pantalla"]],
   agrimensura: [["Levantamiento de terreno", "Plano topográfico"], ["Mensura para deslinde", "Mensura para subdivisión"], ["Replanteo de linderos", "Replanteo de ejes de obra"]],
   supermercado: [["Canasta de frutas", "Selección de vegetales"], ["Arroz y granos", "Aceite para cocina"], ["Detergente para ropa", "Papel toalla"]],
@@ -80,5 +129,18 @@ export const fichasDeCatalogo = {
   metalurgia: [["Corte de planchas", "Doblado de perfiles"], ["Soldadura de bastidor", "Ensamble metálico"], ["Estructura para cubierta", "Marco metálico"]],
   cementera: [["Cemento en saco", "Cemento a granel"], ["Bloque hueco de concreto", "Bloque para división"], ["Adoquín prefabricado", "Bordillo de concreto"]],
   finca: [["Plátano de temporada", "Yuca fresca"], ["Pedido de plátano por caja", "Pedido de yuca por saco"], ["Recogida en la finca", "Despacho programado"]],
-  veterinaria: [["Consulta de primera visita", "Consulta de bienestar"], ["Cita de vacunación", "Revisión de calendario de vacunas"], ["Control de seguimiento", "Revisión posterior a consulta"]]
+  veterinaria: [
+    [
+      { nombre: "Consulta veterinaria para perros", descripcion: "El equipo revisa a tu perro y conversa contigo sobre su alimentación, sus hábitos y cualquier cambio reciente." },
+      { nombre: "Primera consulta para cachorros", descripcion: "Una visita para revisar al cachorro y conversar con el equipo sobre sus cuidados durante los primeros meses." }
+    ],
+    [
+      { nombre: "Vacunación canina", descripcion: "Trae la cartilla de tu perro para que el equipo revise su historial y confirme qué vacunas corresponden." },
+      { nombre: "Desparasitación", descripcion: "Consulta por una evaluación para que el equipo determine el cuidado adecuado para tu mascota." }
+    ],
+    [
+      { nombre: "Control de seguimiento", descripcion: "Revisión después de una consulta para conversar sobre los cambios observados y acordar los siguientes pasos." },
+      { nombre: "Revisión de cartilla y controles", descripcion: "El equipo revisa contigo las visitas registradas y las próximas fechas de control." }
+    ]
+  ]
 };

@@ -24,9 +24,9 @@
   <link rel="apple-touch-icon" href="/marca/icono-180-v3.png">
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
-  <link rel="stylesheet" href="./muestra.css?v=3">
-  <link rel="stylesheet" href="./planes-web.css?v=20261204planes">
-  <script type="module" src="./muestra.js?v=20261204planes"></script>
+  <link rel="stylesheet" href="./muestra.css?v=20261204catalogos">
+  <link rel="stylesheet" href="./planes-web.css?v=20261204catalogos">
+  <script type="module" src="./muestra.js?v=20261204catalogos"></script>
 </head>
 <body class="b-sitio">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -76,7 +76,7 @@
   </div>
   <section class="pw-sheet" data-view="formulario" aria-labelledby="pw-form-title">
     <h1 id="pw-form-title">Crea una muestra de tu web</h1>
-    <p class="pw-lead">Elige una actividad y los colores de tu empresa. Podrás recorrer tu página de muestra y probar su sección de contacto.</p>
+    <p class="pw-lead">Escribe el nombre de tu empresa, busca tu actividad y elige los colores y las secciones para ver tu página.</p>
     <div class="pw-compose">
       <form id="pw-config" method="dialog">
         <label for="pw-name">Nombre que quieres en la página</label>
@@ -95,6 +95,22 @@
           <label>Color principal <input type="color" id="pw-primary" value="#13475a" name="principal"></label>
           <label>Color de acento <input type="color" id="pw-accent" value="#efd59e" name="acento"></label>
         </div>
+        <fieldset class="pw-choose-sections" aria-describedby="pw-section-hint pw-picked-sections" hidden>
+          <legend>Secciones de tu página</legend>
+          <p id="pw-section-hint">Inicio está incluido. Marca las otras secciones que quieres mostrar.</p>
+          <div class="pw-section-options">
+            <label><input type="checkbox" data-seccion-opcional="servicios" checked> <span data-offer-name>Catálogo o servicios</span></label>
+            <label><input type="checkbox" data-seccion-opcional="contacto" checked> Contacto</label>
+            <label><input type="checkbox" data-seccion-opcional="blog" checked> Blog</label>
+            <label><input type="checkbox" data-seccion-opcional="documentos" checked> Documentos</label>
+            <label><input type="checkbox" data-seccion-opcional="nosotros" checked> Quiénes somos</label>
+            <label><input type="checkbox" data-seccion-opcional="recursos" checked> Recursos</label>
+            <label><input type="checkbox" data-seccion-opcional="cobertura" checked> Cobertura</label>
+            <label><input type="checkbox" data-seccion-opcional="preguntas" checked> Preguntas frecuentes</label>
+            <label><input type="checkbox" data-seccion-opcional="novedades" checked> Novedades</label>
+          </div>
+          <p id="pw-picked-sections" aria-live="polite"></p>
+        </fieldset>
         <details class="pw-optional" id="pw-own-services">
           <summary><b data-custom-summary>Añadir mis líneas de productos</b> <span>(opcional)</span></summary>
           <label for="pw-services" data-custom-label>Hasta tres líneas de productos, una por renglón</label>
@@ -107,7 +123,7 @@
             <label for="pw-phone">Teléfono<input id="pw-phone" name="telefono" type="tel" maxlength="45" autocomplete="off" placeholder="(809) 555-0100"></label>
           </div>
         </details>
-        <button class="pw-button pw-action-solid" type="submit">Generar mi página de muestra</button>
+        <button class="pw-button pw-action-solid" type="submit">Ver mi página web</button>
       </form>
       <aside class="pw-swatch" aria-label="Vista del nombre y los colores elegidos">
         <div class="pw-swatch-top"><span class="pw-monogram" data-initials>TE</span><span data-company>Tu empresa</span></div>
@@ -178,23 +194,21 @@
         <div class="pw-featured">
           <div class="pw-featured-heading">
             <div><h3 data-services-heading>Líneas de productos</h3><p class="pw-catalog-cap" data-limit></p></div>
-            <button type="button" class="pw-hero-secondary" data-page="servicios" data-home-catalog-link hidden><span data-explore>Ver el catálogo</span> →</button>
+            <button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver el catálogo</span> →</button>
           </div>
-          <div class="pw-hero-list" data-home-services></div>
-          <div class="pw-catalog-grid" data-home-catalog hidden></div>
+          <div class="pw-catalog-grid" data-home-catalog></div>
         </div>
         <div class="pw-close-sale"><div><h3 data-invite>Hablemos de tu pedido.</h3><p data-intake></p></div><button type="button" class="pw-site-cta" data-quote="">Cotizar mi pedido</button>
         </div>
       </section>
       <section data-site-view="servicios" class="pw-inside" aria-labelledby="pw-services-title" hidden>
         <p class="pw-activity" data-company>Tu empresa</p>
-        <h2 class="pw-display" id="pw-services-title" data-offer-name>Catálogo</h2>
+        <h2 class="pw-display" id="pw-services-title" data-offer-title>Catálogo</h2>
         <p data-services-intro class="pw-services-intro"></p>
         <p class="pw-catalog-cap" data-limit></p>
         <div class="pw-help-slot" data-help-slot></div>
-        <div class="pw-service-list" data-service-list></div>
-        <div class="pw-catalogo" data-catalogo-avanzado hidden>
-          <div class="pw-catalog-tools">
+        <div class="pw-catalogo">
+          <div class="pw-catalog-tools" data-catalog-tools hidden>
             <label for="pw-filter">Buscar <span data-catalog-term>productos o servicios</span>
               <input id="pw-filter" type="search" placeholder="Escribe para buscar">
             </label>
@@ -202,9 +216,9 @@
               <select id="pw-category"></select>
             </label>
           </div>
-          <p class="pw-catalog-count" data-catalog-count aria-live="polite"></p>
+          <p class="pw-catalog-count" data-catalog-count aria-live="polite" hidden></p>
           <div class="pw-catalog-grid" data-catalog-grid></div>
-          <section class="pw-cart" aria-labelledby="pw-cart-title">
+          <section class="pw-cart" aria-labelledby="pw-cart-title" hidden>
             <div class="pw-cart-head"><h3 id="pw-cart-title">Tu cotización</h3><span data-cart-count aria-live="polite">Sin artículos seleccionados</span></div>
             <ul class="pw-cart-items" data-cart-items hidden></ul>
             <button type="button" class="pw-site-cta" data-cotizar-lista disabled>Ver mensaje para WhatsApp</button>
@@ -214,6 +228,7 @@
             </div>
           </section>
         </div>
+        <p class="pw-chat-status" role="status" data-chat-status hidden></p>
         <div data-catalog-request></div>
         <button type="button" class="pw-site-cta" data-catalog-cta data-quote="">Solicitar una cotización</button>
       </section>

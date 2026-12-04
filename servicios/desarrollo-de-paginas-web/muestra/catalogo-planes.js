@@ -1,6 +1,6 @@
-import {sectores} from "./catalogo.js";
+import {sectores} from "./catalogo.js?v=20261204catalogos";
 import {normalizar, mismoNombre} from "./buscador.js?v=20261204planes";
-import {fichasDeCatalogo} from "./contenido-planes.js?v=20261204planes";
+import {fichasDeCatalogo} from "./contenido-planes.js?v=20261204catalogos";
 
 export function conectarCatalogo(root, mostrarCatalogo) {
   const q = selector => root.querySelector(selector);
@@ -12,12 +12,17 @@ export function conectarCatalogo(root, mostrarCatalogo) {
   const pedido = new Map();
   let empresa = "";
   let firmaCatalogo = "";
+  let usarCantidades = false;
+  let sonPropiedades = false;
 
-  function actualizar(actividad, datos) {
+  function actualizar(actividad, datos, plan) {
     empresa = datos.nombre;
+    const avanzado = plan !== "esencial";
+    usarCantidades = avanzado && Boolean(datos.sector.catalogo);
+    sonPropiedades = Boolean(datos.sector.propiedades);
     const originales = sectores[actividad].servicios;
     const lineas = datos.sector.consultas ? originales : datos.servicios;
-    const firma = JSON.stringify([actividad, datos.nombre, datos.actividad, lineas]);
+    const firma = JSON.stringify([plan, actividad, datos.nombre, datos.actividad, lineas]);
     if (firma !== firmaCatalogo) {
       const ejemplos = fichasDeCatalogo[actividad];
       firmaCatalogo = firma;
@@ -25,11 +30,13 @@ export function conectarCatalogo(root, mostrarCatalogo) {
       pedido.clear();
       for (const [grupo, [categoria, descripcion]] of lineas.entries()) {
         const numero = originales.findIndex(([nombre]) => mismoNombre(nombre, categoria));
-        const productos = (numero >= 0 ? ejemplos?.[numero] : undefined) || [categoria];
-        for (const [posicion, nombre] of productos.entries()) {
-          if (elementos.size >= 30) break;
-          const clave = `${grupo}-${posicion}`;
-          elementos.set(clave, { clave, nombre, categoria, descripcion, grupo });
+        const fichas = ejemplos?.[numero] || [categoria];
+        const visibles = avanzado ? fichas : fichas.slice(0, 1);
+        for (const [posicion, ficha] of visibles.entries()) {
+          if (elementos.size >= (avanzado ? 30 : 10)) break;
+          const clave = grupo + "-" + posicion;
+          const contenido = typeof ficha === "string" ? { nombre: ficha } : ficha;
+          elementos.set(clave, { clave, categoria, descripcion, grupo, ...contenido });
         }
       }
       categorias.replaceChildren(
@@ -38,10 +45,14 @@ export function conectarCatalogo(root, mostrarCatalogo) {
       );
       filtro.value = "";
     }
-    q("[data-catalog-term]").textContent = datos.sector.catalogo ? "productos" : "servicios";
+    q("[data-catalog-tools]").hidden = !avanzado;
+    q("[data-catalog-count]").hidden = !avanzado;
+    q(".pw-cart").hidden = !usarCantidades;
+    q("[data-catalog-term]").textContent = sonPropiedades ? "propiedades" : datos.sector.catalogo ? "productos" : "servicios";
     dibujarCatalogo();
     dibujarDestacados();
     dibujarPedido();
+    return [...elementos.values()];
   }
 
   function elemento(tag, clase, texto) {
@@ -51,14 +62,33 @@ export function conectarCatalogo(root, mostrarCatalogo) {
     return nodo;
   }
 
+  function fotografia([archivo, descripcion]) {
+    const img = elemento("img", "pw-item-photo");
+    img.width = 960;
+    img.height = 640;
+    img.alt = descripcion;
+    img.decoding = "async";
+    img.src = "./imagenes/" + archivo;
+    return img;
+  }
+
   function ficha(item, destacada) {
     const tarjeta = elemento("article", "pw-item");
     tarjeta.dataset.item = item.clave;
+    if (item.fotos) tarjeta.append(fotografia(item.fotos[0]));
     tarjeta.append(
       elemento("p", "pw-item-group", item.categoria),
       elemento("h3", null, item.nombre)
     );
+    if (item.ubicacion) {
+      tarjeta.append(
+        elemento("p", "pw-item-place", item.ubicacion),
+        elemento("p", "pw-item-description", item.caracteristicas),
+        elemento("p", "pw-item-price", item.precio)
+      );
+    }
     if (destacada) {
+      if (!item.fotos) tarjeta.append(elemento("p", "pw-item-description", item.descripcion));
       const ir = elemento("button", "pw-item-go", "Ver ficha →");
       ir.type = "button";
       ir.dataset.ficha = item.clave;
@@ -68,11 +98,24 @@ export function conectarCatalogo(root, mostrarCatalogo) {
     }
 
     const detalle = document.createElement("details");
-    const resumen = elemento("summary", "pw-item-more", "Ver ficha");
+    const resumen = elemento("summary", "pw-item-more", item.fotos ? "Ver fotos y detalles" : "Ver ficha");
     resumen.setAttribute("aria-label", "Ver ficha de " + item.nombre);
     detalle.append(resumen, elemento("p", null, item.descripcion));
+    if (item.fotos) detalle.append(fotografia(item.fotos[1]));
+    tarjeta.append(detalle);
 
     const acciones = elemento("div", "pw-item-actions");
+    tarjeta.append(acciones);
+    if (!usarCantidades) {
+      const texto = sonPropiedades ? "Consultar por WhatsApp" : "Cotizar por WhatsApp";
+      const consultar = elemento("button", null, texto);
+      consultar.type = "button";
+      consultar.dataset.whatsapp = item.clave;
+      consultar.setAttribute("aria-label", texto + " " + item.nombre);
+      acciones.append(consultar);
+      return tarjeta;
+    }
+
     const cantidad = elemento("label", null, "Cant.");
     const entrada = document.createElement("input");
     entrada.type = "number";
@@ -88,7 +131,6 @@ export function conectarCatalogo(root, mostrarCatalogo) {
     agregar.dataset.agregarItem = item.clave;
     agregar.setAttribute("aria-label", "Añadir a cotización " + item.nombre);
     acciones.append(cantidad, agregar);
-    tarjeta.append(detalle, acciones);
     return tarjeta;
   }
 
@@ -102,7 +144,7 @@ export function conectarCatalogo(root, mostrarCatalogo) {
     const categoria = categorias.value;
     const coincidencias = [...elementos.values()].filter(item =>
       (categoria === "" || String(item.grupo) === categoria)
-        && normalizar(item.nombre + " " + item.categoria).includes(texto)
+        && normalizar([item.nombre, item.categoria, item.ubicacion].filter(Boolean).join(" ")).includes(texto)
     );
     cuadricula.replaceChildren(...coincidencias.map(item => ficha(item, false)));
     q("[data-catalog-count]").textContent = coincidencias.length === 0

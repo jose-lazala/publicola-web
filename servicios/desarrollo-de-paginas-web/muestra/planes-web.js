@@ -18,3 +18,7 @@ export function esPlanWeb(plan) {
 export function seccionDisponible(plan, seccion) {
   return Object.hasOwn(minimoPorSeccion, seccion) && nivelDelPlan[plan] >= minimoPorSeccion[seccion];
 }
+
+export function esSeccionOpcional(seccion) {
+  return seccion !== "inicio" && Object.hasOwn(minimoPorSeccion, seccion);
+}
