@@ -31,7 +31,7 @@ function decodificar(clave) {
 export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
   const q = selector => root.querySelector(selector);
   const dialogo = q(".pw-envio");
-  const adjuntar = q("[data-compartir-archivo]");
+  const compartir = q("[data-compartir-archivo]");
   const enviar = q("[data-enviar-enlace]");
   const descargar = q("[data-descargar-envio]");
   const estado = q("[data-pdf-estado]");
@@ -58,11 +58,6 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
     elemento.download = nombre;
     elemento.hidden = false;
   }
-  function botonPrincipal(esAdjunto) {
-    enviar.classList.toggle("pw-action-outline", esAdjunto);
-    enviar.classList.toggle("pw-action-solid", !esAdjunto);
-    adjuntar.hidden = !esAdjunto;
-  }
   q("[data-hire]").addEventListener("click", async () => {
     const d = obtenerPerfil();
     const clave = codificar(d);
@@ -75,10 +70,10 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
       + " para " + d.nombre.trim() + ".\nDiseño en PDF: " + url.href;
     enviar.href = "https://wa.me/18297856028?text=" + encodeURIComponent(mensaje);
     q("[data-pdf-nombre]").textContent = nombrePlan ? d.nombre.trim() + " · " + nombrePlan : d.nombre.trim();
+    archivo = null;
     descargar.hidden = true;
-    adjuntar.disabled = false;
-    botonPrincipal(false);
-    estado.textContent = "Preparando tu archivo PDF…";
+    compartir.disabled = true;
+    estado.textContent = "Preparando tu PDF…";
     dialogo.showModal();
     try {
       const pdf = await preparar(clave, d.nombre.trim());
@@ -86,28 +81,31 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
       archivo = pdf;
       urlEnvio = URL.createObjectURL(pdf);
       enlaceDescarga(descargar, urlEnvio, pdf.name);
-      const admiteArchivo = !!(navigator.share && navigator.canShare?.({files:[pdf]}));
-      botonPrincipal(admiteArchivo);
-      estado.textContent = admiteArchivo
-        ? "Para enviar el archivo, elige WhatsApp y el chat de Publicola (+1 829-785-6028)."
-        : "El mensaje a Publicola incluirá el enlace al diseño. Para enviarlo como archivo, descarga el PDF y adjúntalo en ese chat.";
+      compartir.hidden = false;
+      compartir.disabled = false;
+      estado.textContent = "";
     } catch {
-      if (turno === versionEnvio) estado.textContent = "Puedes enviar el enlace por WhatsApp. El PDF se preparará al abrirlo.";
+      if (turno === versionEnvio) estado.textContent = "Vuelve a abrir esta ventana para preparar el PDF o comparte tu diseño por WhatsApp.";
     }
   });
-  adjuntar.addEventListener("click", async () => {
+  compartir.addEventListener("click", async () => {
     if (!archivo) return;
+    const datos = {files:[archivo]};
+    if (!navigator.share || !navigator.canShare?.(datos)) {
+      descargar.click();
+      estado.textContent = "Puedes adjuntar el PDF descargado en la aplicación que prefieras.";
+      return;
+    }
     const turno = versionEnvio;
-    adjuntar.disabled = true;
+    compartir.disabled = true;
     try {
-      // La hoja de compartir requiere un gesto del visitante con el archivo ya preparado.
-      await navigator.share({files:[archivo]});
+      await navigator.share(datos);
     } catch (error) {
       if (turno === versionEnvio && error.name !== "AbortError") {
-        estado.textContent = "Puedes enviar el enlace al PDF directamente al WhatsApp de Publicola.";
+        estado.textContent = "Descarga el PDF y compártelo desde la aplicación que prefieras.";
       }
     } finally {
-      if (turno === versionEnvio) adjuntar.disabled = false;
+      if (turno === versionEnvio) compartir.disabled = false;
     }
   });
   dialogo.addEventListener("close", () => {

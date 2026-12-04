@@ -1,6 +1,6 @@
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js?v=20261204catalogos";
 import {crearBuscador, indexar, mismoNombre} from "./buscador.js?v=20261204planes";
-import {conectarEnvio} from "./envio-muestra.js?v=20261204catalogos";
+import {conectarEnvio} from "./envio-muestra.js?v=20261204compartir";
 import {planesWeb, esPlanWeb, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261204nosotros";
 import {articulos} from "./contenido-planes.js?v=20261204catalogos";
 import {conectarCatalogo} from "./catalogo-planes.js?v=20261204catalogos";
