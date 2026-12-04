@@ -1,11 +1,12 @@
 import {paletas, sectores} from "./catalogo.js";
+import {esPlanWeb, planesWeb} from "./planes-web.js?v=20261204planes";
 
 // Un enlace conserva la configuración del diseño para abrir su PDF en otro dispositivo.
 // Los valores del formulario de consultas de prueba nunca forman parte del enlace.
 function codificar(d) {
   const valores = [d.nombre.trim(), d.sector, d.paleta, d.otra || "",
     d.paleta === "propia" ? d.principal + d.acento : "", d.servicios,
-    d.contacto.direccion, d.contacto.telefono, d.sinFoto ? "1" : ""];
+    d.contacto.direccion, d.contacto.telefono, d.sinFoto ? "1" : "", d.plan || ""];
   while (valores.at(-1) === "") valores.pop();
   const bytes = new TextEncoder().encode(JSON.stringify(valores));
   return "1." + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -15,14 +16,14 @@ function decodificar(clave) {
   if (!/^1\.[\w-]{1,5200}$/.test(clave)) throw new Error("Enlace inválido");
   const binario = atob(clave.slice(2).replace(/-/g, "+").replace(/_/g, "/"));
   const valores = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(Uint8Array.from(binario, c => c.charCodeAt(0))));
-  const limites = [60, 70, 15, 70, 14, 180, 180, 45, 1];
+  const limites = [60, 70, 15, 70, 14, 180, 180, 45, 1, 16];
   if (!Array.isArray(valores) || valores.length < 3 || valores.length > limites.length ||
       !valores.every((v, i) => typeof v === "string" && v.length <= limites[i])) throw new Error("Diseño inválido");
-  const [nombre, sector, paleta, otra = "", colores = "", servicios = "", direccion = "", telefono = "", sinFoto = ""] = valores;
+  const [nombre, sector, paleta, otra = "", colores = "", servicios = "", direccion = "", telefono = "", sinFoto = "", plan = ""] = valores;
   if (!nombre.trim() || !Object.hasOwn(sectores, sector) || (sector === "otra" && !otra.trim()) ||
       !(paleta === "propia" ? /^(#[\da-f]{6}){2}$/i.test(colores) : Object.hasOwn(paletas, paleta)) ||
-      servicios.split(/\r?\n/).filter(s => s.trim()).length > 3 || !["1",""].includes(sinFoto)) throw new Error("Diseño inválido");
-  return {nombre, sector, otra, paleta, principal:colores.slice(0,7), acento:colores.slice(7),
+      servicios.split(/\r?\n/).filter(s => s.trim()).length > 3 || !["1",""].includes(sinFoto) || (plan && !esPlanWeb(plan))) throw new Error("Diseño inválido");
+  return {nombre, sector, otra, paleta, plan, principal:colores.slice(0,7), acento:colores.slice(7),
     servicios, contacto:{direccion, telefono}, sinFoto:sinFoto === "1"};
 }
 
@@ -45,7 +46,8 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
     if (cache?.clave === clave) return cache.promesa;
     const copia = q(".pw-site").cloneNode(true);
     const estilo = root.style.cssText;
-    const promesa = import("./diseno-pdf.js").then(modulo => modulo.generarPdf(copia, estilo, nombre));
+    const plan = root.dataset.plan;
+    const promesa = import("./diseno-pdf.js?v=20261204planes").then(modulo => modulo.generarPdf(copia, estilo, nombre, plan));
     cache = {clave, promesa};
     promesa.catch(() => { if (cache?.promesa === promesa) cache = null; });
     return promesa;
@@ -65,10 +67,13 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
     const clave = codificar(d);
     const turno = ++versionEnvio;
     const url = new URL(location.pathname, location.origin);
+    if (esPlanWeb(d.plan)) url.searchParams.set("plan", d.plan);
     url.hash = "pdf=" + clave;
-    const mensaje = "Me interesa una página web como esta para " + d.nombre.trim() + ".\nDiseño en PDF: " + url.href;
+    const nombrePlan = planesWeb[d.plan];
+    const mensaje = (nombrePlan ? "Me interesa el plan " + nombrePlan : "Me interesa una página web como esta")
+      + " para " + d.nombre.trim() + ".\nDiseño en PDF: " + url.href;
     enviar.href = "https://wa.me/18297856028?text=" + encodeURIComponent(mensaje);
-    q("[data-pdf-nombre]").textContent = d.nombre.trim();
+    q("[data-pdf-nombre]").textContent = nombrePlan ? d.nombre.trim() + " · " + nombrePlan : d.nombre.trim();
     descargar.hidden = true;
     adjuntar.disabled = false;
     botonPrincipal(false);

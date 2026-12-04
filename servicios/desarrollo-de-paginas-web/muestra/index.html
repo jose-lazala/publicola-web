@@ -25,7 +25,8 @@
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
   <link rel="stylesheet" href="./muestra.css?v=3">
-  <script type="module" src="./muestra.js?v=3"></script>
+  <link rel="stylesheet" href="./planes-web.css?v=20261204planes">
+  <script type="module" src="./muestra.js?v=20261204planes"></script>
 </head>
 <body class="b-sitio">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -62,8 +63,18 @@
 </header>
 <main id="contenido"><div id="muestra-web-publicola" lang="es-DO">
   <noscript><p>Activa JavaScript para generar tu muestra. <a href="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">Abrir el formulario en Publicola</a></p></noscript>
+  <div class="pw-planbar" data-pw-planbar>
+    <a class="pw-back" href="../">← Volver a los planes</a>
+    <label for="pw-plan-demo">Plan de tu página
+      <select id="pw-plan-demo" data-plan-demo>
+        <option value="esencial">Web Esencial</option>
+        <option value="profesional">Web Profesional</option>
+        <option value="inteligente">Web Inteligente</option>
+      </select>
+    </label>
+    <span class="pw-section-count" data-section-count></span>
+  </div>
   <section class="pw-sheet" data-view="formulario" aria-labelledby="pw-form-title">
-    <a class="pw-back" href="../">Volver a Desarrollo de páginas web</a>
     <h1 id="pw-form-title">Crea una muestra de tu web</h1>
     <p class="pw-lead">Elige una actividad y los colores de tu empresa. Podrás recorrer tu página de muestra y probar su sección de contacto.</p>
     <div class="pw-compose">
@@ -120,16 +131,28 @@
           <span class="pw-sr" role="status" aria-live="polite"></span>
         </div>
         <span id="pw-example-ayuda" class="pw-pista-rapida">Escribe para buscar tu actividad.</span></div>
-      <div><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><button class="pw-hire" data-hire type="button" aria-haspopup="dialog">Quiero una web así</button><a class="pw-back" href="../">Ver planes</a></div>
+      <div><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><button class="pw-hire" data-hire type="button" aria-haspopup="dialog">Quiero una web así</button></div>
     </div>
     <div class="pw-site" aria-label="Diseño de la página de muestra">
       <header class="pw-site-head">
         <button type="button" class="pw-wordmark" data-page="inicio"><span class="pw-monogram" data-initials>TE</span><span data-company>Tu empresa</span></button>
-        <nav class="pw-site-nav" aria-label="Navegación de la página de muestra">
-          <button type="button" data-page="inicio" aria-current="page">Inicio</button>
-          <button type="button" data-page="servicios" data-offer-name>Catálogo</button>
-          <button type="button" data-page="contacto">Contacto</button>
-        </nav>
+        <nav class="pw-site-nav" aria-label="Navegación de tu página">
+  <button type="button" data-page="inicio" aria-current="page">Inicio</button>
+  <button type="button" data-page="servicios" data-offer-name>Catálogo</button>
+  <button type="button" data-page="blog" hidden>Blog</button>
+  <button type="button" data-page="documentos" hidden>Documentos</button>
+  <button type="button" data-page="contacto">Contacto</button>
+  <details class="pw-more-nav" data-site-more hidden>
+    <summary>Más secciones <span aria-hidden="true">⌄</span></summary>
+    <div class="pw-more-menu">
+      <button type="button" data-page="nosotros">Quiénes somos</button>
+      <button type="button" data-page="recursos">Recursos</button>
+      <button type="button" data-page="cobertura">Cobertura</button>
+      <button type="button" data-page="preguntas">Preguntas frecuentes</button>
+      <button type="button" data-page="novedades">Novedades</button>
+    </div>
+  </details>
+</nav>
       </header>
       <section data-site-view="inicio" aria-labelledby="pw-hero">
         <div class="pw-hero">
@@ -151,7 +174,15 @@
               <button type="button" class="pw-site-cta" data-quote-choice><span data-request-action>Cotizar mi pedido</span><span aria-hidden="true">→</span></button>
           </div>
         </div>
-        <div class="pw-featured"><div class="pw-featured-heading"><h3 data-services-heading>Líneas de productos</h3></div><div class="pw-hero-list" data-home-services></div></div>
+        <div class="pw-help-slot" data-help-slot></div>
+        <div class="pw-featured">
+          <div class="pw-featured-heading">
+            <div><h3 data-services-heading>Líneas de productos</h3><p class="pw-catalog-cap" data-limit></p></div>
+            <button type="button" class="pw-hero-secondary" data-page="servicios" data-home-catalog-link hidden><span data-explore>Ver el catálogo</span> →</button>
+          </div>
+          <div class="pw-hero-list" data-home-services></div>
+          <div class="pw-catalog-grid" data-home-catalog hidden></div>
+        </div>
         <div class="pw-close-sale"><div><h3 data-invite>Hablemos de tu pedido.</h3><p data-intake></p></div><button type="button" class="pw-site-cta" data-quote="">Cotizar mi pedido</button>
         </div>
       </section>
@@ -159,11 +190,35 @@
         <p class="pw-activity" data-company>Tu empresa</p>
         <h2 class="pw-display" id="pw-services-title" data-offer-name>Catálogo</h2>
         <p data-services-intro class="pw-services-intro"></p>
+        <p class="pw-catalog-cap" data-limit></p>
+        <div class="pw-help-slot" data-help-slot></div>
         <div class="pw-service-list" data-service-list></div>
+        <div class="pw-catalogo" data-catalogo-avanzado hidden>
+          <div class="pw-catalog-tools">
+            <label for="pw-filter">Buscar <span data-catalog-term>productos o servicios</span>
+              <input id="pw-filter" type="search" placeholder="Escribe para buscar">
+            </label>
+            <label for="pw-category">Categoría
+              <select id="pw-category"></select>
+            </label>
+          </div>
+          <p class="pw-catalog-count" data-catalog-count aria-live="polite"></p>
+          <div class="pw-catalog-grid" data-catalog-grid></div>
+          <section class="pw-cart" aria-labelledby="pw-cart-title">
+            <div class="pw-cart-head"><h3 id="pw-cart-title">Tu cotización</h3><span data-cart-count aria-live="polite">Sin artículos seleccionados</span></div>
+            <ul class="pw-cart-items" data-cart-items hidden></ul>
+            <button type="button" class="pw-site-cta" data-cotizar-lista disabled>Ver mensaje para WhatsApp</button>
+            <div class="pw-order-message" data-order-message hidden>
+              <h4>Mensaje de ejemplo para WhatsApp</h4>
+              <p data-order-copy role="status"></p>
+            </div>
+          </section>
+        </div>
         <div data-catalog-request></div>
         <button type="button" class="pw-site-cta" data-catalog-cta data-quote="">Solicitar una cotización</button>
       </section>
       <section data-site-view="contacto" class="pw-inside" aria-labelledby="pw-contact-title" hidden>
+        <div class="pw-help-slot" data-help-slot></div>
         <div class="pw-contact-layout"><div class="pw-contact-story">
           <p class="pw-activity" data-company>Tu empresa</p>
           <h2 class="pw-display" id="pw-contact-title">Contacto</h2>
@@ -172,7 +227,7 @@
             <dl><div class="pw-contact-row" data-contacto="direccion"><dt>Dirección</dt><dd data-address-value></dd></div>
             <div class="pw-contact-row" data-contacto="telefono"><dt>Teléfono</dt><dd data-phone-value></dd></div></dl>
           </address>
-          <div class="pw-contact-chat"><a class="pw-site-cta" data-business-chat target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a><button class="pw-site-cta" type="button" data-sample-chat>Escribir por WhatsApp</button></div>
+          <div class="pw-contact-chat"><a class="pw-site-cta" data-business-chat target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a><button class="pw-site-cta" type="button" data-sample-chat>Cotizar por WhatsApp</button></div>
           <p class="pw-chat-status" role="status" data-chat-status hidden></p>
         </div>
         <form class="pw-contact-form" id="pw-demo-contact" method="dialog">
@@ -187,7 +242,127 @@
           <div class="pw-contact-bottom"><button type="submit" class="pw-site-cta" data-demo-action>Probar solicitud de cotización</button><span>El mensaje de prueba se queda en esta muestra.</span></div>
         </form>
         </div>
+        <div class="pw-qa" aria-label="Preguntas frecuentes" data-faq-in-contact>
+          <h3>Preguntas frecuentes</h3>
+          <details>
+            <summary>¿Cómo solicito una cotización?</summary>
+            <p>Elige lo que te interesa en el catálogo o escríbenos desde Contacto. Puedes usar el formulario o WhatsApp.</p>
+          </details>
+          <details>
+            <summary>¿Qué datos debo incluir?</summary>
+            <p data-intake></p>
+          </details>
+        </div>
         <p class="pw-demo-status" role="status" hidden>Prueba completada. En tu web publicada, la consulta llegaría al correo de tu empresa.</p>
+      </section>
+      <section data-site-view="blog" class="pw-inside pw-blog" aria-labelledby="pw-blog-titulo" hidden>
+        <article class="pw-nota">
+          <header>
+            <p class="pw-activity">Artículo del día</p>
+            <h2 class="pw-display" id="pw-blog-titulo" data-blog-title></h2>
+            <p class="pw-byline">Por <span data-company></span></p>
+          </header>
+          <figure data-blog-figure hidden>
+            <img data-blog-photo width="900" height="600" alt="">
+          </figure>
+          <div class="pw-nota-copy">
+            <p data-blog-lead></p>
+            <p data-blog-close></p>
+          </div>
+        </article>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+      <section data-site-view="recursos" class="pw-inside pw-recursos" aria-labelledby="pw-recursos-titulo" hidden>
+        <h2 class="pw-display" id="pw-recursos-titulo">Recursos</h2>
+        <div class="pw-extra-grid">
+          <article class="pw-resource">
+            <h3>Guía para preparar tu solicitud</h3>
+            <p data-intake></p>
+            <button type="button" class="pw-site-cta" data-quote="">Solicitar una cotización</button>
+          </article>
+          <article class="pw-resource">
+            <h3>Encuentra lo que necesitas</h3>
+            <p data-services-intro></p>
+            <button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver los servicios</span> →</button>
+          </article>
+        </div>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+
+      <section data-site-view="nosotros" class="pw-inside pw-nosotros" aria-labelledby="pw-nosotros-titulo" hidden>
+        <div class="pw-extra-grid">
+          <div>
+            <p class="pw-activity" data-sector-label></p>
+            <h2 class="pw-display" id="pw-nosotros-titulo">Quiénes somos</h2>
+            <p class="pw-hero-copy" data-intro></p>
+            <button type="button" class="pw-hero-secondary" data-page="contacto">Habla con nosotros →</button>
+          </div>
+          <div class="pw-nosotros-ficha">
+            <span class="pw-monogram" data-initials aria-hidden="true"></span>
+            <h3 data-company></h3>
+            <ul data-about-services aria-label="Lo que ofrecemos"></ul>
+          </div>
+        </div>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+      <section data-site-view="documentos" class="pw-inside" aria-labelledby="pw-documentos-titulo" hidden>
+        <h2 id="pw-documentos-titulo" class="pw-display">Documentos</h2>
+        <div class="pw-extra-grid">
+          <article class="pw-resource">
+            <h3>Perfil de la empresa</h3>
+            <details><summary>Ver documento de ejemplo</summary><p data-intro></p></details>
+          </article>
+          <article class="pw-resource">
+            <h3>Información para cotizar</h3>
+            <details><summary>Ver guía de ejemplo</summary><p data-intake></p></details>
+          </article>
+        </div>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+      <section data-site-view="cobertura" class="pw-inside" aria-labelledby="pw-cobertura-titulo" hidden>
+        <h2 id="pw-cobertura-titulo" class="pw-display">Cobertura</h2>
+        <p class="pw-hero-copy">Compártenos tu sector, municipio o provincia para confirmar si podemos atenderte allí.</p>
+        <button type="button" class="pw-site-cta" data-page="contacto">Consultar cobertura</button>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+      <section data-site-view="preguntas" class="pw-inside" aria-labelledby="pw-preguntas-titulo" hidden>
+        <h2 id="pw-preguntas-titulo" class="pw-display">Preguntas frecuentes</h2>
+        <div class="pw-qa"><details>
+        <summary>¿Cómo solicito una cotización?</summary>
+        <p>Elige lo que te interesa en el catálogo o escríbenos desde Contacto. Puedes usar el formulario o WhatsApp.</p>
+      </details>
+      <details>
+        <summary>¿Qué datos debo incluir?</summary>
+        <p data-intake></p>
+      </details></div>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+      <section data-site-view="novedades" class="pw-inside" aria-labelledby="pw-novedades-titulo" hidden>
+        <h2 id="pw-novedades-titulo" class="pw-display">Novedades</h2>
+        <article class="pw-resource pw-novedad">
+          <h3>Prepara tu cotización en un solo mensaje</h3>
+          <p>Explora las fichas y reúne lo que te interesa. Puedes indicar cantidades antes de abrir el mensaje de WhatsApp.</p>
+          <button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver opciones</span> →</button>
+        </article>
+        <div class="pw-help-slot" data-help-slot></div>
+      </section>
+      <section class="pw-redes" aria-labelledby="pw-redes-titulo">
+        <h2 id="pw-redes-titulo">Síguenos en redes</h2>
+        <div class="pw-redes-grid">
+          <button type="button" class="pw-red-link" data-red="Facebook" aria-controls="pw-red-demo">
+            <span class="pw-red-icon pw-facebook" aria-hidden="true">f</span>
+            <span>Facebook</span><span class="pw-red-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="pw-red-link" data-red="Instagram" aria-controls="pw-red-demo">
+            <span class="pw-red-icon pw-instagram" aria-hidden="true"><i class="pw-camera"></i></span>
+            <span>Instagram</span><span class="pw-red-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="pw-red-link" data-red="LinkedIn" aria-controls="pw-red-demo">
+            <span class="pw-red-icon pw-linkedin" aria-hidden="true">in</span>
+            <span>LinkedIn</span><span class="pw-red-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p id="pw-red-demo" class="pw-red-demo" data-red-status role="status" hidden></p>
       </section>
       <footer class="pw-site-foot"><span data-company>Tu empresa</span><button type="button" data-page="contacto">Contacto</button></footer>
     </div>
@@ -213,6 +388,19 @@
     </div>
     <iframe title="Vista del diseño web en PDF" data-visor-pdf hidden></iframe>
   </section>
+  <div class="pw-help" data-help hidden>
+    <aside class="pw-chat" id="pw-chat-demo" aria-label="Asistente virtual de demostración" hidden>
+      <header>
+        <div><strong>Asistente virtual</strong><span>Demostración</span></div>
+        <button type="button" aria-label="Cerrar chat" data-chat-close>×</button>
+      </header>
+      <p>¡Hola! ¿Cómo estás? ¿En qué puedo ayudarte?</p>
+    </aside>
+    <button type="button" class="pw-help-toggle" aria-controls="pw-chat-demo" aria-expanded="false" data-chat-toggle>
+      <span class="pw-help-label">¿Necesitas ayuda?</span>
+      <span class="pw-chat-circle" aria-hidden="true"><i>···</i></span>
+    </button>
+  </div>
   <p class="pw-sr" role="status" aria-live="polite" data-status></p>
 </div></main>
 <footer class="b-pie">

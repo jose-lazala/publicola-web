@@ -1,0 +1,68 @@
+.pu-web-plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2cqw, 22px);
+  margin: 26px 0 20px;
+  align-items: start;
+}
+.pu-web-plan {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(16px, 2.3cqw, 26px);
+  background: #fff;
+  border: 1px solid var(--pu-filete);
+  border-block-start: 3px solid #a9bfef;
+  border-radius: 8px;
+}
+.pu-web-plan--ia { background: #f4f7ff; border-block-start-color: #cd9a34; }
+.pu-web-plans:not(:has(details[open])) { align-items: stretch; }
+.pu-web-plan .pu-web-price {
+  margin: .16em 0;
+  font-size: clamp(1.65em, 3.2cqw, 2.35em);
+  font-weight: 730;
+  line-height: 1.13;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.pu-web-price span { font-size: .56em; margin-right: 2px; letter-spacing: 0; }
+.pu-web-scope { color: var(--pu-sec); font-size: .91em; font-weight: 620; }
+.pu-web-plan .pu-web-highlights { padding-inline-start: 1.12em; margin: .8em 0 1em; }
+.pu-web-highlights li + li, .pu-web-plan .pu-detailbody li + li { margin-top: .46em; }
+.pu-web-highlights li::marker { color: var(--pu-enlace); }
+.pu-web-plan details { margin-top: auto; border-top: 1px solid var(--pu-filete); }
+.pu-web-plan .pu-detailbody p { margin: 0 0 .6em; }
+.pu-web-plan .pu-detailbody ul { padding-inline-start: 1.13em; }
+.pu-web-plan .pu-detailbody li { overflow-wrap: anywhere; }
+.pu-web-plan .pu-whatsapp-directo {
+  justify-content: center;
+  text-align: center;
+  min-height: 46px;
+  margin-top: 5px;
+  line-height: 1.3;
+}
+.pu-web-included {
+  padding: 16px 18px;
+  border: 1px solid #d4e0f7;
+  border-radius: 8px;
+  background: #f1f5fe;
+}
+.pu-web-included .pu-web-included-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+  margin-top: .55em;
+}
+.pu-web-included-grid > div:nth-child(2) { padding-inline-start: 16px; border-inline-start: 1px solid #cfdbf2; }
+.pu-web-included-grid > div:last-child { grid-column: 1 / -1; border-top: 1px solid #cfdbf2; padding-top: 10px; }
+.pu-web-included h3 { font-size: 1em; margin: 0 0 3px; }
+.pu-web-included p { font-size: .91em; color: var(--pu-sec); }
+.pu-web-contact { margin-top: 15px; }
+@container (max-width: 745px) {
+  .pu-web-plans { grid-template-columns: 1fr; }
+  .pu-web-plan .pu-whatsapp-directo { align-self: flex-start; }
+}
+@container (max-width: 510px) {
+  .pu-web-included .pu-web-included-grid { grid-template-columns: 1fr; }
+  .pu-web-included-grid > div:nth-child(2) { border-inline-start: 0; border-top: 1px solid #cfdbf2; padding: 10px 0 0; }
+}

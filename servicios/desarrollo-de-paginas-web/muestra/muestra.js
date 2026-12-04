@@ -1,6 +1,9 @@
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js";
-import {crearBuscador, indexar} from "./buscador.js";
-import {conectarEnvio} from "./envio-muestra.js";
+import {crearBuscador, indexar, mismoNombre} from "./buscador.js?v=20261204planes";
+import {conectarEnvio} from "./envio-muestra.js?v=20261204planes";
+import {planesWeb, esPlanWeb, seccionDisponible} from "./planes-web.js?v=20261204planes";
+import {articulos} from "./contenido-planes.js?v=20261204planes";
+import {conectarCatalogo} from "./catalogo-planes.js?v=20261204planes";
 
 const root = document.getElementById("muestra-web-publicola");
 const q = selector => root.querySelector(selector);
@@ -17,6 +20,13 @@ let pagina = "inicio";
 let paginaAlGenerar = "inicio";
 let sinFotoCompartida = false;
 
+const planInicial = new URLSearchParams(location.search).get("plan");
+const selectorPlan = q("[data-plan-demo]");
+const ayuda = q("[data-help]");
+const chatDemo = q("#pw-chat-demo");
+const actualizarCatalogo = conectarCatalogo(root, () => paginaDeMuestra("servicios", undefined, false));
+let planActual = esPlanWeb(planInicial) ? planInicial : "esencial";
+
 for (const [clave, nombre] of [["grafito","Grafito y ámbar"],["arcilla","Arcilla y lino"]]) {
   fields.paleta.add(new Option(nombre,clave),fields.paleta.querySelector('[value="propia"]'));
 }
@@ -27,7 +37,6 @@ const color = (value, fallback) => /^#[a-f\d]{6}$/i.test(value) ? value : fallba
 const limitar = (s, n) => typeof s === "string" ? s.slice(0, n) : "";
 const limpio = s => s.trim().replace(/\s+/g, " ");
 const listaPropia = () => fields.servicios.value.split(/\r?\n/).map(limpio).filter(Boolean);
-const mismoNombre = (a, b) => a.localeCompare(b, "es", {sensitivity: "base"}) === 0;
 function rgb(hex) { return [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); }
 function mezcla(a, b, peso) {
   const fin = rgb(b);
@@ -54,7 +63,7 @@ function seleccion() {
   const colores = paletas[fields.paleta.value] || [color(fields.principal.value,"#13475a"), color(fields.acento.value,"#efd59e")];
   const servicios = elegidos.length ? elegidos.slice(0,3).map(t => {
     const referencia = sector.servicios.find(([label]) => mismoNombre(label,t));
-    return [t, referencia ? referencia[1] : sector.catalogo ? "Consulta las opciones disponibles y solicita precios para la cantidad que necesitas." : sector.citas ? "Consulta la disponibilidad y solicita una cita con nuestro equipo." : "Consulta qué incluye y solicita una propuesta para tu empresa."];
+    return [t, referencia ? referencia[1] : sector.catalogo ? "Consulta las opciones disponibles y solicita precios para la cantidad que necesitas." : "Consulta qué incluye y solicita una propuesta para tu empresa."];
   }) : sector.servicios;
   return {sector, nombre, actividad:etiquetaActividad, colores, servicios, titular: propia ? nombre : sector.titular};
 }
@@ -101,16 +110,78 @@ function mostrarContacto(datos) {
   chat.hidden = !enlaces.chat;
   if (enlaces.chat) chat.href = enlaces.chat;
   else chat.removeAttribute("href");
-  q("[data-sample-chat]").hidden = Boolean(enlaces.chat);
   q("[data-chat-status]").hidden = true;
 }
-q("[data-sample-chat]").addEventListener("click",() => {
-  const estadoChat = q("[data-chat-status]");
-  estadoChat.textContent = q("[data-example-contact]").hidden
-    ? "Añade el teléfono con su código de país para abrir WhatsApp."
-    : "En la web de tu empresa, este botón abrirá tu chat de WhatsApp.";
-  estadoChat.hidden = false;
-});
+function mostrarCotizacionPorWhatsApp(indice) {
+  const datos = seleccion();
+  const articulo = indice === "" ? "" : datos.servicios[Number(indice)]?.[0];
+  const consulta = articulo ? "Me interesa cotizar «" + articulo + "»." : "Quisiera solicitar una cotización.";
+  const vista = q("[data-chat-status]");
+  vista.hidden = false;
+  vista.textContent = "Mensaje de ejemplo para WhatsApp\nHola, " + datos.nombre + ". " + consulta + " ¿Me indican precio y disponibilidad?";
+}
+function fijarPlan(plan) {
+  planActual = plan;
+  root.dataset.plan = plan;
+  selectorPlan.value = plan;
+  const enlaces = all(".pw-site-nav [data-page]");
+  for (const enlace of enlaces) enlace.hidden = !seccionDisponible(planActual, enlace.dataset.page);
+  q("[data-section-count]").textContent = "Hasta " + enlaces.filter(el => !el.hidden).length + " secciones";
+  const submenu = q("[data-site-more]");
+  submenu.hidden = !seccionDisponible(planActual, "recursos");
+  submenu.open = false;
+  q("[data-faq-in-contact]").hidden = seccionDisponible(planActual, "preguntas");
+  const avanzado = planActual !== "esencial";
+  q("[data-service-list]").hidden = avanzado;
+  q("[data-home-services]").hidden = avanzado;
+  q("[data-catalog-request]").hidden = avanzado;
+  q("[data-home-catalog-link]").hidden = !avanzado;
+  q("[data-home-catalog]").hidden = !avanzado;
+  q("[data-catalogo-avanzado]").hidden = !avanzado;
+  ayuda.hidden = plan !== "inteligente";
+  q(".pw-hero").classList.toggle("pw-hero-avanzada", avanzado);
+  llenar("[data-limit]", avanzado ? "Demostración · hasta 30 productos o servicios" : "Hasta 10 productos o servicios");
+  mostrarChat(false);
+}
+
+const cierresDelBlog = {
+  profesional: "Reúne todo en una sola solicitud e indica qué opciones quieres comparar. Así podremos preparar una cotización para tu caso.",
+  inteligente: "Empieza con lo que ya sabes y señala lo que te falta confirmar. Es una forma sencilla de pedir ayuda y avanzar con la consulta."
+};
+
+function actualizarBlog() {
+  const [tituloProfesional, tituloInteligente, texto] = articulos[actividad] || articulos.otra;
+  const incluido = seccionDisponible(planActual, "blog");
+  const titulo = planActual === "inteligente" ? tituloInteligente : tituloProfesional;
+  q("[data-blog-title]").textContent = incluido ? titulo : "";
+  q("[data-blog-lead]").textContent = incluido ? texto : "";
+  q("[data-blog-close]").textContent = incluido ? cierresDelBlog[planActual] : "";
+
+  const portada = q("[data-page-cover]");
+  const foto = q("[data-blog-photo]");
+  const tienePortada = incluido && !q(".pw-cover").hidden && Boolean(portada.dataset.foto);
+  q("[data-blog-figure]").hidden = !tienePortada;
+  if (tienePortada && foto.dataset.foto !== portada.dataset.foto) {
+    foto.dataset.foto = portada.dataset.foto;
+    foto.alt = portada.alt;
+    foto.src = portada.src;
+  } else if (!tienePortada) {
+    delete foto.dataset.foto;
+    foto.alt = "";
+    foto.removeAttribute("src");
+  }
+}
+
+function colocarAyuda() {
+  const ancla = q(`[data-site-view="${pagina}"] [data-help-slot]`);
+  if (ayuda.parentElement !== ancla) ancla.append(ayuda);
+}
+
+function mostrarChat(abierto) {
+  chatDemo.hidden = !abierto;
+  q("[data-chat-toggle]").setAttribute("aria-expanded", String(abierto));
+}
+
 function aplicarPortada() {
   const clave = sectores[actividad]?.foto;
   const imagen = clave && !sinFotoCompartida && !portadasNoDisponibles.has(clave) && fotos[clave];
@@ -132,6 +203,7 @@ function aplicarPortada() {
       nodo.removeAttribute("src");
     }
   }
+  actualizarBlog();
 }
 q("[data-page-cover]").addEventListener("error",evento => {
   const clave = evento.target.dataset.foto;
@@ -150,6 +222,7 @@ function aplicarIdentidad() {
     "--pw-ink": mezcla(principal,"#0e1b21",.80), "--pw-wash": mezcla(principal,"#ffffff",.94), "--pw-line": mezcla(principal,"#ffffff",.76)};
   Object.entries(colores).forEach(([k,v]) => root.style.setProperty(k,v));
   llenar("[data-company]",datos.nombre);
+  q("[data-red-status]").hidden = true;
   llenar("[data-initials]",iniciales);
   llenar("[data-hero]",datos.titular);
   llenar("[data-sector-label]",datos.actividad);
@@ -157,24 +230,24 @@ function aplicarIdentidad() {
   llenar("[data-services-heading]",datos.sector.encabezado);
   llenar("[data-invite]",datos.sector.invitacion);
   llenar("[data-intake]",datos.sector.solicitud);
-  const {catalogo, citas, consultas} = datos.sector;
-  const textos = consultas ? textosDeOferta.pedidos : catalogo ? textosDeOferta.catalogo : citas ? textosDeOferta.citas : textosDeOferta.servicios;
+  const {catalogo, consultas} = datos.sector;
+  const textos = consultas && planActual === "esencial" ? textosDeOferta.pedidos : catalogo ? textosDeOferta.catalogo : textosDeOferta.servicios;
   llenar("[data-services-intro]",textos.introduccion);
   llenar("[data-offer-name]",textos.nombre);
   llenar("[data-explore]",textos.enlace);
   llenar("[data-interest-prompt]",textos.pregunta);
   llenar("[data-interest-label]",textos.interes);
-  llenar("[data-request-title]",citas ? "Pide una cita" : "Pide una cotización");
-  llenar("[data-request-action]",datos.sector.cotizar);
-  llenar("[data-demo-action]",citas ? "Probar solicitud de cita" : "Probar solicitud de cotización");
+  llenar("[data-request-title]","Pide una cotización");
+  const accion = datos.sector.citas ? "Solicitar información" : datos.sector.cotizar;
+  llenar("[data-request-action]",accion);
+  llenar("[data-demo-action]","Probar solicitud de cotización");
   llenar("[data-custom-summary]",catalogo ? "Añadir mis líneas de productos" : "Añadir mis servicios");
   llenar("[data-custom-label]",catalogo ? "Hasta tres líneas de productos, una por renglón" : "Hasta tres servicios, uno por línea");
-  all("[data-quote='']").forEach(b => {b.textContent = datos.sector.cotizar;});
+  all("[data-quote='']").forEach(b => {b.textContent = accion;});
   const propios = listaPropia().slice(0,3);
   const listado = new Intl.ListFormat("es").format(propios);
   const presentacion = propios.length
     ? catalogo ? "te ofrecemos " + listado + ". Indícanos qué productos buscas y en qué cantidad."
-      : citas ? "atendemos citas de " + listado + ". Elige el motivo de tu visita."
       : "te ofrecemos " + listado + ". Escríbenos para conocer los detalles."
     : datos.sector.intro;
   llenar("[data-intro]","En " + datos.nombre + " " + presentacion);
@@ -187,7 +260,7 @@ function dibujarServicios(datos) {
   const listado = q("[data-service-list]");
   acceso.replaceChildren();
   listado.replaceChildren();
-  const variasLineas = datos.sector.catalogo && !datos.sector.consultas;
+  const variasLineas = planActual !== "esencial" && datos.sector.catalogo && !datos.sector.consultas;
   const general = variasLineas ? "Pedido con varios productos" : "Orientación general";
   q("#pw-interest").replaceChildren(new Option(general,""));
   q("#pw-hero-interest").replaceChildren();
@@ -208,9 +281,9 @@ function dibujarServicios(datos) {
     const cotizar = document.createElement("button");
     cotizar.type = "button";
     cotizar.className = "pw-row-quote";
-    cotizar.dataset.quote = String(i);
-    cotizar.setAttribute("aria-label",(datos.sector.citas ? "Solicitar una cita de " : "Pedir una cotización de ") + nombre);
-    cotizar.textContent = datos.sector.citas ? "Pedir cita" : "Cotizar";
+    cotizar.dataset.whatsapp = String(i);
+    cotizar.setAttribute("aria-label","Cotizar por WhatsApp " + nombre);
+    cotizar.textContent = "Cotizar por WhatsApp";
     fila.append(boton,cotizar);
     acceso.append(fila);
     const detalle = document.createElement("details");
@@ -219,11 +292,17 @@ function dibujarServicios(datos) {
     const p = document.createElement("p");
     p.textContent = descripcion;
     const pedir = cotizar.cloneNode(true);
-    pedir.textContent = datos.sector.citas ? "Solicitar una cita" : datos.sector.catalogo ? "Cotizar estos productos" : "Cotizar este servicio";
+    pedir.textContent = "Cotizar por WhatsApp";
     detalle.append(titulo,p,pedir);
     listado.append(detalle);
   });
   if (variasLineas) q("#pw-hero-interest").append(new Option(general,""));
+  q("[data-about-services]").replaceChildren(...datos.servicios.map(([nombre]) => {
+    const servicio = document.createElement("li");
+    servicio.textContent = nombre;
+    return servicio;
+  }));
+  if (planActual !== "esencial") actualizarCatalogo(actividad, datos);
 }
 function perfil() {
   return {nombre:fields.nombre.value,sector:actividad,otra:actividadPropia,
@@ -302,6 +381,7 @@ function validar() {
 }
 function mostrarVista(vista, enfocar) {
   all("[data-view]").forEach(el => {el.hidden = el.dataset.view !== vista;});
+  q("[data-pw-planbar]").hidden = vista === "pdf";
   if (!enfocar) return;
   const foco = vista === "formulario" ? (paginaAlGenerar === "contacto" ? fields.direccion : fields.nombre) : q(".pw-site-nav [aria-current]");
   foco.focus({preventScroll:true});
@@ -309,19 +389,23 @@ function mostrarVista(vista, enfocar) {
   q("[data-status]").textContent = vista === "formulario" ? "Formulario para personalizar tu página." : "Muestra de " + seleccion().nombre + " generada.";
 }
 function paginaDeMuestra(proxima, indice, enfocar) {
-  pagina = ["inicio","servicios","contacto"].includes(proxima) ? proxima : "inicio";
+  pagina = seccionDisponible(planActual, proxima) ? proxima : "inicio";
+  colocarAyuda();
   all("[data-site-view]").forEach(el=>{el.hidden = el.dataset.siteView !== pagina;});
   all(".pw-site-nav [data-page]").forEach(b=>{
     if (b.dataset.page === pagina) b.setAttribute("aria-current","page");
     else b.removeAttribute("aria-current");
   });
   let foco = q(".pw-site-nav [aria-current]");
-  if (pagina === "servicios" && Number.isInteger(indice)) {
+  if (pagina === "servicios" && Number.isInteger(indice) && planActual === "esencial") {
     const detalles = all("[data-service-list] details");
     detalles.forEach((n,i)=>{n.open = i === indice;});
     if (detalles[indice]) foco = detalles[indice].querySelector("summary");
   }
   if (enfocar) {
+    const menu = q("[data-site-more]");
+    if (foco.closest("[data-site-more]")) foco = menu.querySelector("summary");
+    menu.open = false;
     foco.focus({preventScroll:true});
     if (Number.isInteger(indice)) foco.scrollIntoView({block:"center"});
     else q(".pw-tools").scrollIntoView({block:"start"});
@@ -341,6 +425,19 @@ function iniciarMuestra(destino,enfocar) {
   paginaDeMuestra(destino,undefined,false);
   mostrarVista("muestra",enfocar);
 }
+selectorPlan.addEventListener("change", () => {
+  fijarPlan(selectorPlan.value);
+  const url = new URL(location.href);
+  url.searchParams.set("plan", planActual);
+  history.replaceState(null, "", url);
+  dibujarServicios(aplicarIdentidad());
+  if (!q('[data-view="muestra"]').hidden) {
+    paginaDeMuestra(pagina, undefined, false);
+    recordarVista("muestra");
+  }
+  q("[data-status]").textContent = "Estás viendo " + planesWeb[planActual] + ".";
+});
+
 form.addEventListener("input",e=>{
   if (!e.target.matches('[role="combobox"]')) aplicarIdentidad();
   validar();
@@ -373,7 +470,23 @@ consulta.addEventListener("input",()=>{consulta.setCustomValidity("");q(".pw-dem
 root.addEventListener("click",e=>{
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.action === "configurar") {
+  if (b.hasAttribute("data-chat-toggle")) {
+    mostrarChat(chatDemo.hidden);
+  } else if (b.hasAttribute("data-chat-close")) {
+    mostrarChat(false);
+    q("[data-chat-toggle]").focus();
+  } else if (b.dataset.red) {
+    const estado = q("[data-red-status]");
+    estado.hidden = false;
+    estado.textContent = "Vista previa del enlace a " + seleccion().nombre + " en " + b.dataset.red + ".";
+  } else if (b.hasAttribute("data-sample-chat")) {
+    mostrarCotizacionPorWhatsApp(q("#pw-interest").value);
+  } else if (b.hasAttribute("data-whatsapp")) {
+    q("#pw-interest").value = b.dataset.whatsapp;
+    paginaDeMuestra("contacto", undefined, true);
+    mostrarCotizacionPorWhatsApp(b.dataset.whatsapp);
+    recordarVista("muestra");
+  } else if (b.dataset.action === "configurar") {
     paginaAlGenerar = pagina === "contacto" ? "contacto" : "inicio";
     q("#pw-contact-settings").open = paginaAlGenerar === "contacto";
     mostrarVista("formulario",true);
@@ -381,6 +494,7 @@ root.addEventListener("click",e=>{
   } else if (b.hasAttribute("data-quote") || b.hasAttribute("data-quote-choice")) {
     q("#pw-interest").value = b.hasAttribute("data-quote-choice") ? q("#pw-hero-interest").value : b.dataset.quote;
     q(".pw-demo-status").hidden = true;
+    q("[data-chat-status]").hidden = true;
     paginaDeMuestra("contacto",undefined,true);
     recordarVista("muestra");
   } else if (b.dataset.page || b.hasAttribute("data-servicio")) {
@@ -389,12 +503,22 @@ root.addEventListener("click",e=>{
     recordarVista("muestra");
   }
 });
+root.addEventListener("keydown", evento => {
+  if (evento.key === "Escape" && !chatDemo.hidden && evento.target.closest("[data-help]")) {
+    evento.preventDefault();
+    mostrarChat(false);
+    q("[data-chat-toggle]").focus();
+  }
+});
+
 const leerPdf = conectarEnvio(root, () => ({
-  ...perfil(), sinFoto:Boolean(sectores[actividad]?.foto && q(".pw-cover").hidden)
+  ...perfil(), plan:planActual, sinFoto:Boolean(sectores[actividad]?.foto && q(".pw-cover").hidden)
 }), datos => {
+  fijarPlan(datos.plan || planActual);
   sinFotoCompartida = datos.sinFoto;
   cargarPerfil(datos);
   dibujarServicios(aplicarIdentidad());
+  paginaDeMuestra("inicio", undefined, false);
 });
 function mostrarPdfCompartido() {
   if (!location.hash.startsWith("#pdf=")) return false;
@@ -411,13 +535,25 @@ window.addEventListener("popstate",()=>{
     dibujarServicios(aplicarIdentidad());
   }
   const destino = location.hash.slice(1);
-  if (miPerfil && ["inicio","servicios","contacto"].includes(destino)) {
-    paginaDeMuestra(destino,undefined,false);
+  if (destino !== "formulario" && (miPerfil || esPlanWeb(new URLSearchParams(location.search).get("plan")))) {
+    paginaDeMuestra(destino || "inicio",undefined,false);
     mostrarVista("muestra",true);
   } else mostrarVista("formulario",true);
 });
+fijarPlan(planActual);
 if (!mostrarPdfCompartido()) {
-  if (location.hash) history.replaceState(null,"",location.pathname+location.search);
-  dibujarServicios(aplicarIdentidad());
-  validar();
+  if (esPlanWeb(planInicial)) {
+    const ejemplo = sectores.ferreteria;
+    cargarPerfil({sector:"ferreteria", nombre:ejemplo.empresa, paleta:ejemplo.paleta});
+    opcionActual = porClave.get("ferreteria");
+    buscadorMuestra.fijar(opcionActual);
+    if (location.hash === "#formulario") {
+      dibujarServicios(aplicarIdentidad());
+      validar();
+    } else iniciarMuestra(location.hash.slice(1) || "inicio", false);
+  } else {
+    if (location.hash) history.replaceState(null,"",location.pathname+location.search);
+    dibujarServicios(aplicarIdentidad());
+    validar();
+  }
 }

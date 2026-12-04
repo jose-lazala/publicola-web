@@ -1,6 +1,7 @@
-const normalizar = valor => valor.toLocaleLowerCase("es").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
+export const normalizar = valor => valor.toLocaleLowerCase("es").normalize("NFD").replace(/\p{M}/gu, "").replace(/[^a-z0-9]+/g, " ").trim();
 const relleno = new Set(["de", "del", "en", "el", "la", "los", "las", "y", "para", "con"]);
 const orden = new Intl.Collator("es", {sensitivity:"base"});
+export const mismoNombre = (a, b) => orden.compare(a, b) === 0;
 
 function errorDeUnaLetra(a, b) {
   if (Math.abs(a.length - b.length) > 1) return false;

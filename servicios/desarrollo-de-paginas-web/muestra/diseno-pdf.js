@@ -3,7 +3,7 @@ import {PDFDocument} from "./vendor/pdf-lib-1.17.1.esm.min.js";
 
 const ancho = 1000;
 
-async function prepararLienzo(marco, muestra, estilo) {
+async function prepararLienzo(marco, muestra, estilo, plan) {
   const doc = marco.contentDocument;
   doc.documentElement.lang = "es-DO";
   const base = doc.createElement("base");
@@ -24,14 +24,18 @@ async function prepararLienzo(marco, muestra, estilo) {
   const raiz = doc.createElement("div");
   raiz.id = "muestra-web-publicola";
   raiz.style.cssText = estilo;
+  raiz.dataset.plan = plan;
   raiz.append(muestra);
   doc.body.append(raiz);
   const foto = muestra.querySelector("img[data-page-cover][src]");
   if (foto) await foto.decode();
   for (const campo of muestra.querySelectorAll("input, textarea")) campo.value = "";
   for (const selector of muestra.querySelectorAll("select")) selector.selectedIndex = 0;
-  for (const aviso of muestra.querySelectorAll(".pw-demo-status, [data-chat-status]")) aviso.hidden = true;
-  for (const detalle of muestra.querySelectorAll("details")) detalle.open = true;
+  for (const aviso of muestra.querySelectorAll(
+    ".pw-demo-status, [data-chat-status], [data-red-status], [data-order-message], .pw-chat"
+  )) aviso.hidden = true;
+  muestra.querySelector("[data-chat-toggle]")?.setAttribute("aria-expanded", "false");
+  for (const detalle of muestra.querySelectorAll("details:not([data-site-more])")) detalle.open = true;
   await doc.fonts.ready;
 }
 
@@ -43,6 +47,9 @@ async function dibujarPagina(pdf, muestra, seccion) {
     if (boton.dataset.page === seccion) boton.setAttribute("aria-current", "page");
     else boton.removeAttribute("aria-current");
   }
+  const ayuda = muestra.querySelector("[data-help]");
+  const ancla = muestra.querySelector('[data-site-view="' + seccion + '"] [data-help-slot]');
+  if (ayuda && ancla) ancla.append(ayuda);
   const alto = Math.ceil(muestra.getBoundingClientRect().height);
   const canvas = await window.html2canvas(muestra, {
     windowWidth: ancho, windowHeight: alto, scale: Math.min(1.5, Math.sqrt(3600000 / (ancho * alto))),
@@ -62,7 +69,7 @@ async function dibujarPagina(pdf, muestra, seccion) {
   }
 }
 
-export async function generarPdf(muestra, estilo, nombre) {
+export async function generarPdf(muestra, estilo, nombre, plan = "esencial") {
   // Una ventana de ancho fijo conserva la composición del diseño tanto en móvil como en escritorio.
   const marco = document.createElement("iframe");
   marco.tabIndex = -1;
@@ -70,12 +77,14 @@ export async function generarPdf(muestra, estilo, nombre) {
   marco.style.cssText = "position:fixed;left:-12000px;top:0;width:1000px;height:900px;border:0;pointer-events:none";
   document.body.append(marco);
   try {
-    await prepararLienzo(marco, muestra, estilo);
+    await prepararLienzo(marco, muestra, estilo, plan);
     const pdf = await PDFDocument.create();
     pdf.setTitle("Diseño web de " + nombre);
     pdf.setAuthor("Publicola");
     pdf.setSubject("Muestra de la página web de " + nombre);
-    for (const seccion of ["inicio", "servicios", "contacto"]) {
+    const secciones = Array.from(muestra.querySelectorAll(".pw-site-nav [data-page]"))
+      .filter(boton => !boton.hidden).map(boton => boton.dataset.page);
+    for (const seccion of secciones) {
       await dibujarPagina(pdf, muestra, seccion);
     }
     const archivo = nombre.normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "empresa";
