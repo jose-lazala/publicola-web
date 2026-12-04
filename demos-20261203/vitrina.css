@@ -48,10 +48,12 @@
 #publi .b-vitrina-demos {display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto;gap:20px}
 #publi .b-vitrina-demo video,#workflow .b-vitrina-demo video {width:100%; height:auto;display:block;aspect-ratio:16/9;}
 #publi .b-vitrina-demo video[data-formato="movil"] { width:min(100%,430px); aspect-ratio:390/844; margin-inline:auto; }
+#workflow .b-vitrina-demo video[data-formato="movil"] { width:min(100%,430px,54vh); aspect-ratio:9/16; margin-inline:auto; }
 .publi-enlaces-demo {display:flex;flex-wrap:wrap;gap:10px 24px;}
 .publi-enlaces-demo .publi-ver-escritorio {display:none;}
 @media (max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px) {
   #publi .b-vitrina-demo video:not([data-formato]) { width:min(100%,430px); aspect-ratio:390/844; margin-inline:auto; }
+  #workflow .b-vitrina-demo video:not([data-formato]) { width:min(100%,430px,54vh); aspect-ratio:9/16; margin-inline:auto; }
   .publi-enlaces-demo .publi-ver-movil {display:none;}
   .publi-enlaces-demo .publi-ver-escritorio {display:inline;}
 }

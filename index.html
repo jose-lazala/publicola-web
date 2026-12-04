@@ -84,8 +84,8 @@
   <!-- Con la sesión abierta, esta portada lleva directo a Mi PUBLICOLA (ver acceso-directo.js). -->
   <style>html.comprobando-sesion body { visibility: hidden; }</style>
   <script src="acceso-directo.js?v=20261010b"></script>
-  <link rel="stylesheet" href="/demos-20261203/vitrina.css?v=20261203publi">
-  <script defer src="/demos-20261203/publi-video.js"></script>
+  <link rel="stylesheet" href="/demos-20261203/vitrina.css?v=20261204workflow">
+  <script defer src="/demos-20261203/publi-video.js?v=20261204workflow"></script>
 </head>
 <body>
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -483,13 +483,27 @@
       <figure class="b-panel b-vitrina-demo" aria-labelledby="demo-workflow-titulo">
         <figcaption class="b-vitrina-demo-texto">
           <h3 class="b-x" id="demo-workflow-titulo">Mira qué fácil es preparar una oferta con Workflow</h3>
-          <p>En esta vista previa de Workflow Pro, Aurora revisa el análisis, cruza su catálogo y reúne los documentos y formularios para descargar el expediente.</p>
+          <p>Aurora, una empresa de ejemplo, prepara una oferta para una compra real de neumáticos de la ETED. Mira cómo revisa los precios, adjunta los documentos y llena los formularios hasta descargar el expediente.</p>
         </figcaption>
-        <video width="1920" height="1080" controls muted playsinline preload="none"
-          poster="/demos-20261119/workflow.webp" data-demo-vitrina aria-label="Demostración de Workflow Pro">
-          <source src="/demos-20261119/workflow.mp4" type="video/mp4">
-          <a href="/demos-20261119/workflow.mp4">Ver la demostración de Workflow Pro</a>
+        <video width="1920" height="1080" controls muted playsinline preload="none" data-demo-vitrina data-demo-workflow
+          poster="/demos-20261204/workflow/computadora.webp" aria-label="Demostración de Workflow Pro, sin sonido">
+          <source src="/demos-20261204/workflow/celular.mp4" type="video/mp4" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px)" data-portada="/demos-20261204/workflow/celular.webp">
+          <source src="/demos-20261204/workflow/computadora.mp4" type="video/mp4" data-portada="/demos-20261204/workflow/computadora.webp">
+          <a href="/demos-20261204/workflow/computadora.mp4">Ver la demostración de Workflow Pro</a>
         </video>
+        <div class="b-vitrina-demo-texto">
+          <p class="publi-enlaces-demo">
+            <a class="publi-ver-movil" href="/demos-20261204/workflow/celular.mp4">Ver versión para celular</a>
+            <a class="publi-ver-escritorio" href="/demos-20261204/workflow/computadora.mp4">Ver versión para computadora</a>
+          </p>
+          <details class="publi-funciones">
+            <summary>Documentos de la licitación de la ETED</summary>
+            <p class="publi-enlaces-demo">
+              <a href="/demos-20261204/workflow/convocatoria-ETED-DAF-CM-2025-0226.pdf">Convocatoria de compra menor (PDF)</a>
+              <a href="/demos-20261204/workflow/ficha-tecnica-ETED-DAF-CM-2025-0226.pdf">Ficha técnica de los neumáticos (PDF)</a>
+            </p>
+          </details>
+        </div>
       </figure>
 
       <div class="b-norma-lado">
