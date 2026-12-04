@@ -1,7 +1,7 @@
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js?v=20261204catalogos";
 import {crearBuscador, indexar, mismoNombre} from "./buscador.js?v=20261204planes";
 import {conectarEnvio} from "./envio-muestra.js?v=20261204catalogos";
-import {planesWeb, esPlanWeb, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261204personalizar";
+import {planesWeb, esPlanWeb, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261204nosotros";
 import {articulos} from "./contenido-planes.js?v=20261204catalogos";
 import {conectarCatalogo} from "./catalogo-planes.js?v=20261204catalogos";
 
@@ -160,6 +160,17 @@ function fijarPlan(plan) {
   planActual = plan;
   root.dataset.plan = plan;
   selectorPlan.value = plan;
+  const botonNosotros = q('.pw-site-nav [data-page="nosotros"]');
+  const profesional = plan === "profesional";
+  const nombreNosotros = profesional ? "Nosotros" : "Quiénes somos";
+  botonNosotros.textContent = nombreNosotros;
+  q("#pw-nosotros-titulo").textContent = nombreNosotros;
+  q("[data-about-option]").textContent = nombreNosotros;
+  if (profesional) {
+    q('.pw-site-nav [data-page="documentos"]').after(botonNosotros);
+  } else {
+    q('[data-site-more] [data-page="recursos"]').before(botonNosotros);
+  }
   aplicarSecciones();
   q("[data-site-more]").open = false;
   const avanzado = planActual !== "esencial";
