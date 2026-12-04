@@ -7,6 +7,44 @@
 .captura-real img,.guia-captura img { display:block; width:100%; height:auto; }
 .captura-real figcaption,.guia-captura figcaption {font-size:.82rem; line-height:1.5; margin:9px 0 0; color:var(--secundario,#adc1da);}
 #radar .captura-real {margin:0; align-self:center}
+#publi .publi-presentacion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "titulo robot" "texto robot";
+  align-items: center;
+  gap: 14px clamp(20px, 4vw, 48px);
+  max-width: 900px;
+  margin-inline: auto;
+}
+.publi-presentacion .b-encabezado-titulo { grid-area: titulo; align-self: end; }
+.publi-presentacion .b-antetitulo { flex-wrap: wrap; }
+#publi .publi-presentacion .b-entrada { grid-area: texto; align-self: start; margin-top: 0; }
+.publi-saludo {
+  grid-area: robot;
+  display: block;
+  width: clamp(100px, 13vw, 157px);
+  height: auto;
+  filter: drop-shadow(0 6px 16px var(--azul-velo-2));
+}
+.publi-demo-cabecera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "titulo robot" "texto robot";
+  align-items: center;
+  gap: 8px clamp(14px, 3vw, 32px);
+}
+.publi-demo-cabecera h3 { grid-area: titulo; align-self: end; }
+.publi-demo-cabecera p { grid-area: texto; align-self: start; margin-top: 0; }
+.publi-pensando { grid-area: robot; display: block; width: 78px; height: auto; }
+@media (max-width: 580px) {
+  #publi .publi-presentacion, .publi-demo-cabecera {
+    grid-template-areas: "titulo robot" "texto texto";
+    gap: 10px 12px;
+  }
+  .publi-presentacion .b-encabezado-titulo, .publi-demo-cabecera h3 { align-self: center; }
+  .publi-saludo { width: clamp(64px, 20vw, 92px); }
+  .publi-pensando { width: 48px; }
+}
 #publi .b-vitrina-demos {display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;margin-inline:auto;gap:20px}
 #publi .b-vitrina-demo video,#workflow .b-vitrina-demo video {width:100%; height:auto;display:block;aspect-ratio:16/9;}
 #publi .b-vitrina-demo video[data-formato="movil"] { width:min(100%,430px); aspect-ratio:390/844; margin-inline:auto; }
