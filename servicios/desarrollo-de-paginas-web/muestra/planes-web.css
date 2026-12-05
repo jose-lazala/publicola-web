@@ -376,7 +376,6 @@
 #muestra-web-publicola .pw-edit-item-fields .pw-field { flex:1 1 10rem; }
 #muestra-web-publicola .pw-stock-label { display:flex; align-items:center; gap:7px; padding-block:8px; }
 #muestra-web-publicola .pw-stock-label input { width:1.05rem; height:1.05rem; min-height:0; padding:0; accent-color:var(--pw-accent); }
-#muestra-web-publicola .pw-owner-link { text-decoration:underline; text-underline-offset:.18em; min-height:40px; text-align:left; }
 #muestra-web-publicola .pw-business-downloads { padding:0 clamp(16px,4.8cqw,54px) 28px; }
 #muestra-web-publicola .pw-order-mode {
   display:grid; grid-template-columns:fit-content(12rem) minmax(0,1fr); gap:4px 12px; align-items:center;
@@ -405,11 +404,6 @@
 #muestra-web-publicola [data-projects], #muestra-web-publicola [data-about-story] { margin-block-start:14px; }
 #muestra-web-publicola .pw-modal-form { display:grid; gap:8px; margin-top:14px; }
 #muestra-web-publicola .pw-modal-form button { justify-self:start; }
-#muestra-web-publicola .pw-owner-list > article {
-  padding-block:12px; border-top:1px solid var(--pw-rule);
-}
-#muestra-web-publicola .pw-owner-list h3 { margin:0; }
-#muestra-web-publicola .pw-owner-list p { margin:.35em 0; }
 #muestra-web-publicola .pw-design-summary { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:6px 12px; margin:.5rem 0 1rem; }
 #muestra-web-publicola .pw-design-summary dt { font-weight:680; }
 #muestra-web-publicola .pw-design-summary dd { margin:0; overflow-wrap:anywhere; }

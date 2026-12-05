@@ -34,9 +34,7 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
   const contacto = q("#pw-reply");
   const confirmacion = q("[data-confirmation]");
   const dialogo = q("[data-request-dialog]");
-  const dialogoEmpresa = q("[data-owner-dialog]");
   const panelResultado = q("[data-chat-result]");
-  const registros = [];
   const detallesDelComprador = [];
   let empresaActual = "";
   let recibo = null;
@@ -69,7 +67,6 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
     const identidad = JSON.stringify([marca.nombre, marca.actividad]);
     if (identidad === empresaActual) return;
     empresaActual = identidad;
-    registros.length = 0;
     detallesDelComprador.length = 0;
     recibo = null;
     confirmacion.hidden = true;
@@ -170,8 +167,7 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
 
   function registrar(resumen, respuesta) {
     const marca = marcaActual();
-    recibo = {fecha:new Date(), referencia:referencia("SOL"), resumen, contacto:respuesta.trim(), estado:"pendiente", marca};
-    registros.unshift(recibo);
+    recibo = {fecha:new Date(), referencia:referencia("SOL"), resumen, contacto:respuesta.trim(), marca};
     q("[data-receipt-summary]").textContent =
       recibo.referencia + " · " + fechaDeMuestra(recibo.fecha) + "\n" + recibo.resumen;
     confirmacion.hidden = false;
@@ -185,41 +181,6 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
     q("[data-request-preview]").textContent = resumen;
     q("#pw-request-reply").value = contacto.value;
     dialogo.showModal();
-  }
-
-  function verRegistros() {
-    const lista = q("[data-owner-list]");
-    lista.replaceChildren();
-    if (!registros.length) {
-      const vacio = document.createElement("p");
-      vacio.textContent = "Confirma una solicitud de muestra desde el catálogo, el formulario o el asistente para verla aquí.";
-      lista.append(vacio);
-    }
-    for (const solicitud of registros) {
-      const tarjeta = document.createElement("article");
-      const encabezado = document.createElement("h3");
-      encabezado.textContent = solicitud.referencia;
-      const fecha = document.createElement("p");
-      fecha.textContent = fechaDeMuestra(solicitud.fecha) + " · " + (solicitud.contacto || "Sin contacto indicado");
-      const resumen = document.createElement("p");
-      resumen.className = "pw-wrap-text";
-      resumen.textContent = solicitud.resumen;
-      const campo = document.createElement("label");
-      campo.className = "pw-field";
-      campo.textContent = "Estado de la solicitud";
-      const estado = document.createElement("select");
-      estado.setAttribute("aria-label", "Estado de " + solicitud.referencia);
-      estado.replaceChildren(...["Pendiente", "Cotizada", "Cerrada"].map(s => new Option(s, s.toLowerCase())));
-      estado.value = solicitud.estado;
-      estado.addEventListener("change", () => {
-        solicitud.estado = estado.value;
-        avisar("La solicitud de muestra está " + estado.value + ".");
-      });
-      campo.append(estado);
-      tarjeta.append(encabezado, fecha, resumen, campo);
-      lista.append(tarjeta);
-    }
-    dialogoEmpresa.showModal();
   }
 
   q("#pw-demo-contact").addEventListener("submit", evento => {
@@ -274,8 +235,6 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
       confirmar(resumen);
     } else if (boton.hasAttribute("data-chat-catalog")) {
       abrirCatalogo();
-    } else if (boton.hasAttribute("data-owner")) {
-      verRegistros();
     }
   });
 

@@ -4,7 +4,7 @@ import {conectarEnvio, decodificarDiseno, enlaceDelDiseno} from "./envio-muestra
 import {dinero, planesWeb, normalizarPlan, omitidasPorDefecto, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261205web";
 import {articulos} from "./contenido-planes.js?v=20261205web";
 import {conectarCatalogo, fichasDeMuestra, precioValido} from "./catalogo-planes.js?v=20261205web";
-import {conectarSolicitudes} from "./solicitudes-muestra.js?v=20261205web";
+import {conectarSolicitudes} from "./solicitudes-muestra.js?v=20261205b";
 import {conectarTarjeta} from "./tarjeta-muestra.js?v=20261205web";
 
 const root = document.getElementById("muestra-web-publicola");
@@ -211,7 +211,6 @@ function fijarPlan(plan) {
   q("[data-catalog-request]").hidden = avanzado;
   q("#pw-catalog-editor").hidden = !avanzado;
   q("[data-business-card]").hidden = !avanzado;
-  q("[data-owner]").hidden = plan !== "inteligente";
   ayuda.hidden = plan !== "inteligente";
   q(".pw-hero").classList.toggle("pw-hero-avanzada", avanzado);
   mostrarChat(false);
