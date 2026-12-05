@@ -7,6 +7,7 @@
   const portada = panel.dataset.exploradorInformes === "portada";
   const ruta = "/solicitar-informe/";
   const pausaEncuesta = 1350;
+  const plazoEntrega = "El PDF puede llegar a tu correo entre 5 segundos y 12 minutos después de solicitarlo.";
   const limite = portada ? 2 : 10;
   const formato = new Intl.NumberFormat("es-DO");
   const consulta = id("consulta"), buscador = id("buscador");
@@ -361,11 +362,11 @@
         solicitud.append(id("cerrar"));
         if (enPreparacion) {
           id("titulo-solicitud").textContent = "Estamos preparando tu informe técnico";
-          entrega.textContent = "Publicola está leyendo el pliego y sus anexos. Recibirás el PDF en tu correo cuando esté listo.";
+          entrega.textContent = "Publicola está leyendo el pliego y sus anexos. " + plazoEntrega;
         } else {
           panel.dataset.informeEnviado = "";
           id("titulo-solicitud").textContent = "Tu informe técnico ha sido enviado a tu correo";
-          entrega.textContent = "Busca el PDF adjunto en tu correo.";
+          entrega.textContent = plazoEntrega;
         }
         mostrarEncuesta(datos.encuesta);
         id("titulo-solicitud").focus();
