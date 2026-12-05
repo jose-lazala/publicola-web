@@ -25,8 +25,8 @@
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
   <link rel="stylesheet" href="./muestra.css?v=20261204catalogos">
-  <link rel="stylesheet" href="./planes-web.css?v=20261204catalogos">
-  <script type="module" src="./muestra.js?v=20261204compartir"></script>
+  <link rel="stylesheet" href="./planes-web.css?v=20261205web">
+  <script type="module" src="./muestra.js?v=20261205web"></script>
 </head>
 <body class="b-sitio">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -67,16 +67,21 @@
     <a class="pw-back" href="../">← Volver a los planes</a>
     <label for="pw-plan-demo">Plan de tu página
       <select id="pw-plan-demo" data-plan-demo>
-        <option value="esencial">Web Esencial</option>
-        <option value="profesional">Web Profesional</option>
-        <option value="inteligente">Web Inteligente</option>
+        <option value="esencial">Web Esencial · RD$15,000</option>
+        <option value="comercial">Web Comercial · RD$25,000</option>
+        <option value="inteligente">Web Inteligente · RD$35,000</option>
       </select>
     </label>
     <span class="pw-section-count" data-section-count></span>
+    <span class="pw-sample-label">Muestra</span>
   </div>
   <section class="pw-sheet" data-view="formulario" aria-labelledby="pw-form-title">
     <h1 id="pw-form-title">Crea una muestra de tu web</h1>
     <p class="pw-lead">Escribe el nombre de tu empresa, busca tu actividad y elige los colores y las secciones para ver tu página.</p>
+    <div class="pw-quick-examples">
+      <button type="button" class="pw-back" data-example-sector="ferreteria">Ver ferretería de muestra</button>
+      <button type="button" class="pw-back" data-example-sector="limpieza">Ver negocio de limpieza de muestra</button>
+    </div>
     <div class="pw-compose">
       <form id="pw-config" method="dialog">
         <label for="pw-name">Nombre que quieres en la página</label>
@@ -97,30 +102,51 @@
         </div>
         <fieldset class="pw-choose-sections" aria-describedby="pw-section-hint pw-picked-sections" hidden>
           <legend>Secciones de tu página</legend>
-          <p id="pw-section-hint">Inicio está incluido. Marca las otras secciones que quieres mostrar.</p>
+          <p id="pw-section-hint">Incluye Inicio, <span data-offer-name>Catálogo o Servicios</span> y Contacto.</p>
           <div class="pw-section-options">
-            <label><input type="checkbox" data-seccion-opcional="servicios" checked> <span data-offer-name>Catálogo o servicios</span></label>
-            <label><input type="checkbox" data-seccion-opcional="contacto" checked> Contacto</label>
+            <label><input type="checkbox" data-seccion-opcional="nosotros" checked> <span data-about-option>Quiénes somos</span></label>
             <label><input type="checkbox" data-seccion-opcional="blog" checked> Blog</label>
             <label><input type="checkbox" data-seccion-opcional="documentos" checked> Documentos</label>
-            <label><input type="checkbox" data-seccion-opcional="nosotros" checked> <span data-about-option>Quiénes somos</span></label>
             <label><input type="checkbox" data-seccion-opcional="recursos" checked> Recursos</label>
             <label><input type="checkbox" data-seccion-opcional="cobertura" checked> Cobertura</label>
             <label><input type="checkbox" data-seccion-opcional="preguntas" checked> Preguntas frecuentes</label>
             <label><input type="checkbox" data-seccion-opcional="novedades" checked> Novedades</label>
           </div>
+          <label class="pw-field" data-about-choice>Contenido de esta sección
+            <select name="cuarta">
+              <option value="nosotros">Quiénes somos</option>
+              <option value="trabajos">Trabajos realizados</option>
+            </select>
+          </label>
           <p id="pw-picked-sections" aria-live="polite"></p>
         </fieldset>
         <details class="pw-optional" id="pw-own-services">
-          <summary><b data-custom-summary>Añadir mis líneas de productos</b> <span>(opcional)</span></summary>
-          <label for="pw-services" data-custom-label>Hasta tres líneas de productos, una por renglón</label>
-          <textarea id="pw-services" name="servicios" rows="3" maxlength="180"></textarea>
+          <summary>Añadir hasta tres artículos propios <span>(opcional)</span></summary>
+          <p class="pw-ayuda">Escribe un nombre y una unidad para cada producto o servicio. Añade un precio para probar pedidos. Puedes usar los ejemplos de tu actividad.</p>
+          <div class="pw-own-items" data-own-items></div>
+        </details>
+        <details class="pw-optional" id="pw-catalog-editor" hidden>
+          <summary>Editar precios y disponibilidad de muestra</summary>
+          <p class="pw-ayuda">En tu web, el dueño y sus autorizados publicarán estos cambios desde la hoja privada del negocio.</p>
+          <div class="pw-field">
+            <label for="pw-edit-item">Artículo a editar</label>
+            <select id="pw-edit-item"></select>
+          </div>
+          <div class="pw-edit-item-fields">
+            <label class="pw-field">Precio de muestra (RD$)<input id="pw-edit-price" type="number" inputmode="decimal" min="0" max="999999.99" step="0.01" aria-describedby="pw-edit-help"></label>
+            <label class="pw-stock-label"><input id="pw-edit-stock" type="checkbox"> Marcar como agotado</label>
+          </div>
+          <p class="pw-ayuda" id="pw-edit-help">Deja el precio vacío para que el cliente consulte el importe.</p>
+          <button type="button" class="pw-button pw-action-outline" data-update-item>Publicar cambio de muestra</button>
+          <p class="pw-ayuda" data-editor-status role="status"></p>
         </details>
         <details class="pw-optional" id="pw-contact-settings">
           <summary>Datos de contacto <span>(opcional)</span></summary>
           <div class="pw-contact-edit-grid">
             <label for="pw-address">Dirección<input id="pw-address" name="direccion" type="text" maxlength="180" autocomplete="off" placeholder="Calle del Comercio 24, Santo Domingo, República Dominicana"></label>
             <label for="pw-phone">Teléfono<input id="pw-phone" name="telefono" type="tel" maxlength="45" autocomplete="off" placeholder="(809) 555-0100"></label>
+            <label for="pw-mail">Correo<input id="pw-mail" name="correo" type="email" maxlength="95" autocomplete="off" placeholder="ventas@example.com"></label>
+            <label for="pw-area">Zona de cobertura<input id="pw-area" name="cobertura" type="text" maxlength="105" placeholder="Santo Domingo y el Distrito Nacional"></label>
           </div>
         </details>
         <button class="pw-button pw-action-solid" type="submit">Ver mi página web</button>
@@ -147,7 +173,7 @@
           <span class="pw-sr" role="status" aria-live="polite"></span>
         </div>
         <span id="pw-example-ayuda" class="pw-pista-rapida">Escribe para buscar tu actividad.</span></div>
-      <div><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><button class="pw-hire" data-hire type="button" aria-haspopup="dialog">Quiero una web así</button></div>
+      <div><button type="button" class="pw-back pw-owner-link" data-owner hidden>Ver cómo lo recibe mi empresa</button><button type="button" class="pw-edit" data-action="configurar">Personalizar mi página</button><button class="pw-hire" data-hire type="button" aria-haspopup="dialog">Quiero una web así</button></div>
     </div>
     <div class="pw-site" aria-label="Diseño de la página de muestra">
       <header class="pw-site-head">
@@ -200,6 +226,9 @@
         </div>
         <div class="pw-close-sale"><div><h3 data-invite>Hablemos de tu pedido.</h3><p data-intake></p></div><button type="button" class="pw-site-cta" data-quote="">Cotizar mi pedido</button>
         </div>
+        <div class="pw-business-downloads">
+          <button type="button" class="pw-hero-secondary" data-download-presentation>Descargar presentación de mi empresa</button>
+        </div>
       </section>
       <section data-site-view="servicios" class="pw-inside" aria-labelledby="pw-services-title" hidden>
         <p class="pw-activity" data-company>Tu empresa</p>
@@ -208,6 +237,14 @@
         <p class="pw-catalog-cap" data-limit></p>
         <div class="pw-help-slot" data-help-slot></div>
         <div class="pw-catalogo">
+          <div class="pw-order-mode" data-order-mode hidden>
+            <label for="pw-mode">Modalidad de muestra</label>
+            <select id="pw-mode">
+              <option value="cotizar">Solicitar cotización</option>
+              <option value="pedido">Hacer pedido por WhatsApp</option>
+            </select>
+            <p class="pw-ayuda" data-mode-help></p>
+          </div>
           <div class="pw-catalog-tools" data-catalog-tools hidden>
             <label for="pw-filter">Buscar <span data-catalog-term>productos o servicios</span>
               <input id="pw-filter" type="search" placeholder="Escribe para buscar">
@@ -221,10 +258,12 @@
           <section class="pw-cart" aria-labelledby="pw-cart-title" hidden>
             <div class="pw-cart-head"><h3 id="pw-cart-title">Tu cotización</h3><span data-cart-count aria-live="polite">Sin artículos seleccionados</span></div>
             <ul class="pw-cart-items" data-cart-items hidden></ul>
+            <p class="pw-cart-total" data-cart-total aria-live="polite" hidden></p>
             <button type="button" class="pw-site-cta" data-cotizar-lista disabled>Ver mensaje para WhatsApp</button>
             <div class="pw-order-message" data-order-message hidden>
-              <h4>Mensaje de ejemplo para WhatsApp</h4>
-              <p data-order-copy role="status"></p>
+              <h4>Mensaje de muestra para WhatsApp</h4>
+              <pre data-order-copy role="status"></pre>
+              <button type="button" class="pw-hero-secondary" data-confirm-cart>Probar solicitud de cotización</button>
             </div>
           </section>
         </div>
@@ -242,7 +281,9 @@
             <dl><div class="pw-contact-row" data-contacto="direccion"><dt>Dirección</dt><dd data-address-value></dd></div>
             <div class="pw-contact-row" data-contacto="telefono"><dt>Teléfono</dt><dd data-phone-value></dd></div></dl>
           </address>
-          <div class="pw-contact-chat"><a class="pw-site-cta" data-business-chat target="_blank" rel="noopener" hidden>Escribir por WhatsApp</a><button class="pw-site-cta" type="button" data-sample-chat>Cotizar por WhatsApp</button></div>
+          <p class="pw-contact-mail" data-email-value></p>
+          <div class="pw-contact-chat"><button class="pw-site-cta" type="button" data-sample-chat>Ver mensaje de muestra para WhatsApp</button></div>
+          <div class="pw-contact-chat"><button class="pw-hero-secondary" type="button" data-business-card hidden>Tarjeta digital y QR de muestra</button></div>
           <p class="pw-chat-status" role="status" data-chat-status hidden></p>
         </div>
         <form class="pw-contact-form" id="pw-demo-contact" method="dialog">
@@ -251,10 +292,10 @@
           <label for="pw-interest" data-interest-label>Línea de productos</label>
           <select id="pw-interest"></select>
           <label for="pw-reply">Correo o WhatsApp</label>
-          <input type="text" id="pw-reply" maxlength="90" autocomplete="off" placeholder="Puedes usar un dato de ejemplo">
+          <input type="text" id="pw-reply" maxlength="90" autocomplete="off" placeholder="compras@example.com">
           <label for="pw-inquiry">Tu consulta</label>
           <textarea id="pw-inquiry" rows="3" required maxlength="400" placeholder="Me interesa saber más sobre…"></textarea>
-          <div class="pw-contact-bottom"><button type="submit" class="pw-site-cta" data-demo-action>Probar solicitud de cotización</button><span>El mensaje de prueba se queda en esta muestra.</span></div>
+          <div class="pw-contact-bottom"><button type="submit" class="pw-site-cta" data-demo-action>Probar solicitud de cotización</button><span>Usa datos ficticios. La solicitud se queda en esta muestra.</span></div>
         </form>
         </div>
         <div class="pw-qa" aria-label="Preguntas frecuentes" data-faq-in-contact>
@@ -268,7 +309,12 @@
             <p data-intake></p>
           </details>
         </div>
-        <p class="pw-demo-status" role="status" hidden>Prueba completada. En tu web publicada, la consulta llegaría al correo de tu empresa.</p>
+        <div class="pw-confirmation" data-confirmation role="status" hidden>
+          <h3>Solicitud recibida · Muestra</h3>
+          <p data-receipt-summary></p>
+          <p>En tu web publicada, tu empresa recibiría el aviso por correo.</p>
+          <button type="button" class="pw-site-cta" data-download-receipt>Descargar comprobante de solicitud</button>
+        </div>
       </section>
       <section data-site-view="blog" class="pw-inside pw-blog" aria-labelledby="pw-blog-titulo" hidden>
         <article class="pw-nota">
@@ -305,10 +351,10 @@
       </section>
 
       <section data-site-view="nosotros" class="pw-inside pw-nosotros" aria-labelledby="pw-nosotros-titulo" hidden>
-        <div class="pw-extra-grid">
+        <h2 class="pw-display" id="pw-nosotros-titulo">Quiénes somos</h2>
+        <div class="pw-extra-grid" data-about-story>
           <div>
             <p class="pw-activity" data-sector-label></p>
-            <h2 class="pw-display" id="pw-nosotros-titulo">Quiénes somos</h2>
             <p class="pw-hero-copy" data-intro></p>
             <button type="button" class="pw-hero-secondary" data-page="contacto">Habla con nosotros →</button>
           </div>
@@ -318,6 +364,7 @@
             <ul data-about-services aria-label="Lo que ofrecemos"></ul>
           </div>
         </div>
+        <div class="pw-extra-grid" data-projects hidden></div>
         <div class="pw-help-slot" data-help-slot></div>
       </section>
       <section data-site-view="documentos" class="pw-inside" aria-labelledby="pw-documentos-titulo" hidden>
@@ -325,7 +372,8 @@
         <div class="pw-extra-grid">
           <article class="pw-resource">
             <h3>Perfil de la empresa</h3>
-            <details><summary>Ver documento de ejemplo</summary><p data-intro></p></details>
+            <p data-intro></p>
+            <button class="pw-hero-secondary" type="button" data-download-presentation>Descargar presentación de mi empresa</button>
           </article>
           <article class="pw-resource">
             <h3>Información para cotizar</h3>
@@ -336,7 +384,7 @@
       </section>
       <section data-site-view="cobertura" class="pw-inside" aria-labelledby="pw-cobertura-titulo" hidden>
         <h2 id="pw-cobertura-titulo" class="pw-display">Cobertura</h2>
-        <p class="pw-hero-copy">Compártenos tu sector, municipio o provincia para confirmar si podemos atenderte allí.</p>
+        <p class="pw-hero-copy" data-coverage></p>
         <button type="button" class="pw-site-cta" data-page="contacto">Consultar cobertura</button>
         <div class="pw-help-slot" data-help-slot></div>
       </section>
@@ -382,19 +430,51 @@
       <footer class="pw-site-foot"><span data-company>Tu empresa</span><button type="button" data-page="contacto">Contacto</button></footer>
     </div>
   </section>
+  <dialog class="pw-envio" aria-labelledby="pw-request-dialog-title" data-request-dialog>
+    <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
+    <h2 id="pw-request-dialog-title">Confirmar solicitud · Muestra</h2>
+    <p class="pw-wrap-text" data-request-preview></p>
+    <form class="pw-modal-form" data-confirm-request>
+      <label for="pw-request-reply">Correo o WhatsApp de muestra</label>
+      <input id="pw-request-reply" maxlength="90" placeholder="compras@example.com">
+      <button class="pw-button pw-action-solid" type="submit">Registrar solicitud de muestra</button>
+    </form>
+  </dialog>
+  <dialog class="pw-envio" aria-labelledby="pw-owner-title" data-owner-dialog>
+    <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
+    <h2 id="pw-owner-title">Solicitudes de <span data-company></span> · Muestra</h2>
+    <p>Así vería tu equipo las solicitudes en la hoja privada del negocio.</p>
+    <div class="pw-owner-list" data-owner-list></div>
+  </dialog>
+  <dialog class="pw-envio" aria-labelledby="pw-card-title" data-card-dialog>
+    <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
+    <h2 id="pw-card-title">Tarjeta digital y QR · Muestra</h2>
+    <p class="pw-envio-nombre" data-company></p>
+    <div data-business-qr></div>
+    <p class="pw-wrap-text" data-card-info></p>
+    <a class="pw-button pw-action-solid" data-download-vcard>Descargar tarjeta de contacto</a>
+  </dialog>
+  <dialog class="pw-envio" aria-labelledby="pw-item-share-title" data-item-share>
+    <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
+    <h2 id="pw-item-share-title">Compartir ficha · Muestra</h2>
+    <label class="pw-field">Enlace a la ficha<input readonly data-item-url></label>
+    <button class="pw-button pw-action-outline" type="button" data-copy-item>Copiar enlace de la ficha</button>
+    <p class="pw-ayuda" role="status" data-copy-status></p>
+  </dialog>
   <dialog class="pw-envio" aria-labelledby="pw-envio-titulo">
     <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
-    <h2 id="pw-envio-titulo">Comparte tu diseño</h2>
+    <h2 id="pw-envio-titulo">Quiero una web así</h2>
     <p class="pw-envio-nombre" data-pdf-nombre></p>
+    <dl class="pw-design-summary" data-design-summary></dl>
     <p role="status" data-pdf-estado></p>
     <div class="pw-pdf-acciones">
       <a class="pw-button pw-action-solid" data-enviar-enlace target="_blank" rel="noopener">Compartir por WhatsApp con Publicola</a>
       <button type="button" class="pw-button pw-action-outline" data-compartir-archivo disabled>Compartir PDF</button>
-      <a class="pw-back" data-descargar-envio hidden>Descargar PDF</a>
+      <a class="pw-back" data-descargar-envio hidden>Descargar PDF del diseño elegido</a>
     </div>
   </dialog>
   <section data-view="pdf" class="pw-sheet pw-lector" hidden aria-labelledby="pw-lector-titulo">
-    <h1 id="pw-lector-titulo">Diseño web en PDF</h1>
+    <h1 id="pw-lector-titulo">Diseño web elegido · Muestra</h1>
     <p role="status" data-lector-estado></p>
     <div class="pw-pdf-acciones">
       <a class="pw-button pw-action-solid" data-descargar-lector hidden>Descargar PDF</a>
@@ -406,10 +486,26 @@
   <div class="pw-help" data-help hidden>
     <aside class="pw-chat" id="pw-chat-demo" aria-label="Asistente virtual de demostración" hidden>
       <header>
-        <div><strong>Asistente virtual</strong><span>Demostración</span></div>
+        <div><strong>Asistente de <span data-company></span></strong><span>Muestra</span></div>
         <button type="button" aria-label="Cerrar chat" data-chat-close>×</button>
       </header>
-      <p>¡Hola! ¿Cómo estás? ¿En qué puedo ayudarte?</p>
+      <div class="pw-chat-log" data-chat-log role="log" aria-label="Conversación de muestra"></div>
+      <div class="pw-chat-actions">
+        <button type="button" data-chat-action="servicio">Consultar un servicio</button>
+        <button type="button" data-chat-action="cotizar">Cotizar estos artículos</button>
+        <button type="button" data-chat-action="persona">Hablar con alguien</button>
+      </div>
+      <div class="pw-chat-result" data-chat-result hidden>
+        <p data-chat-result-text class="pw-wrap-text" role="status"></p>
+        <button type="button" class="pw-site-cta" data-download-quote hidden>Descargar borrador de cotización</button>
+        <button type="button" class="pw-hero-secondary" data-chat-confirm hidden>Registrar solicitud de muestra</button>
+        <button type="button" class="pw-hero-secondary" data-chat-catalog hidden>Elegir en el catálogo</button>
+      </div>
+      <form class="pw-chat-form" data-chat-form>
+        <label for="pw-chat-input" class="pw-sr">Tu mensaje al asistente</label>
+        <input id="pw-chat-input" maxlength="240" placeholder="Pregunta por horarios o precios…" required>
+        <button type="submit" class="pw-button pw-action-solid">Enviar</button>
+      </form>
     </aside>
     <button type="button" class="pw-help-toggle" aria-controls="pw-chat-demo" aria-expanded="false" data-chat-toggle>
       <span class="pw-help-label">¿Necesitas ayuda?</span>

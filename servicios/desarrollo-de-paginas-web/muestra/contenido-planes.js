@@ -71,8 +71,8 @@ export const fichasDeCatalogo = {
       { nombre: "Anclajes para concreto", descripcion: "Anclajes de expansión para fijar soportes y bases en superficies de concreto." }
     ],
     [
-      { nombre: "Pintura acrílica interior", descripcion: "Pintura de acabado mate para paredes interiores, disponible por galón." },
-      { nombre: "Rodillo para pintura", descripcion: "Rodillo de 9 pulgadas para aplicar pintura en paredes lisas o de textura ligera." }
+      { nombre: "Pintura acrílica interior", unidad: "galón", precioFijo: 95000, descripcion: "Pintura de acabado mate para paredes interiores, disponible por galón." },
+      { nombre: "Rodillo para pintura", unidad: "unidad", precioFijo: 15000, descripcion: "Rodillo de 9 pulgadas para aplicar pintura en paredes lisas o de textura ligera." }
     ]
   ],
   papeleria: [["Cuaderno rayado", "Papel multipropósito carta"], ["Carpeta clasificadora", "Archivador de palanca"], ["Marcadores de pizarra", "Grapadora de escritorio"]],
@@ -120,7 +120,11 @@ export const fichasDeCatalogo = {
   viajes: [["Vuelo de ida y vuelta", "Consulta de itinerario"], ["Paquete de fin de semana", "Paquete familiar"], ["Excursión de playa", "Recorrido cultural"]],
   farmacia: [["Consulta de disponibilidad", "Consulta de presentación"], ["Protector solar", "Jabón para cuidado personal"], ["Gasas para botiquín", "Curitas adhesivas"]],
   celulares: [["Teléfono de pantalla grande", "Teléfono compacto"], ["Cargador USB-C", "Cable de carga"], ["Funda protectora", "Vidrio templado"]],
-  limpieza: [["Limpieza de oficinas", "Mantenimiento de áreas comunes"], ["Limpieza profunda de pisos", "Limpieza de vidrios"], ["Retiro de polvo de obra", "Limpieza para entrega de local"]],
+  limpieza: [
+    [{ nombre: "Limpieza de oficinas", unidad: "visita", precioFijo: 320000 }, "Mantenimiento de áreas comunes"],
+    [{ nombre: "Limpieza profunda de pisos", unidad: "jornada", precioFijo: 480000 }, "Limpieza de vidrios"],
+    ["Retiro de polvo de obra", "Limpieza para entrega de local"]
+  ],
   transporte: [["Traslado de mercancía", "Transporte de carga paletizada"], ["Traslado de personal", "Transporte de grupos"], ["Ruta empresarial semanal", "Servicio de distribución programada"]],
   hoteles: [["Habitación doble", "Habitación familiar"], ["Estadía para un viajero", "Habitación con escritorio"], ["Reserva de grupo", "Bloque de habitaciones"]],
   industrial: [["Compresor de tornillo", "Compresor portátil"], ["Bomba centrífuga", "Bomba de trasiego"], ["Motor trifásico", "Motor monofásico"]],

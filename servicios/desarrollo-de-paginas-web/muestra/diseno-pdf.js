@@ -1,9 +1,11 @@
 import "./vendor/html2canvas-pro-2.6.6.min.js";
 import {PDFDocument} from "./vendor/pdf-lib-1.17.1.esm.min.js";
 
+import {agregarResumenDelDiseno, nombreArchivo} from "./documentos-muestra.js?v=20261205web";
+
 const ancho = 1000;
 
-async function prepararLienzo(marco, muestra, estilo, plan) {
+async function prepararLienzo(marco, muestra, estilo, {plan, modalidad}) {
   const doc = marco.contentDocument;
   doc.documentElement.lang = "es-DO";
   const base = doc.createElement("base");
@@ -31,11 +33,21 @@ async function prepararLienzo(marco, muestra, estilo, plan) {
   doc.body.append(raiz);
   const foto = muestra.querySelector("img[data-page-cover][src]");
   if (foto) await foto.decode();
-  for (const campo of muestra.querySelectorAll("input, textarea")) campo.value = "";
-  for (const selector of muestra.querySelectorAll("select")) selector.selectedIndex = 0;
+  for (const campo of muestra.querySelectorAll("input, textarea")) campo.value = campo.type === "number" ? "1" : "";
+  for (const selector of muestra.querySelectorAll("select")) {
+    if (selector.id === "pw-mode") selector.value = modalidad;
+    else selector.selectedIndex = 0;
+    for (const opcion of selector.options) opcion.toggleAttribute("selected", opcion.selected);
+  }
+  muestra.querySelector("[data-site-more]").open = false;
+  muestra.querySelector(".pw-more-menu").hidden = true;
   for (const aviso of muestra.querySelectorAll(
-    ".pw-demo-status, [data-chat-status], [data-red-status], [data-order-message], .pw-chat"
+    "[data-confirmation], [data-chat-status], [data-red-status], [data-order-message], .pw-chat"
   )) aviso.hidden = true;
+  muestra.querySelector("[data-cart-items]")?.replaceChildren();
+  muestra.querySelector("[data-cart-total]").hidden = true;
+  muestra.querySelector("[data-cart-count]").textContent = "Sin artículos o servicios seleccionados";
+  muestra.querySelector("[data-cotizar-lista]").disabled = true;
   muestra.querySelector("[data-chat-toggle]")?.setAttribute("aria-expanded", "false");
   for (const detalle of muestra.querySelectorAll("details:not([data-site-more])")) detalle.open = true;
   if (!raiz.hasAttribute("data-sin-catalogo")) {
@@ -75,7 +87,8 @@ async function dibujarPagina(pdf, muestra, seccion) {
   }
 }
 
-export async function generarPdf(muestra, estilo, nombre, plan = "esencial") {
+export async function generarPdf(muestra, estilo, resumen) {
+  const {nombre} = resumen;
   // Una ventana de ancho fijo conserva la composición del diseño tanto en móvil como en escritorio.
   const marco = document.createElement("iframe");
   marco.tabIndex = -1;
@@ -83,18 +96,18 @@ export async function generarPdf(muestra, estilo, nombre, plan = "esencial") {
   marco.style.cssText = "position:fixed;left:-12000px;top:0;width:1000px;height:900px;border:0;pointer-events:none";
   document.body.append(marco);
   try {
-    await prepararLienzo(marco, muestra, estilo, plan);
+    await prepararLienzo(marco, muestra, estilo, resumen);
     const pdf = await PDFDocument.create();
-    pdf.setTitle("Diseño web de " + nombre);
+    pdf.setTitle("Diseño web elegido · Muestra · " + nombre);
     pdf.setAuthor("Publicola");
     pdf.setSubject("Muestra de la página web de " + nombre);
+    await agregarResumenDelDiseno(pdf, resumen);
     const secciones = Array.from(muestra.querySelectorAll(".pw-site-nav [data-page]"))
       .filter(boton => !boton.hidden).map(boton => boton.dataset.page);
     for (const seccion of secciones) {
       await dibujarPagina(pdf, muestra, seccion);
     }
-    const archivo = nombre.normalize("NFC").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "empresa";
-    return new File([await pdf.save()], "Diseno-web-" + archivo + ".pdf", {type: "application/pdf"});
+    return new File([await pdf.save()], nombreArchivo("Diseno-web-elegido", nombre), {type: "application/pdf"});
   } finally {
     marco.remove();
   }

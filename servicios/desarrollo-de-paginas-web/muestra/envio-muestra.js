@@ -1,36 +1,90 @@
 import {paletas, sectores} from "./catalogo.js?v=20261204catalogos";
-import {esPlanWeb, planesWeb, esSeccionOpcional} from "./planes-web.js?v=20261204personalizar";
+import {dinero, esSeccionOpcional, modalidades, normalizarPlan, planesWeb} from "./planes-web.js?v=20261205web";
+import {claveDeFicha, precioValido} from "./catalogo-planes.js?v=20261205web";
 
-// Un enlace conserva la configuración del diseño para abrir su PDF en otro dispositivo.
-// Los valores del formulario de consultas de prueba nunca forman parte del enlace.
-function codificar(d) {
-  const valores = [d.nombre.trim(), d.sector, d.paleta, d.otra || "",
-    d.paleta === "propia" ? d.principal + d.acento : "", d.servicios,
-    d.contacto.direccion, d.contacto.telefono, d.sinFoto ? "1" : "", d.plan || "", (d.omitidas || []).join(",")];
-  while (valores.at(-1) === "") valores.pop();
-  const bytes = new TextEncoder().encode(JSON.stringify(valores));
-  return "1." + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const cadenaValida = (valor, limite) => typeof valor === "string" && valor.length <= limite;
+const invalido = () => new Error("Diseño inválido");
+
+export function resumenDelDiseno(d) {
+  const plan = planesWeb[d.plan];
+  return [
+    ["Empresa", d.nombre],
+    ["Actividad", d.actividad],
+    ["Plan", plan.nombre],
+    ["Precio", dinero(plan.precio)],
+    ["Colores", d.colores.join(" / ")],
+    ["Secciones", d.secciones.join(", ")],
+    ["Modalidad", d.plan === "esencial" ? "Formulario de cotización y contacto por WhatsApp" : modalidades[d.modalidad]]
+  ];
 }
 
-function decodificar(clave) {
-  if (!/^1\.[\w-]{1,5200}$/.test(clave)) throw new Error("Enlace inválido");
+function codificar(d) {
+  const valores = [d.nombre.trim(), d.sector, d.paleta, d.otra,
+    d.paleta === "propia" ? d.principal + d.acento : "", d.plan, d.omitidas,
+    d.cuarta, d.modalidad, d.propios, d.ajustes, d.contacto, d.sinFoto];
+  const bytes = new TextEncoder().encode(JSON.stringify(valores));
+  return "2." + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+export function enlaceDelDiseno(d, ficha) {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("plan", d.plan);
+  url.hash = "diseno=" + codificar(d) + (ficha ? "&ficha=" + ficha : "");
+  return url;
+}
+
+function leerVersionAnterior(valores) {
+  const limites = [60, 70, 15, 70, 14, 180, 180, 45, 1, 16, 100];
+  if (valores.length > limites.length || !valores.every((valor, i) => cadenaValida(valor, limites[i]))) throw invalido();
+  const [nombre, sector, paleta, otra = "", colores = "", servicios = "", direccion = "", telefono = "", sinFoto = "", plan = "", secciones = ""] = valores;
+  if (!["1", ""].includes(sinFoto) || (plan && !normalizarPlan(plan))) throw invalido();
+  const planAnterior = normalizarPlan(plan);
+  const omitidas = new Set(secciones.split(",").filter(esSeccionOpcional));
+  if (planAnterior === "comercial") omitidas.add("documentos");
+  if (planAnterior === "esencial") omitidas.add("nosotros");
+  const propios = servicios.split(/\r?\n/).map(s => s.trim()).filter(Boolean)
+    .map(nombre => ({nombre, unidad:"", precioFijo:null}));
+  return {nombre, sector, otra, paleta, colores, plan:planAnterior, omitidas:[...omitidas], propios,
+    cuarta:"nosotros", modalidad:"cotizar", ajustes:[], contacto:{direccion, telefono, correo:"", cobertura:""}, sinFoto:sinFoto === "1"};
+}
+
+export function decodificarDiseno(clave) {
+  if (!/^[12]\.[\w-]{1,9000}$/.test(clave)) throw invalido();
   const binario = atob(clave.slice(2).replace(/-/g, "+").replace(/_/g, "/"));
   const valores = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(Uint8Array.from(binario, c => c.charCodeAt(0))));
-  const limites = [60, 70, 15, 70, 14, 180, 180, 45, 1, 16, 100];
-  if (!Array.isArray(valores) || valores.length < 3 || valores.length > limites.length ||
-      !valores.every((v, i) => typeof v === "string" && v.length <= limites[i])) throw new Error("Diseño inválido");
-  const [nombre, sector, paleta, otra = "", colores = "", servicios = "", direccion = "", telefono = "", sinFoto = "", plan = "", secciones = ""] = valores;
-  const omitidas = secciones ? secciones.split(",") : [];
-  if (!nombre.trim() || !Object.hasOwn(sectores, sector) || (sector === "otra" && !otra.trim()) ||
+  if (!Array.isArray(valores) || valores.length < 3) throw invalido();
+  const anterior = clave.startsWith("1.");
+  let datos;
+  if (anterior) {
+    datos = leerVersionAnterior(valores);
+  } else {
+    if (valores.length !== 13) throw invalido();
+    const [nombre, sector, paleta, otra, colores, plan, omitidas, cuarta, modalidad, propios, ajustes, contacto, sinFoto] = valores;
+    datos = {nombre, sector, paleta, otra, colores, plan:normalizarPlan(plan), omitidas, cuarta, modalidad,
+      propios, ajustes, contacto, sinFoto};
+    if (!datos.plan) throw invalido();
+  }
+  const {nombre, sector, paleta, otra, colores, omitidas, cuarta, modalidad, propios, ajustes, contacto, sinFoto} = datos;
+  if (!cadenaValida(nombre, 60) || !nombre.trim() || !cadenaValida(sector, 70) || !Object.hasOwn(sectores, sector) ||
+      !cadenaValida(otra, 70) || (sector === "otra" && !otra.trim()) ||
+      !cadenaValida(paleta, 15) || !cadenaValida(colores, 14) ||
       !(paleta === "propia" ? /^(#[\da-f]{6}){2}$/i.test(colores) : Object.hasOwn(paletas, paleta)) ||
-      servicios.split(/\r?\n/).filter(s => s.trim()).length > 3 || !["1",""].includes(sinFoto) || (plan && !esPlanWeb(plan)) || !omitidas.every(esSeccionOpcional)) throw new Error("Diseño inválido");
-  return {nombre, sector, otra, paleta, plan, omitidas, principal:colores.slice(0,7), acento:colores.slice(7),
-    servicios, contacto:{direccion, telefono}, sinFoto:sinFoto === "1"};
+      !Array.isArray(omitidas) || omitidas.length > 7 || !omitidas.every(esSeccionOpcional) ||
+      !["nosotros", "trabajos"].includes(cuarta) || !Object.hasOwn(modalidades, modalidad) ||
+      !Array.isArray(propios) || propios.length > 3 || !propios.every(item => item &&
+        cadenaValida(item.nombre, 180) && item.nombre.trim() && cadenaValida(item.unidad, 28) && precioValido(item.precioFijo)) ||
+      !Array.isArray(ajustes) || ajustes.length > 30 || !ajustes.every(par => Array.isArray(par) &&
+        par.length === 2 && typeof par[0] === "string" && claveDeFicha.test(par[0]) &&
+        par[1] && precioValido(par[1].precioFijo) && typeof par[1].agotado === "boolean") ||
+      !contacto || !cadenaValida(contacto.direccion, 180) || !cadenaValida(contacto.telefono, 45) ||
+      !cadenaValida(contacto.correo, 95) || !cadenaValida(contacto.cobertura, 105) || typeof sinFoto !== "boolean") throw invalido();
+
+  return {...datos, principal:colores.slice(0, 7), acento:colores.slice(7)};
 }
 
-export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
+export function conectarEnvio(root, obtenerPerfil, obtenerResumen, copiarSitio, mostrarPerfil) {
   const q = selector => root.querySelector(selector);
-  const dialogo = q(".pw-envio");
+  const dialogo = q(".pw-envio[aria-labelledby='pw-envio-titulo']");
   const compartir = q("[data-compartir-archivo]");
   const enviar = q("[data-enviar-enlace]");
   const descargar = q("[data-descargar-envio]");
@@ -43,51 +97,62 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
   let cache, archivo, urlEnvio, urlLector, ultimaLectura;
   let versionEnvio = 0, versionLector = 0;
 
-  function preparar(clave, nombre) {
+  function preparar(clave, resumen) {
     if (cache?.clave === clave) return cache.promesa;
-    const copia = q(".pw-site").cloneNode(true);
+    const copia = copiarSitio();
     const estilo = root.style.cssText;
-    const plan = root.dataset.plan;
-    const promesa = import("./diseno-pdf.js?v=20261204catalogos").then(modulo => modulo.generarPdf(copia, estilo, nombre, plan));
+    const promesa = import("./diseno-pdf.js?v=20261205web").then(modulo => modulo.generarPdf(copia, estilo, resumen));
     cache = {clave, promesa};
     promesa.catch(() => { if (cache?.promesa === promesa) cache = null; });
     return promesa;
   }
+
   function enlaceDescarga(elemento, url, nombre) {
     elemento.href = url;
     elemento.download = nombre;
     elemento.hidden = false;
   }
+
   q("[data-hire]").addEventListener("click", async () => {
     const d = obtenerPerfil();
-    const clave = codificar(d);
+    const resumen = obtenerResumen();
+    const url = enlaceDelDiseno(d);
     const turno = ++versionEnvio;
-    const url = new URL(location.pathname, location.origin);
-    if (esPlanWeb(d.plan)) url.searchParams.set("plan", d.plan);
-    url.hash = "pdf=" + clave;
-    const nombrePlan = planesWeb[d.plan];
-    const mensaje = (nombrePlan ? "Me interesa el plan " + nombrePlan : "Me interesa una página web como esta")
-      + " para " + d.nombre.trim() + ".\nDiseño en PDF: " + url.href;
+    const datos = resumenDelDiseno(resumen);
+    const texto = datos.map(([campo, valor]) => campo + ": " + valor);
+    const mensaje = [
+      "Hola, Publicola. Quiero una web como la muestra que probé.",
+      ...texto,
+      "6 meses de alojamiento y mantenimiento incluidos",
+      "Diseño elegido (Muestra): " + url.href
+    ].join("\n");
     enviar.href = "https://wa.me/18297856028?text=" + encodeURIComponent(mensaje);
-    q("[data-pdf-nombre]").textContent = nombrePlan ? d.nombre.trim() + " · " + nombrePlan : d.nombre.trim();
+    q("[data-pdf-nombre]").textContent = "Diseño web elegido · Muestra";
+    q("[data-design-summary]").replaceChildren(...datos.flatMap(([campo, valor]) => {
+      const etiqueta = document.createElement("dt");
+      etiqueta.textContent = campo;
+      const contenido = document.createElement("dd");
+      contenido.textContent = valor;
+      return [etiqueta, contenido];
+    }));
     archivo = null;
     descargar.hidden = true;
     compartir.disabled = true;
     estado.textContent = "Preparando tu PDF…";
     dialogo.showModal();
     try {
-      const pdf = await preparar(clave, d.nombre.trim());
+      const pdf = await preparar(url.hash, resumen);
       if (turno !== versionEnvio || !dialogo.open) return;
       archivo = pdf;
       urlEnvio = URL.createObjectURL(pdf);
       enlaceDescarga(descargar, urlEnvio, pdf.name);
-      compartir.hidden = false;
       compartir.disabled = false;
       estado.textContent = "";
     } catch {
       if (turno === versionEnvio) estado.textContent = "Vuelve a abrir esta ventana para preparar el PDF o comparte tu diseño por WhatsApp.";
     }
   });
+
   compartir.addEventListener("click", async () => {
     if (!archivo) return;
     const datos = {files:[archivo]};
@@ -108,6 +173,7 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
       if (turno === versionEnvio) compartir.disabled = false;
     }
   });
+
   dialogo.addEventListener("close", () => {
     ++versionEnvio;
     archivo = null;
@@ -125,23 +191,23 @@ export function conectarEnvio(root, obtenerPerfil, mostrarPerfil) {
     if (urlLector) URL.revokeObjectURL(urlLector);
     urlLector = null;
     const titulo = q("#pw-lector-titulo");
-    titulo.textContent = "Diseño web en PDF";
+    titulo.textContent = "Diseño web elegido · Muestra";
     let d;
-    try { d = decodificar(clave); } catch {
+    try { d = decodificarDiseno(clave); } catch {
       estadoLector.textContent = "El enlace al diseño está incompleto. Pide que te compartan el enlace completo.";
       return;
     }
     mostrarPerfil(d);
-    titulo.textContent = "Diseño web de " + d.nombre;
+    titulo.textContent = "Diseño web de " + d.nombre + " · Muestra";
     estadoLector.textContent = "Preparando el PDF…";
     try {
-      const pdf = await preparar(clave, d.nombre);
+      const pdf = await preparar("pdf=" + clave, obtenerResumen());
       if (turno !== versionLector) return;
       urlLector = URL.createObjectURL(pdf);
       enlaceDescarga(descargarLector, urlLector, pdf.name);
       abrir.href = visor.src = urlLector;
       visor.hidden = abrir.hidden = false;
-      estadoLector.textContent = "El diseño completo está listo para ver o descargar.";
+      estadoLector.textContent = "El diseño está listo para ver o descargar.";
     } catch {
       if (turno !== versionLector) return;
       estadoLector.textContent = "No se pudo preparar el PDF. Comprueba tu conexión y vuelve a intentarlo.";
