@@ -129,7 +129,7 @@
     const encuestas = window.EncuestasPrivadas;
     if (!encuesta || !informacion || !encuestas?.informeSolicitado) return;
     relojEncuesta = setTimeout(() => {
-      if (solicitud.hidden || !panel.hasAttribute("data-informe-enviado")) return;
+      if (solicitud.hidden || !envio.hidden) return;
       const espacio = elemento("div"), aviso = elemento("p", "ir-opinion-estado");
       aviso.setAttribute("role", "status");
       encuesta.replaceChildren(espacio, aviso);
@@ -352,26 +352,21 @@
           headers:{"Content-Type":"application/json"}, body:JSON.stringify({codigo:item.codigo, correo,
             acepta_publicidad:id("acepta").checked, version_consentimiento:consentimiento.version})});
         const datos = await res.json();
-        if (res.status === 202 && datos.estado === "en_preparacion") {
-          if (seleccion !== item) return;
-          envio.reset();
-          envio.hidden = true;
-          panel.setAttribute("aria-labelledby", "titulo-solicitud");
-          solicitud.append(id("cerrar"));
-          id("titulo-solicitud").textContent = "Estamos preparando tu informe técnico";
-          entrega.textContent = "Publicola está leyendo el pliego y sus anexos. Recibirás el PDF en tu correo cuando esté listo.";
-          id("titulo-solicitud").focus();
-          return;
-        }
-        if (!res.ok || datos.estado !== "enviado") throw new Error(mensajes[datos.error || datos.detail] || "");
+        const enPreparacion = res.status === 202 && datos.estado === "en_preparacion";
+        if (!res.ok || (!enPreparacion && datos.estado !== "enviado")) throw new Error(mensajes[datos.error || datos.detail] || "");
         if (seleccion !== item) return;
         envio.reset();
         envio.hidden = true;
-        panel.dataset.informeEnviado = "";
         panel.setAttribute("aria-labelledby", "titulo-solicitud");
         solicitud.append(id("cerrar"));
-        id("titulo-solicitud").textContent = "Tu informe técnico ha sido enviado a tu correo";
-        entrega.textContent = "Busca el PDF adjunto en tu correo.";
+        if (enPreparacion) {
+          id("titulo-solicitud").textContent = "Estamos preparando tu informe técnico";
+          entrega.textContent = "Publicola está leyendo el pliego y sus anexos. Recibirás el PDF en tu correo cuando esté listo.";
+        } else {
+          panel.dataset.informeEnviado = "";
+          id("titulo-solicitud").textContent = "Tu informe técnico ha sido enviado a tu correo";
+          entrega.textContent = "Busca el PDF adjunto en tu correo.";
+        }
         mostrarEncuesta(datos.encuesta);
         id("titulo-solicitud").focus();
       } catch (error) {
