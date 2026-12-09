@@ -36,10 +36,10 @@
  },
  {
   "clave": "oferta",
-  "nombre": "Preparar mi oferta",
+  "nombre": "Asesoría legal en compras públicas",
   "estado": "disponible",
-  "url": "/app/?acceso=crear",
-  "texto_cta": "Nuestra herramienta para preparar la oferta te ayuda a organizar los documentos que cada proceso solicita."
+  "url": "/servicios/asesoria-legal-compras-publicas/",
+  "texto_cta": "La preparación de ofertas es un servicio profesional independiente, realizado por los abogados de Publicola."
  },
  {
   "clave": "pliegos",
