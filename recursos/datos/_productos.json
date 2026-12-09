@@ -36,10 +36,10 @@
  },
  {
   "clave": "oferta",
-  "nombre": "Asesoría para participar en contrataciones públicas",
+  "nombre": "Preparar mi oferta",
   "estado": "disponible",
-  "url": "/servicios/asesoria-legal-compras-publicas/",
-  "texto_cta": "El equipo de abogados de Publicola ofrece preparación de ofertas como servicio profesional bajo cotización independiente."
+  "url": "/app/?acceso=crear",
+  "texto_cta": "Nuestra herramienta para preparar la oferta te ayuda a organizar los documentos que cada proceso solicita."
  },
  {
   "clave": "pliegos",
@@ -67,7 +67,7 @@
   "nombre": "Publicola Pro",
   "estado": "disponible",
   "url": "/planes/",
-  "texto_cta": "Publicola Pro amplía la investigación con Publi, el análisis de IA y la colaboración. Puedes solicitar una prueba gratuita de 14 días."
+  "texto_cta": "Publicola Pro suma a Publi y la preparación de ofertas en equipo. Puedes probarlo 14 días sin costo."
  },
  {
   "clave": "radar",
