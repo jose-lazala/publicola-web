@@ -18,7 +18,7 @@
         "name": "Publicola",
         "url": "https://publicola.com.do/",
         "logo": "https://publicola.com.do/marca/publicola-logo-v3.png",
-        "description": "Plataforma dominicana para encontrar licitaciones, analizar expedientes y preparar ofertas en compras y contrataciones públicas.",
+        "description": "Plataforma dominicana para encontrar licitaciones, analizar expedientes con inteligencia artificial e investigar el mercado.",
         "email": "info@publicola.com.do",
         "telephone": "+18297856028",
         "address": {
@@ -84,8 +84,8 @@
   <!-- Con la sesión abierta, esta portada lleva directo a Mi PUBLICOLA (ver acceso-directo.js). -->
   <style>html.comprobando-sesion body { visibility: hidden; }</style>
   <script src="acceso-directo.js?v=20261010b"></script>
-  <link rel="stylesheet" href="/demos-20261203/vitrina.css?v=20261204workflow">
-  <script defer src="/demos-20261203/publi-video.js?v=20261204workflow"></script>
+  <link rel="stylesheet" href="/demos-20261203/vitrina.css?v=20261209asistencia">
+  <script defer src="/demos-20261203/publi-video.js?v=20261209asistencia"></script>
 </head>
 <body>
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -195,7 +195,7 @@
   </div>
 
 <!-- Orden de la portada (José, 17-nov-2026): primero lo gratis y después lo de pago, de lo más importante a lo
-     menos: 01 Explorador, 02 Radar y seguimiento, 03 Análisis de la licitación con IA, 04 Abogado IA, 05 Workflow,
+     menos: 01 Explorador, 02 Radar y seguimiento, 03 Análisis de la licitación con IA, 04 Abogado IA, 05 Publi,
      06 Publi (cada capacidad marcada Plus o Pro), 07 Inteligencia de mercado y 08 Planes con la oferta especial. -->
 
 <section class="b-seccion b-seccion-alterna" id="explorador" aria-labelledby="titulo-explorador">
@@ -264,8 +264,8 @@
 
     <div class="b-norma b-radar">
       <figure class="captura-real">
-          <a href="/demos-20261203/capturas/radar-actual.jpg"><img src="/demos-20261203/capturas/radar-actual.jpg" width="1280" height="720" alt="Inicio y Radar con el estado de las alertas y las oportunidades de la empresa" loading="lazy" decoding="async"></a>
-          <figcaption>Inicio y Radar · Preferencias activas y novedades de la cuenta</figcaption>
+          <a href="/demos-20261203/capturas/radar-resultados-pro.jpg"><img src="/demos-20261203/capturas/radar-resultados-pro.jpg" width="1280" height="720" alt="Inicio y Radar con el estado de las alertas y las oportunidades de la empresa" loading="lazy" decoding="async"></a>
+          <figcaption>Radar · Ejemplo de oportunidades y novedades</figcaption>
         </figure>
 
       <div class="b-norma-lado">
@@ -365,8 +365,8 @@
 
     <div class="b-norma">
       <figure class="captura-real">
-          <a href="/demos-20261203/capturas/abogado-informe.jpg"><img src="/demos-20261203/capturas/abogado-informe.jpg" width="736" height="594" alt="Informe de Abogado IA con tres observaciones para el proceso DGAP-CCC-LPN-2026-0013" loading="lazy" decoding="async"></a>
-          <figcaption>Abogado IA · Captura de un informe de noviembre de 2026</figcaption>
+          <a href="/ejemplos/analisis-de-la-licitacion/"><img src="/capacidades/inteligencia-normativa-720.webp" width="720" height="720" alt="Abogado IA: análisis del pliego frente a la normativa" loading="lazy" decoding="async"></a>
+          <figcaption>Abogado IA · Consulta el ejemplo de análisis con IA</figcaption>
         </figure>
 
       <div class="b-norma-lado">
@@ -407,7 +407,7 @@
 </section>
 
 <section class="b-seccion" id="publi" aria-labelledby="titulo-publi">
-  <span id="conoce-a-publi"></span><span id="publi-workflow"></span>
+  <span id="conoce-a-publi"></span>
   <div class="b-wrap b-seccion-interior">
     <div class="b-encabezado b-encabezado-ancho publi-presentacion">
       <div class="b-encabezado-titulo">
@@ -458,7 +458,7 @@
       </article>
       </details>
 
-      <p class="b-aclaracion"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Publi investiga contigo; la oferta se prepara en Workflow. Publi Plus se prueba con cuentas seleccionadas y Publi Pro está en beta privada.</p>
+      <p class="b-aclaracion"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Publi investiga contigo y te ayuda a redactar borradores editables con sus fuentes. Publi Plus se prueba con cuentas seleccionadas y Publi Pro está en beta privada.</p>
     </div>
 
     <div class="b-norma-acciones b-acciones-centro">
@@ -468,79 +468,11 @@
   </div>
 </section>
 
-<section class="b-seccion b-seccion-alterna" id="workflow" aria-labelledby="titulo-workflow">
-  <div class="b-halo b-halo-pw" aria-hidden="true"></div>
-  <div class="b-wrap b-seccion-interior">
-    <div class="b-encabezado">
-      <div class="b-encabezado-titulo">
-        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>06 · Workflow<span class="b-plan-tag b-plan-tag-pro">Pro</span></p>
-        <h2 class="b-h2 b-h2-grande" id="titulo-workflow">De la licitación <span class="b-dorado">a la oferta preparada.</span></h2>
-      </div>
-      <p class="b-entrada">Workflow lleva cada licitación en un tablero, paso a paso, hasta el paquete de tu oferta. Siempre sabes qué falta.</p>
-    </div>
-
-    <div class="b-vitrina-demos">
-      <figure class="b-panel b-vitrina-demo" aria-labelledby="demo-workflow-titulo">
-        <figcaption class="b-vitrina-demo-texto">
-          <h3 class="b-x" id="demo-workflow-titulo">Mira qué fácil es preparar una oferta con Workflow</h3>
-          <p>Aurora, una empresa de ejemplo, prepara una oferta para una compra real de neumáticos de la ETED. Mira cómo revisa los precios, adjunta los documentos y llena los formularios hasta descargar el expediente.</p>
-        </figcaption>
-        <video width="1920" height="1080" controls muted playsinline preload="none" data-demo-vitrina data-demo-workflow
-          poster="/demos-20261204/workflow/computadora.webp" aria-label="Demostración de Workflow Pro, sin sonido">
-          <source src="/demos-20261204/workflow/celular.mp4" type="video/mp4" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 520px)" data-portada="/demos-20261204/workflow/celular.webp">
-          <source src="/demos-20261204/workflow/computadora.mp4" type="video/mp4" data-portada="/demos-20261204/workflow/computadora.webp">
-          <a href="/demos-20261204/workflow/computadora.mp4">Ver la demostración de Workflow Pro</a>
-        </video>
-        <div class="b-vitrina-demo-texto">
-          <p class="publi-enlaces-demo">
-            <a class="publi-ver-movil" href="/demos-20261204/workflow/celular.mp4">Ver versión para celular</a>
-            <a class="publi-ver-escritorio" href="/demos-20261204/workflow/computadora.mp4">Ver versión para computadora</a>
-          </p>
-          <details class="publi-funciones">
-            <summary>Documentos de la licitación de la ETED</summary>
-            <p class="publi-enlaces-demo">
-              <a href="/demos-20261204/workflow/convocatoria-ETED-DAF-CM-2025-0226.pdf">Convocatoria de compra menor (PDF)</a>
-              <a href="/demos-20261204/workflow/ficha-tecnica-ETED-DAF-CM-2025-0226.pdf">Ficha técnica de los neumáticos (PDF)</a>
-            </p>
-          </details>
-        </div>
-      </figure>
-
-      <div class="b-norma-lado">
-        <ol class="b-norma-pasos b-vitrina-pasos">
-          <li>
-            <span class="b-mono b-norma-n">01</span>
-            <div><h3>Todo en un tablero</h3><p>El análisis, los requisitos, tus documentos y los formularios de cada licitación, en un solo lugar.</p></div>
-          </li>
-          <li>
-            <span class="b-mono b-norma-n">02</span>
-            <div><h3>Siempre sabes qué falta</h3><p>Cada tarea con su estado y la siguiente indicada. Retomas el pendiente exacto donde lo dejaste.</p></div>
-          </li>
-          <li>
-            <span class="b-mono b-norma-n">03</span>
-            <div><h3>Con la ley y el precio a la vista</h3><p>El Abogado IA, el encaje con tu empresa y las referencias de precios forman parte del recorrido.</p></div>
-          </li>
-          <li>
-            <span class="b-mono b-norma-n">04</span>
-            <div><h3>El expediente por sobres</h3><p>Descargas tu oferta organizada por sobres cuando corresponda.</p></div>
-          </li>
-        </ol>
-
-        <p class="b-norma-limite"><span class="b-plan-tag b-plan-tag-plus">Plus</span><span>Incluye <strong>Prepara tu oferta, paso a paso</strong>: trabaja la parte técnica y económica y retómala desde Mis borradores.</span></p>
-
-        <div class="b-norma-acciones">
-          <a class="b-btn b-oro b-lg b-btn-largo" href="/planes/solicitar/?plan=pro">Solicitar prueba gratuita de 14 días</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="b-seccion b-seccion-alterna" id="inteligencia" aria-labelledby="titulo-mercado">
   <div class="b-wrap b-seccion-interior">
     <div class="b-encabezado">
       <div class="b-encabezado-titulo">
-        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>07 · Inteligencia de mercado<span class="b-plan-tag b-plan-tag-plus">Plus</span></p>
+        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>06 · Inteligencia de mercado<span class="b-plan-tag b-plan-tag-plus">Plus</span></p>
         <h2 class="b-h2" id="titulo-mercado">Conoce a quien compra. Cotiza con contexto.</h2>
       </div>
       <p class="b-entrada">Consulta qué han contratado las instituciones, sus planes de compras y referencias de precios de contrataciones anteriores. Con Gratis tienes 10 búsquedas al mes entre Instituciones y Referencias de precios, sin descargas.</p>
@@ -603,31 +535,28 @@
   </div>
 </section>
 
-<!-- 08 · Planes con la oferta especial (José, 17-nov-2026): Plus US$75 → US$50 y Pro US$150 → US$100 al mes, y en los
-     dos «Solicitar prueba gratuita de 14 días». El descuento es el 33 % exacto de ambos precios. -->
+<!-- Planes -->
 <section class="b-seccion" id="planes" aria-labelledby="titulo-planes">
   <span id="planes-home"></span>
   <div class="b-wrap b-seccion-interior">
     <div class="b-encabezado b-encabezado-ancho">
       <div class="b-encabezado-titulo">
-        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>08 · Planes</p>
+        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>07 · Planes</p>
         <h2 class="b-h2" id="titulo-planes">Elige cómo trabajar tus licitaciones.</h2>
       </div>
       <p class="b-entrada">Empieza gratis. Prueba Plus o Pro 14 días, sin costo.</p>
     </div>
 
-    <p class="b-oferta-banda"><span class="b-oferta-sello">Oferta especial</span><span>Plus y Pro con <strong>33 % de descuento</strong>.</span></p>
-
     <div class="b-planes">
       <article class="b-plan" aria-labelledby="plan-gratis">
         <p class="b-mono b-plan-para">Para explorar</p>
         <h3 class="b-x b-plan-nombre" id="plan-gratis">Gratis</h3>
-        <div class="b-precio-oferta"><p class="b-precio-oferta-cabeza b-precio-oferta-vacia" aria-hidden="true"><span class="b-precio-oferta-rotulo">&nbsp;</span></p><p class="b-precio-fila b-precio-oferta-vacia" aria-hidden="true"><span class="b-plan-antes">&nbsp;</span></p><p class="b-precio-fila"><span class="b-x b-plan-importe">US$0</span><span class="b-plan-periodo">Sin tarjeta</span></p></div>
+        <div class="b-precio-oferta"><p class="b-precio-fila"><span class="b-x b-plan-importe">US$0</span><span class="b-plan-periodo">Sin tarjeta</span></p></div>
         <ul>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Explorador y ficha del proceso</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Radar por correo, hasta tres veces por semana</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Seguimiento de licitaciones con avisos de cambios</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Perfil de empresa con RPE y RNC</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Perfil de empresa con RPE y RNC</li><li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Solicitud de informe técnico de licitación</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Competidores: sigue hasta 5 empresas</li>
         </ul>
         <a class="b-btn b-primario b-ancho" href="/app/?acceso=crear">Crear mi cuenta gratis</a>
@@ -637,13 +566,13 @@
         <div class="b-luz" aria-hidden="true"></div>
         <p class="b-mono b-plan-para b-azul">Para investigar y decidir</p>
         <h3 class="b-x b-plan-nombre" id="plan-plus">Plus</h3>
-        <div class="b-precio-oferta"><p class="b-precio-oferta-cabeza"><span class="b-precio-oferta-rotulo">Oferta especial</span><span class="b-plan-descuento"><span class="b-sr">Descuento de </span>−33 %</span></p><p class="b-precio-fila"><span class="b-precio-etiqueta" aria-hidden="true">Antes</span><s class="b-plan-antes"><span class="b-sr">Antes: </span>US$75</s></p><p class="b-precio-fila"><span class="b-precio-etiqueta" aria-hidden="true">Ahora</span><span class="b-precio-valor"><span class="b-x b-plan-importe"><span class="b-sr">Ahora: </span>US$50</span><span class="b-plan-periodo">al mes</span></span></p></div>
+        <div class="b-precio-oferta"><p class="b-precio-fila"><span class="b-x b-plan-importe">US$50</span><span class="b-plan-periodo">al mes</span></p></div>
         <ul>
           <li class="b-plan-incluye">Incluye todo lo de Gratis.</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Análisis de la licitación con IA</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Abogado IA</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Publi Plus: licitaciones pasadas y preguntas a sus documentos, con citas</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Prepara tu oferta, paso a paso, y Mis borradores</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Publi Plus: licitaciones pasadas y preguntas a sus documentos, con citas y borradores editables</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Informes técnicos de licitaciones ilimitados</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Referencias de precios, Instituciones, InfoPago y Compras futuras</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Competidores: sigue hasta 15 empresas</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--azul-luz)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Radar instantáneo y hasta 5 perfiles</li>
@@ -664,12 +593,12 @@
 
       <article class="b-plan b-plan-pro" aria-labelledby="plan-pro">
         <div class="b-luz b-luz-oro" aria-hidden="true"></div>
-        <p class="b-mono b-plan-para b-dorado">Para preparar ofertas</p>
+        <p class="b-mono b-plan-para b-dorado">Para investigar con mayor profundidad</p>
         <h3 class="b-x b-plan-nombre" id="plan-pro">Pro</h3>
-        <div class="b-precio-oferta"><p class="b-precio-oferta-cabeza"><span class="b-precio-oferta-rotulo">Oferta especial</span><span class="b-plan-descuento"><span class="b-sr">Descuento de </span>−33 %</span></p><p class="b-precio-fila"><span class="b-precio-etiqueta" aria-hidden="true">Antes</span><s class="b-plan-antes"><span class="b-sr">Antes: </span>US$150</s></p><p class="b-precio-fila"><span class="b-precio-etiqueta" aria-hidden="true">Ahora</span><span class="b-precio-valor"><span class="b-x b-plan-importe"><span class="b-sr">Ahora: </span>US$100</span><span class="b-plan-periodo">al mes</span></span></p></div>
+        <div class="b-precio-oferta"><p class="b-precio-fila"><span class="b-x b-plan-importe">US$75</span><span class="b-plan-periodo">al mes</span></p></div>
         <ul>
           <li class="b-plan-incluye">Incluye todo lo de Plus.</li>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--oro)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Workflow: de la licitación a la oferta preparada</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--oro)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Informes técnicos de licitaciones ilimitados</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--oro)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Publi Pro: licitaciones vigentes según tu catálogo, suplidores y cotizaciones</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--oro)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Hasta 25 competidores, con el análisis de sus antecedentes</li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--oro)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="b-icono"><path d="m5 12.5 4.2 4.2L19 7"/></svg>Hasta 10 perfiles para trabajar en equipo</li>
@@ -703,7 +632,7 @@
   <div class="b-wrap b-seccion-interior">
     <div class="b-encabezado b-encabezado-ancho">
       <div class="b-encabezado-titulo">
-        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>09 · Servicios profesionales</p>
+        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>08 · Servicios profesionales</p>
         <h2 class="b-h2" id="titulo-servicios">Respaldo para tu empresa y tu oferta.</h2>
       </div>
       <p class="b-entrada">Elige el área en la que necesitas ayuda. En cada servicio puedes ver qué recibes y cómo solicitarlo.</p>
@@ -730,7 +659,7 @@
 
       <div class="b-servicios-lista">
         <nav aria-label="Servicios profesionales">
-          <a class="b-servicio" href="/servicios/compras-y-contrataciones-publicas/"><span class="b-servicio-area">Licitaciones</span><span style="min-width:0"><span class="b-x b-servicio-nombre">Asesoría en compras y contrataciones públicas</span><span class="b-servicio-texto">Prepara tu oferta, consigue documentos o vende tus productos en Eficompras.</span></span><span class="b-flecha" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+          <a class="b-servicio" href="/servicios/compras-y-contrataciones-publicas/"><span class="b-servicio-area">Licitaciones</span><span style="min-width:0"><span class="b-x b-servicio-nombre">Asesoría en compras y contrataciones públicas</span><span class="b-servicio-texto">Asesoría legal, preparación de ofertas por abogados, gestión de documentos y Eficompras.</span></span><span class="b-flecha" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
           <a class="b-servicio" href="/servicios/empresas/"><span class="b-servicio-area">Rep. Dominicana y EE. UU.</span><span style="min-width:0"><span class="b-x b-servicio-nombre">Empresas</span><span class="b-servicio-texto">Crea o modifica una empresa dominicana, o constituye una LLC en Estados Unidos.</span></span><span class="b-flecha" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
           <a class="b-servicio" href="/servicios/desarrollo-de-paginas-web/"><span class="b-servicio-area">Web y chatbot</span><span style="min-width:0"><span class="b-x b-servicio-nombre">Desarrollo de páginas web</span><span class="b-servicio-texto">Presenta tus servicios y recibe consultas en tu web, con opción de chatbot.</span></span><span class="b-flecha" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
         </nav>
@@ -748,7 +677,7 @@
   <div class="b-wrap b-seccion-interior">
     <div class="b-encabezado b-encabezado-ancho">
       <div class="b-encabezado-titulo">
-        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>10 · Centro de Recursos</p>
+        <p class="b-antetitulo"><span class="b-guion" aria-hidden="true"></span>09 · Centro de Recursos</p>
         <h2 class="b-h2" id="titulo-recursos">Aprende a venderle al Estado.</h2>
       </div>
       <p class="b-entrada">Guías prácticas para entender el proceso y preparar tu próximo paso.</p>

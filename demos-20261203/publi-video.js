@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  const videos = document.querySelectorAll("video[data-demo-publi], video[data-demo-workflow]");
+  const videos = document.querySelectorAll("video[data-demo-publi]");
   videos.forEach(video => {
     const vertical = video.querySelector("source[media]");
     const horizontal = video.querySelector("source:not([media])");

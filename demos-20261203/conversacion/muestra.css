@@ -3406,21 +3406,21 @@ fieldset.campo-config > legend { padding: 0; margin: 0 0 var(--e2); font: var(--
   font-size: .875rem;
 }
 
-.abogado-workflow { width: 100%; max-width: 57rem; min-width: 0; }
-.abogado-workflow > header { margin: 0 0 1.1rem; }
+.abogado-legado { width: 100%; max-width: 57rem; min-width: 0; }
+.abogado-legado > header { margin: 0 0 1.1rem; }
 .wf-legal-miga { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .8rem; line-height: 1.4; }
 .wf-legal-miga span { color: var(--apoyo-2, var(--ink)); font-size: .95rem; overflow-wrap: anywhere; }
-.abogado-workflow > header h1 { margin: .45rem 0 .65rem; font-size: clamp(1.85rem, 3vw, 2.45rem); line-height: 1.07; }
-.abogado-workflow .abogado-ia-herramientas {
+.abogado-legado > header h1 { margin: .45rem 0 .65rem; font-size: clamp(1.85rem, 3vw, 2.45rem); line-height: 1.07; }
+.abogado-legado .abogado-ia-herramientas {
   width: min(100%, 35rem); padding: 0; gap: .3rem; border: 0; background: transparent;
 }
-.abogado-workflow .abogado-ia-herramientas a {
+.abogado-legado .abogado-ia-herramientas a {
   padding: .55rem .65rem; min-height: 44px;
   background: var(--b-panel-hundido, var(--surface)); color: var(--azul-luz, var(--link));
   border: 1px solid var(--filete-2, var(--border)); border-radius: .5rem;
   font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.25;
 }
-.abogado-workflow .abogado-ia-herramientas a[aria-current="page"] {
+.abogado-legado .abogado-ia-herramientas a[aria-current="page"] {
   color: var(--b-texto, var(--navy)); background: var(--panel-elevado-1, var(--surface-subtle));
   border-color: var(--azul-luz, var(--link)); box-shadow: inset 0 -3px 0 var(--azul-luz, var(--link));
 }
@@ -3432,11 +3432,11 @@ fieldset.campo-config > legend { padding: 0; margin: 0 0 var(--e2); font: var(--
   border: 1px solid var(--filete-2, var(--border)); border-radius: .65rem;
   background: var(--b-panel, var(--surface)); overflow-wrap: anywhere;
 }
-.wf-punto-normativo h3, .wf-cotejo-documental article h3, .abogado-workflow .abogado-ia-hallazgo h4 {
+.wf-punto-normativo h3, .wf-cotejo-documental article h3, .abogado-legado .abogado-ia-hallazgo h4 {
   margin: 0 0 .4rem; font-size: clamp(1.32rem, 1.8vw, 1.58rem); line-height: 1.23; text-wrap: pretty;
 }
 .wf-lectura-efecto, .wf-lectura-pregunta, .wf-cotejo-documental article > p,
-.abogado-workflow .abogado-ia-hallazgo > p, .wf-lectura-alcance {
+.abogado-legado .abogado-ia-hallazgo > p, .wf-lectura-alcance {
   margin: .45rem 0; max-width: 65ch; font-size: clamp(1.08rem, 1.35vw, 1.25rem); line-height: 1.45;
 }
 .wf-punto-normativo > blockquote, .wf-cotejo-documental blockquote {
@@ -9028,7 +9028,7 @@ html[data-teclado="abierto"] .app-body .b-barra-ficha { visibility: hidden; }
 }
 .app-body .ficha-secciones > section, .app-body .ficha-secciones details { border-color: var(--filete); }
 
-/* -- Workflow (diseño B): cabecera, pasos en barra, paneles con filete oro -------------------------------- */
+
 .b-wf-migas { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .b-wf-migas .ficha-mono { color: var(--apoyo-2); }
 .app-body .b-wf-cabecera { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; align-items: end; margin-top: 14px; }
@@ -9339,9 +9339,7 @@ html[data-teclado="abierto"] .app-body .b-barra-ficha { visibility: hidden; }
 .market-related-icon .flecha-fuera, .op-cal-flecha .flecha-fuera { margin-left: 0; }
 .op-cal-icono svg { display: block; }
 
-/* ------------------------------------------------ Elige tu plan, dentro de la app (17-nov-2026)
-   José: «que te deje dentro de la plataforma… un botón de darle para atrás… elegir si quiere Plus o Pro», sin
-   formulario. Pantalla de planes_solicitar.js; los ejemplos usan las piezas reales de Publi y del Workflow. */
+
 .app-body .ep-pantalla { max-width: 1040px; }
 .app-body .ep-antetitulo { margin: 8px 0 4px; font: 500 12px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--oro); }
 .app-body .ep-pantalla h1 { margin: 0 0 8px; }
@@ -9627,11 +9625,7 @@ html[data-teclado="abierto"] .app-body .b-barra-ficha { visibility: hidden; }
   .equipo-tarjeta { padding: 1rem; }
 }
 
-/* ==========================================================================
-   interfaz/workflow.css — Workflow (Owner, 15-nov-2026)
-   Portada con tablero, etapas de cada oferta y Publi como guía flotante.
-   Usa solo los tokens del Diseño B (diseno_b.css); no redefine ninguno.
-   ========================================================================== */
+
 
 /* ---------------------------------------------------------------- Portada */
 
@@ -9697,10 +9691,7 @@ html[data-teclado="abierto"] .app-body .b-barra-ficha { visibility: hidden; }
 .wf-nota-pro strong { color: var(--oro); }
 .app-body .wf-nota-pro .boton-contorno-oro { flex: none; display: inline-flex; align-items: center; height: 42px; padding: 0 18px; border-radius: 10px; font-weight: 600; text-decoration: none; }
 
-/* El tablero de ofertas va en FILAS (Owner, 16-nov-2026: «uno arriba de otro, en una línea, como aparecen las
-   licitaciones, pero más finos; no uno al lado de otro»). Vale para la portada del Workflow (#wf-tablero) y para la
-   pestaña «Preparación» de «Mis oportunidades». Cada grupo es una franja a todo el ancho y cada oferta una fila con
-   tres partes: qué es y cuándo cierra, su avance y qué hacer. Un grupo sin ofertas no se enseña. */
+
 .app-body .tablero-columnas { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow: visible; padding-bottom: 0; }
 .app-body .tablero-columna { min-width: 0; padding: 12px 14px 14px; border-radius: 14px; background: var(--panel-hundido); }
 .app-body .tablero-columna:not(:has(.tablero-tarjeta)) { display: none; }
@@ -9738,7 +9729,7 @@ html[data-teclado="abierto"] .app-body .b-barra-ficha { visibility: hidden; }
   .app-body .tablero-acciones .tablero-abrir { grid-column: 1 / -1; }
 }
 
-/* Accesos del Workflow */
+
 
 #wf-herramientas {
   display: flex;
@@ -10015,8 +10006,7 @@ a.wf-form-bajar { grid-column: 1 / -1; justify-self: start; text-decoration: non
 .offerpack-item.wf-prog-aqui { outline: 2px solid var(--oro); outline-offset: 4px; border-radius: 10px; }
 
 /* En la tarjeta del tablero */
-/* En la fila, la cuenta va en su línea; el mensaje y el siguiente paso corren seguidos, para que la fila sea fina.
-   Vale para el tablero del Workflow y para el de «Mis oportunidades». */
+
 .tablero-progreso .wf-prog-cuenta-chica { display: block; }
 .app-body .tablero-progreso .wf-prog-cuenta-chica { font-weight: 600; color: var(--b-texto); }
 .app-body .tablero-progreso .wf-prog-cambio-chico { color: var(--oro); }
@@ -10247,7 +10237,7 @@ a.wf-form-bajar { grid-column: 1 / -1; justify-self: start; text-decoration: non
   .wf-oferta-integrada .wf-avance-pasos .wf-paso-enlace { padding-inline:0; }
 }
 
-/* Paso 3 del Workflow: lo que pide el pliego frente a lo que ofrece la empresa. */
+
 #wf-cruce-catalogo th:first-child { width: 48%; }
 #wf-cruce-catalogo .wf-cruce-pide { color: var(--texto-2); }
 #wf-cruce-catalogo .wf-cruce-ofrece strong { display: block; color: var(--texto); }
@@ -10267,7 +10257,7 @@ a.wf-form-bajar { grid-column: 1 / -1; justify-self: start; text-decoration: non
 #wf-cruce-catalogo .wf-cruce-avisos { margin: 0 0 12px; padding-left: 18px; color: #F4B740; }
 #wf-cruce-catalogo .wf-cruce-nota { color: var(--texto-2); }
 
-/* Paso 4 del Workflow: costos de cumplir el contrato y «cómo se evaluará tu precio». */
+
 .op-costos, .op-evaluacion { margin: 14px 0; padding: 14px 16px; border: 1px solid var(--filete-2); border-radius: 14px; }
 .op-costos[hidden], .op-evaluacion[hidden] { display: none; }
 .op-costos summary { cursor: pointer; font-weight: 600; }

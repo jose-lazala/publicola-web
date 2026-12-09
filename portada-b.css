@@ -97,7 +97,7 @@
 .b-icono-texto .b-texto-sm { margin-top: 8px; }
 .b-icono-texto .b-enlace { margin-top: 12px; }
 
-/* 03 · Publi y Workflow */
+
 .b-halo-pw { background: radial-gradient(700px 520px at 22% 70%, var(--azul-16), transparent 65%), radial-gradient(700px 520px at 80% 70%, var(--oro-08), transparent 65%); }
 .b-h2-grande { font-size: clamp(40px, 4.4vw, 64px); }
 .b-pw { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 56px; }
@@ -331,7 +331,7 @@
   .b-guia:hover { transform: none; }
 }
 
-/* ── Ronda 13-nov: «Análisis de la licitación», pasos reales de Workflow e Inteligencia normativa con sección propia ── */
+
 .b-cotejos-tarjeta { margin-top: 2px; gap: 8px; }
 .b-cotejos-tarjeta li { font-size: 15px; }
 .b-wf-antetitulo { margin-bottom: 6px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--oro); }
@@ -448,7 +448,7 @@
 .b-analisis-lista .b-cita { flex: none; }
 @media (max-width: 640px) { .b-analisis-lista li { flex-direction: column; gap: 4px; } }
 
-/* ===== Portada ordenada (17-nov-2026): plan de cada sección, ejemplo real del análisis, Radar, Workflow, Publi y oferta ===== */
+
 .b-plan-tag { display: inline-flex; align-items: center; justify-content: center; height: 22px; padding: 0 9px; margin-left: 4px; border-radius: 999px; font: 600 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .b-plan-tag-gratis { background: var(--verde-12); color: var(--verde); box-shadow: inset 0 0 0 1px rgba(76, 214, 154, .38); }
 .b-plan-tag-plus { background: var(--azul-velo-2); color: var(--azul-etiqueta); box-shadow: inset 0 0 0 1px var(--azul-borde); }
@@ -505,7 +505,7 @@
 .b-valor-texto strong { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 650; color: var(--texto); }
 .b-acciones-centro { justify-content: center; margin-top: 44px; }
 
-/* Workflow */
+
 .b-wf-avance { padding: 16px; border-radius: 14px; border: 1px solid var(--filete-3); background: var(--panel-hundido); }
 .b-wf-mensaje { margin-top: 8px; font-size: 15px; line-height: 1.5; font-weight: 600; color: var(--texto); }
 .b-wf-barra { display: block; height: 8px; margin-top: 12px; border-radius: 999px; background: var(--blanco-velo); overflow: hidden; }
