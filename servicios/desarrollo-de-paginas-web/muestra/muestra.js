@@ -459,37 +459,6 @@ const buscadorFormulario = crearBuscador(q('[data-buscador="pw-sector"]'), {
     aplicarIdentidad();
   }
 });
-function opcionPersonal() {
-  return {key:"personal",label:"Mi página · "+(miPerfil?.nombre || "Mi empresa"),alias:["mi muestra","mi negocio"]};
-}
-function actividadDeMiPagina() {
-  return {key:"personal",label:porClave.get(actividad)?.label || actividadPropia};
-}
-const buscadorMuestra = crearBuscador(q('[data-buscador="pw-example"]'), {
-  opciones:()=>miPerfil ? [...indexar([opcionPersonal()]), ...opciones] : opciones,
-  alElegir(item) {
-    if (!item.key) {
-      buscadorMuestra.fijar(opcionActual);
-      return;
-    }
-    if (item.key === "personal" && miPerfil) {
-      cargarPerfil(miPerfil);
-      opcionActual = actividadDeMiPagina();
-    } else if (item.key === "otra") {
-      const base = miPerfil || {nombre:item.label,paleta:"petroleo"};
-      cargarPerfil({...base,sector:"otra",otra:item.label,propios:[],ajustes:[]});
-      opcionActual = item;
-    } else {
-      const ejemplo = sectores[item.key];
-      usarEjemplo(item.key);
-      return;
-    }
-    buscadorMuestra.fijar(opcionActual);
-    iniciarMuestra(pagina,false);
-    q("[data-status]").textContent = "Muestra de " + seleccion().nombre + ".";
-  }
-});
-let opcionActual = null;
 
 function usarEjemplo(clave) {
   const ejemplo = sectores[clave];
@@ -497,8 +466,6 @@ function usarEjemplo(clave) {
     sector:clave, nombre:ejemplo.empresa, paleta:ejemplo.paleta,
     cuarta:fields.cuarta.value, modalidad:catalogo.modalidad()
   });
-  opcionActual = porClave.get(clave);
-  buscadorMuestra.fijar(opcionActual);
   iniciarMuestra("inicio", true);
   recordarVista("muestra");
 }
@@ -546,7 +513,7 @@ function validar() {
 
 function mostrarVista(vista, enfocar) {
   all("[data-view]").forEach(el => {el.hidden = el.dataset.view !== vista;});
-  q("[data-pw-planbar]").hidden = vista === "pdf";
+  q("[data-pw-planbar]").hidden = vista !== "formulario";
   if (!enfocar) return;
   const foco = vista === "formulario" ? fields.nombre : q(".pw-site-nav [aria-current]");
   foco.focus({preventScroll:true});
@@ -586,10 +553,6 @@ selectorPlan.addEventListener("change", () => {
   url.searchParams.set("plan", planActual);
   history.replaceState(null, "", url);
   dibujarServicios(aplicarIdentidad());
-  if (!q('[data-view="muestra"]').hidden) {
-    paginaDeMuestra(pagina, false);
-    recordarVista("muestra");
-  }
   q("[data-status]").textContent = "Estás viendo " + planesWeb[planActual].nombre + " por " + dinero(planesWeb[planActual].precio) + ".";
 });
 
@@ -650,8 +613,6 @@ form.addEventListener("submit",e=>{
   validar();
   if (!form.reportValidity()) return;
   miPerfil = perfil();
-  opcionActual = actividadDeMiPagina();
-  buscadorMuestra.fijar(opcionActual);
   iniciarMuestra(paginaAlGenerar,true);
   recordarVista("muestra");
 });
@@ -734,8 +695,6 @@ function abrirEnlaceCompartido() {
   }
   aplicarEnlace(datos);
   miPerfil = perfil();
-  opcionActual = actividadDeMiPagina();
-  buscadorMuestra.fijar(opcionActual);
   iniciarMuestra("inicio", false);
   if (parametros.has("ficha")) catalogo.abrirFicha(parametros.get("ficha"), true);
   return true;

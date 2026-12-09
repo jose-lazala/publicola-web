@@ -136,7 +136,6 @@
 @container (max-width:435px) {
   #muestra-web-publicola .pw-catalog-tools, #muestra-web-publicola .pw-catalog-grid { grid-template-columns:1fr; }
   #muestra-web-publicola .pw-planbar { column-gap:10px; }
-  #muestra-web-publicola .pw-tools .pw-edit, #muestra-web-publicola .pw-tools .pw-hire { min-height:44px; }
 }
 
 #muestra-web-publicola .pw-nota {
