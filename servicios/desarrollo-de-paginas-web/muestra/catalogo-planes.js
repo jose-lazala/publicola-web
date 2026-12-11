@@ -162,7 +162,7 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
     const acciones = elemento("div", "pw-item-actions");
     tarjeta.append(acciones);
     if (!avanzado || !admitePedido(item)) {
-      const texto = item.ubicacion ? "Consultar por WhatsApp" : "Cotizar por WhatsApp";
+      const texto = item.ubicacion ? "Consultar esta propiedad" : "Probar una consulta";
       const consultar = boton(["whatsapp", item.clave], texto);
       consultar.setAttribute("aria-label", texto + " " + item.nombre);
       acciones.append(consultar);

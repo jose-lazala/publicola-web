@@ -24,11 +24,12 @@
   <link rel="apple-touch-icon" href="/marca/icono-180-v3.png">
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
-  <link rel="stylesheet" href="./muestra.css?v=20261209barra">
-  <link rel="stylesheet" href="./planes-web.css?v=20261209portada2">
-  <script type="module" src="./muestra.js?v=20261209barra"></script>
+  <link rel="stylesheet" href="./muestra.css?v=20261210facil">
+  <link rel="stylesheet" href="./planes-web.css?v=20261210facil">
+  <link rel="stylesheet" href="./vista-rapida.css?v=20261210facil">
+  <script type="module" src="./muestra.js?v=20261210facil"></script>
 </head>
-<body class="b-sitio">
+<body class="b-sitio pu-muestra">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
 <header class="b-cabecera b-cabecera-sitio">
   <div class="b-wrap b-cabecera-interior">
@@ -64,113 +65,44 @@
 <main id="contenido"><div id="muestra-web-publicola" lang="es-DO">
   <noscript><p>Activa JavaScript para generar tu muestra. <a href="https://publicola.com.do/servicios/desarrollo-de-paginas-web/muestra/">Abrir el formulario en Publicola</a></p></noscript>
   <div class="pw-planbar" data-pw-planbar>
-    <a class="pw-back" href="../">Volver a los planes</a>
-    <label for="pw-plan-demo">Plan de tu página
-      <select id="pw-plan-demo" data-plan-demo>
-        <option value="esencial">Web Esencial · RD$15,000</option>
-        <option value="comercial">Web Comercial · RD$25,000</option>
-        <option value="inteligente">Web Inteligente · RD$35,000</option>
-      </select>
-    </label>
-    <span class="pw-section-count" data-section-count></span>
-    <span class="pw-sample-label">Muestra</span>
+    <a class="pw-back" href="../#planes-web">← Volver a los planes</a>
+    <span class="pw-current-plan"><span data-plan-title></span> · <b data-plan-price></b></span>
   </div>
-  <section class="pw-sheet" data-view="formulario" aria-labelledby="pw-form-title">
-    <h1 id="pw-form-title">Crea una muestra de tu web</h1>
-    <p class="pw-lead">Escribe el nombre de tu empresa, busca tu actividad y elige los colores y las secciones para ver tu página.</p>
-    <div class="pw-quick-examples">
-      <button type="button" class="pw-back" data-example-sector="ferreteria">Ver ferretería de muestra</button>
-      <button type="button" class="pw-back" data-example-sector="limpieza">Ver negocio de limpieza de muestra</button>
+  <section class="pw-sheet pw-start" data-view="formulario" aria-labelledby="pw-form-title">
+    <div class="pw-entry-copy">
+      <h1 id="pw-form-title" tabindex="-1">Así se vería tu página</h1>
+      <p class="pw-lead">Prueba con el nombre de tu negocio o explora el ejemplo tal como está.</p>
     </div>
-    <div class="pw-compose">
-      <form id="pw-config" method="dialog">
-        <label for="pw-name">Nombre que quieres en la página</label>
-        <input id="pw-name" name="nombre" required maxlength="60" placeholder="Nombre de tu empresa" autocomplete="off">
-        <label for="pw-sector">Actividad de tu empresa</label>
-        <div class="pw-busca" data-buscador="pw-sector">
-          <input id="pw-sector" type="text" role="combobox" aria-expanded="false" aria-controls="pw-sector-opciones" aria-autocomplete="list" aria-describedby="pw-sector-ayuda" autocomplete="off" spellcheck="false" maxlength="70" placeholder="Escribe para buscar tu actividad" required>
+    <aside class="pw-swatch" aria-label="Portada de tu página">
+      <div class="pw-mini-browser" aria-hidden="true"><i></i><i></i><i></i><span data-domain></span></div>
+      <div class="pw-swatch-top"><span class="pw-monogram" data-initials>HI</span><b data-company>Horizonte Inmobiliaria</b><span class="pw-mini-links" aria-hidden="true">Inicio · <span data-offer-name>Propiedades</span> · Contacto</span></div>
+      <div class="pw-swatch-photo" data-form-banner>
+        <img data-form-cover class="pw-form-cover" width="660" height="440" src="./imagenes/inmobiliaria.avif" fetchpriority="high" alt="">
+        <div class="pw-swatch-company"><span class="pw-kicker" data-sector-label>Servicios inmobiliarios</span><span data-company>Horizonte Inmobiliaria</span></div>
+      </div>
+      <div class="pw-swatch-art"><p class="pw-swatch-title" data-hero></p><p data-intro></p></div>
+    </aside>
+    <form id="pw-config" method="dialog">
+      <label for="pw-name">Nombre de tu negocio <span>· Opcional</span></label>
+      <input id="pw-name" name="nombre" maxlength="60" placeholder="Ej. Horizonte Inmobiliaria" autocomplete="organization">
+      <label for="pw-sector">¿A qué te dedicas?</label>
+      <div class="pw-busca" data-buscador="pw-sector">
+          <input id="pw-sector" type="text" role="combobox" aria-expanded="false" aria-controls="pw-sector-opciones" aria-autocomplete="list" aria-describedby="pw-sector-ayuda" autocomplete="off" spellcheck="false" maxlength="70" placeholder="Escribe para buscar tu actividad">
           <button class="pw-desplegar" type="button" tabindex="-1" aria-label="Mostrar actividades" aria-controls="pw-sector-opciones"><span aria-hidden="true"></span></button>
           <ul id="pw-sector-opciones" class="pw-resultados" role="listbox" aria-label="Actividades" hidden></ul>
           <span class="pw-sr" role="status" aria-live="polite"></span>
         </div>
-        <span id="pw-sector-ayuda" class="pw-ayuda">Busca por nombre o por lo que haces. También puedes escribir tu propia actividad.</span>
-        <label for="pw-palette">Colores de tu marca</label>
-        <select id="pw-palette" name="paleta"><option value="marino" selected>Azul marino y celeste</option><option value="petroleo">Azul petróleo y arena</option><option value="bosque">Verde bosque y salvia</option><option value="vino">Vino y rosa</option><option value="propia">Elegir mis colores</option></select>
-        <div id="pw-colors" class="pw-colors" hidden>
-          <label>Color principal <input type="color" id="pw-primary" value="#13475a" name="principal"></label>
-          <label>Color de acento <input type="color" id="pw-accent" value="#efd59e" name="acento"></label>
-        </div>
-        <fieldset class="pw-choose-sections" aria-describedby="pw-section-hint pw-picked-sections" hidden>
-          <legend>Secciones de tu página</legend>
-          <p id="pw-section-hint">Incluye Inicio, <span data-offer-name>Catálogo o Servicios</span> y Contacto.</p>
-          <div class="pw-section-options">
-            <label><input type="checkbox" data-seccion-opcional="nosotros" checked> <span data-about-option>Quiénes somos</span></label>
-            <label><input type="checkbox" data-seccion-opcional="blog" checked> Blog</label>
-            <label><input type="checkbox" data-seccion-opcional="documentos" checked> Documentos</label>
-            <label><input type="checkbox" data-seccion-opcional="recursos" checked> Recursos</label>
-            <label><input type="checkbox" data-seccion-opcional="cobertura" checked> Cobertura</label>
-            <label><input type="checkbox" data-seccion-opcional="preguntas" checked> Preguntas frecuentes</label>
-            <label><input type="checkbox" data-seccion-opcional="novedades" checked> Novedades</label>
-          </div>
-          <label class="pw-field" data-about-choice>Contenido de esta sección
-            <select name="cuarta">
-              <option value="nosotros">Quiénes somos</option>
-              <option value="trabajos">Trabajos realizados</option>
-            </select>
-          </label>
-          <p id="pw-picked-sections" aria-live="polite"></p>
-        </fieldset>
-        <details class="pw-optional" id="pw-own-services">
-          <summary>Añadir hasta tres artículos propios <span>(opcional)</span></summary>
-          <p class="pw-ayuda">Escribe un nombre y una unidad para cada producto o servicio. Añade un precio para probar pedidos. Puedes usar los ejemplos de tu actividad.</p>
-          <div class="pw-own-items" data-own-items></div>
-        </details>
-        <details class="pw-optional" id="pw-catalog-editor" hidden>
-          <summary>Editar precios y disponibilidad de muestra</summary>
-          <p class="pw-ayuda">En tu web, el dueño y sus autorizados publicarán estos cambios desde la hoja privada del negocio.</p>
-          <div class="pw-field">
-            <label for="pw-edit-item">Artículo a editar</label>
-            <select id="pw-edit-item"></select>
-          </div>
-          <div class="pw-edit-item-fields">
-            <label class="pw-field">Precio de muestra (RD$)<input id="pw-edit-price" type="number" inputmode="decimal" min="0" max="999999.99" step="0.01" aria-describedby="pw-edit-help"></label>
-            <label class="pw-stock-label"><input id="pw-edit-stock" type="checkbox"> Marcar como agotado</label>
-          </div>
-          <p class="pw-ayuda" id="pw-edit-help">Deja el precio vacío para que el cliente consulte el importe.</p>
-          <button type="button" class="pw-button pw-action-outline" data-update-item>Publicar cambio de muestra</button>
-          <p class="pw-ayuda" data-editor-status role="status"></p>
-        </details>
-        <details class="pw-optional" id="pw-contact-settings">
-          <summary>Datos de contacto <span>(opcional)</span></summary>
-          <div class="pw-contact-edit-grid">
-            <label for="pw-address">Dirección<input id="pw-address" name="direccion" type="text" maxlength="180" autocomplete="off" placeholder="Calle del Comercio 24, Santo Domingo, República Dominicana"></label>
-            <label for="pw-phone">Teléfono<input id="pw-phone" name="telefono" type="tel" maxlength="45" autocomplete="off" placeholder="(809) 555-0100"></label>
-            <label for="pw-mail">Correo<input id="pw-mail" name="correo" type="email" maxlength="95" autocomplete="off" placeholder="ventas@example.com"></label>
-            <label for="pw-area">Zona de cobertura<input id="pw-area" name="cobertura" type="text" maxlength="105" placeholder="Santo Domingo y el Distrito Nacional"></label>
-          </div>
-        </details>
-        <button class="pw-button pw-action-solid" type="submit">Ver mi página web</button>
-      </form>
-      <aside class="pw-swatch" aria-label="Vista del nombre y los colores elegidos">
-        <div class="pw-swatch-top"><span class="pw-monogram" data-initials>TE</span><span data-company>Tu empresa</span></div>
-        <div class="pw-swatch-photo" data-form-banner hidden><img data-form-cover class="pw-form-cover" width="660" height="440" alt=""><span data-company class="pw-swatch-company">Tu empresa</span></div>
-        <div class="pw-swatch-art">
-          <span class="pw-swatch-activity" data-sector-label>Tu actividad</span>
-          <p class="pw-swatch-title" data-hero>Tu empresa</p>
-          <div class="pw-tone-strip" aria-hidden="true"><span></span><span></span></div>
-        </div>
-      </aside>
-    </div>
+      <span id="pw-sector-ayuda" class="pw-sr">Busca o escribe tu actividad. Puedes dejar el ejemplo para continuar.</span>
+      <button class="pw-button pw-action-solid" type="submit">Ver mi página <span aria-hidden="true">→</span></button>
+      <p class="pw-free">Prueba gratis, sin registro ni compromiso.</p>
+    </form>
   </section>
 
   <section data-view="muestra" class="pw-generated" hidden aria-label="Página web de muestra">
-    <div class="pw-tools">
-      <button type="button" class="pw-back" data-action="configurar">Volver atrás</button>
-      <button type="button" class="pw-hire" data-hire aria-haspopup="dialog">Quiero una web así</button>
-    </div>
     <div class="pw-site" aria-label="Diseño de la página de muestra">
       <header class="pw-site-head">
         <button type="button" class="pw-wordmark" data-page="inicio"><span class="pw-monogram" data-initials>TE</span><span data-company>Tu empresa</span></button>
+        <button type="button" class="pw-quick-link" data-quick>Consultar</button>
         <nav class="pw-site-nav" aria-label="Navegación de tu página">
   <button type="button" data-page="inicio" aria-current="page">Inicio</button>
   <button type="button" data-page="servicios" data-offer-name>Catálogo</button>
@@ -178,7 +110,7 @@
   <button type="button" data-page="documentos" hidden>Documentos</button>
   <button type="button" data-page="contacto">Contacto</button>
   <details class="pw-more-nav" data-site-more hidden>
-    <summary>Más secciones <span aria-hidden="true">⌄</span></summary>
+    <summary>Más <span aria-hidden="true">⌄</span></summary>
     <div class="pw-more-menu">
       <button type="button" data-page="nosotros">Quiénes somos</button>
       <button type="button" data-page="recursos">Recursos</button>
@@ -193,14 +125,13 @@
         <div class="pw-hero">
           <figure class="pw-cover" hidden>
             <img data-page-cover width="1000" height="667" alt="">
-            <figcaption class="pw-cover-heading"><h1 data-company id="pw-banner-name">Tu empresa</h1></figcaption>
+            <figcaption class="pw-cover-heading"><span class="pw-kicker" data-sector-label></span><h1 data-company id="pw-banner-name">Tu empresa</h1></figcaption>
           </figure>
           <div class="pw-hero-story">
-            <p class="pw-activity" data-sector-label>Tu actividad</p>
             <h2 id="pw-hero" class="pw-display" data-hero>Tu empresa</h2>
             <div class="pw-hero-details">
               <p class="pw-hero-copy" data-intro></p>
-              <div class="pw-story-links"><button type="button" class="pw-site-cta pw-story-cta" data-quote="">Cotizar mi pedido</button><button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver el catálogo</span> <span aria-hidden="true">→</span></button></div>
+              <div class="pw-story-links"><button type="button" class="pw-site-cta pw-story-cta" data-quick>Cotizar mi pedido</button><button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver el catálogo</span> <span aria-hidden="true">→</span></button></div>
             </div>
           </div>
           <div class="pw-request" aria-labelledby="pw-request-title">
@@ -422,7 +353,88 @@
       </section>
       <footer class="pw-site-foot"><span data-company>Tu empresa</span><button type="button" data-page="contacto">Contacto</button></footer>
     </div>
+    <aside class="pw-after" aria-label="Opciones de tu diseño">
+      <h2>Tu diseño en Publicola</h2>
+      <p data-plan-benefit></p>
+      <div class="pw-compare">
+        <label>Probar otro plan<select id="pw-plan-demo" data-plan-demo>
+        <option value="esencial">Web Esencial · RD$15,000</option>
+        <option value="comercial">Web Comercial · RD$25,000</option>
+        <option value="inteligente">Web Inteligente · RD$35,000</option>
+      </select></label>
+        <button type="button" class="pw-back" data-design-pdf>Ver o descargar el PDF</button>
+      </div>
+      <details class="pw-search-sample">
+        <summary>¿Cómo podrían encontrarme en Google?</summary>
+        <div class="pw-search-result">
+          <small data-search-domain></small>
+          <strong data-search-title></strong>
+          <span data-search-text></span>
+        </div>
+        <p>Ejemplo de búsqueda con una ubicación ilustrativa. Al crear tu web usamos tu zona real. Google decide cómo y dónde muestra cada resultado.</p>
+      </details>
+      <form id="pw-more-form" method="dialog">
+        <div class="pw-extra-colors"><label for="pw-palette">Colores de tu marca</label>
+        <select id="pw-palette" name="paleta"><option value="marino" selected>Azul marino y celeste</option><option value="petroleo">Azul petróleo y arena</option><option value="bosque">Verde bosque y salvia</option><option value="vino">Vino y rosa</option><option value="propia">Elegir mis colores</option></select>
+        <div id="pw-colors" class="pw-colors" hidden>
+          <label>Color principal <input type="color" id="pw-primary" value="#13475a" name="principal"></label>
+          <label>Color de acento <input type="color" id="pw-accent" value="#efd59e" name="acento"></label>
+        </div>
+        </div>
+        <details class="pw-tune">
+          <summary>Ajustar detalles del ejemplo</summary>
+          <details class="pw-optional" id="pw-own-services">
+          <summary>Añadir hasta tres artículos propios <span>(opcional)</span></summary>
+          <p class="pw-ayuda">Escribe un nombre y una unidad para cada producto o servicio. Añade un precio para probar pedidos. Puedes usar los ejemplos de tu actividad.</p>
+          <div class="pw-own-items" data-own-items></div>
+        </details>
+        <details class="pw-optional" id="pw-catalog-editor" hidden>
+          <summary>Editar precios y disponibilidad de muestra</summary>
+          <p class="pw-ayuda">En tu web, el dueño y sus autorizados publicarán estos cambios desde la hoja privada del negocio.</p>
+          <div class="pw-field">
+            <label for="pw-edit-item">Artículo a editar</label>
+            <select id="pw-edit-item"></select>
+          </div>
+          <div class="pw-edit-item-fields">
+            <label class="pw-field">Precio de muestra (RD$)<input id="pw-edit-price" type="number" inputmode="decimal" min="0" max="999999.99" step="0.01" aria-describedby="pw-edit-help"></label>
+            <label class="pw-stock-label"><input id="pw-edit-stock" type="checkbox"> Marcar como agotado</label>
+          </div>
+          <p class="pw-ayuda" id="pw-edit-help">Deja el precio vacío para que el cliente consulte el importe.</p>
+          <button type="button" class="pw-button pw-action-outline" data-update-item>Aplicar al catálogo</button>
+          <p class="pw-ayuda" data-editor-status role="status"></p>
+        </details>
+        <details class="pw-optional" id="pw-contact-settings">
+          <summary>Datos de contacto <span>(opcional)</span></summary>
+          <p class="pw-ayuda">Usa datos de prueba. El enlace no incluye tus datos de contacto. Si descargas el PDF, revisa lo que aparece antes de compartirlo.</p>
+          <div class="pw-contact-edit-grid">
+            <label for="pw-address">Dirección<input id="pw-address" name="direccion" type="text" maxlength="180" autocomplete="off" placeholder="Calle del Comercio 24, Santo Domingo, República Dominicana"></label>
+            <label for="pw-phone">Teléfono<input id="pw-phone" name="telefono" type="tel" maxlength="45" autocomplete="off" placeholder="(809) 555-0100"></label>
+            <label for="pw-mail">Correo<input id="pw-mail" name="correo" type="email" maxlength="95" autocomplete="off" placeholder="ventas@example.com"></label>
+            <label for="pw-area">Zona de cobertura<input id="pw-area" name="cobertura" type="text" maxlength="105" placeholder="Santo Domingo y el Distrito Nacional"></label>
+          </div>
+        </details>
+          <button class="pw-button pw-action-outline" type="submit">Ver cambios en mi página</button>
+        </details>
+      </form>
+    </aside>
+    <div class="pw-tools">
+      <button type="button" class="pw-back" data-action="configurar">← Volver atrás</button>
+      <a class="pw-hire" data-hire target="_blank" rel="noopener noreferrer" aria-label="Enviar diseño por WhatsApp a Publicola">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.3 7.9L3 21l1.4-4.8A9 9 0 1 1 21 11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.3 7c.7-.6 1.5.7 2.1 2.2.2.6-.7 1.3-1 1.6.7 1.5 2 2.6 3.6 3.2.9-.8 1-1.4 1.7-1.1l2 .9c.5.6-.4 2.7-2.4 2.7-3.1-.2-7.1-4-7.3-7C7 8.4 7.6 7.6 8.3 7" fill="currentColor"/></svg>
+        Enviar diseño por WhatsApp
+      </a>
+      <aside class="pw-nudge" data-nudge hidden aria-live="polite">
+        <button type="button" data-dismiss aria-label="Cerrar aviso">×</button>
+        <h2>¿Te gusta tu diseño?</h2>
+        <p>Envíalo a Publicola por WhatsApp para saber cuándo podría estar lista tu web.</p>
+      </aside>
+    </div>
   </section>
+  <dialog class="pw-envio pw-demo-panel" aria-labelledby="pw-demo-title" data-quick-dialog>
+    <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar ejemplo">×</button></form>
+    <div data-quick-content></div>
+    <form method="dialog"><button class="pw-button pw-action-solid">Volver a mi diseño</button></form>
+  </dialog>
   <dialog class="pw-envio" aria-labelledby="pw-request-dialog-title" data-request-dialog>
     <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
     <h2 id="pw-request-dialog-title">Confirmar solicitud · Muestra</h2>
@@ -450,12 +462,12 @@
   </dialog>
   <dialog class="pw-envio" aria-labelledby="pw-envio-titulo">
     <form method="dialog"><button class="pw-cerrar" aria-label="Cerrar">×</button></form>
-    <h2 id="pw-envio-titulo">Quiero una web así</h2>
+    <h2 id="pw-envio-titulo">Tu diseño en PDF</h2>
     <p class="pw-envio-nombre" data-pdf-nombre></p>
     <dl class="pw-design-summary" data-design-summary></dl>
     <p role="status" data-pdf-estado></p>
     <div class="pw-pdf-acciones">
-      <a class="pw-button pw-action-solid" data-enviar-enlace target="_blank" rel="noopener">Compartir por WhatsApp con Publicola</a>
+      <a class="pw-button pw-action-solid" data-enviar-enlace target="_blank" rel="noopener noreferrer">Enviar diseño por WhatsApp</a>
       <button type="button" class="pw-button pw-action-outline" data-compartir-archivo disabled>Compartir PDF</button>
       <a class="pw-back" data-descargar-envio hidden>Descargar PDF del diseño elegido</a>
     </div>
@@ -495,7 +507,7 @@
       </form>
     </aside>
     <button type="button" class="pw-help-toggle" aria-controls="pw-chat-demo" aria-expanded="false" data-chat-toggle>
-      <span class="pw-help-label">¿Necesitas ayuda?</span>
+      <span class="pw-help-label">Más opciones del asistente</span>
       <span class="pw-chat-circle" aria-hidden="true"><i>···</i></span>
     </button>
   </div>

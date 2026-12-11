@@ -1,20 +1,26 @@
+import {abrirPrueba} from "./prueba-rapida.js?v=20261210facil";
+import {recorrido} from "./recorrido.js?v=20261210facil";
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js?v=20261204catalogos";
 import {crearBuscador, indexar, mismoNombre} from "./buscador.js?v=20261204planes";
-import {conectarEnvio, decodificarDiseno, enlaceDelDiseno} from "./envio-muestra.js?v=20261205web";
+import {enlaceWhatsApp, conectarEnvio, decodificarDiseno, enlaceDelDiseno} from "./envio-muestra.js?v=20261210facil";
 import {dinero, planesWeb, normalizarPlan, omitidasPorDefecto, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261205web";
 import {articulos} from "./contenido-planes.js?v=20261205web";
-import {conectarCatalogo, fichasDeMuestra, precioValido} from "./catalogo-planes.js?v=20261205web";
-import {conectarSolicitudes} from "./solicitudes-muestra.js?v=20261205b";
+import {conectarCatalogo, fichasDeMuestra, precioValido} from "./catalogo-planes.js?v=20261210facil";
+import {conectarSolicitudes} from "./solicitudes-muestra.js?v=20261210facil";
 import {conectarTarjeta} from "./tarjeta-muestra.js?v=20261205web";
 
 const root = document.getElementById("muestra-web-publicola");
 const q = selector => root.querySelector(selector);
 const all = selector => [...root.querySelectorAll(selector)];
 const form = q("#pw-config");
-const fields = form.elements;
+const extras = q("#pw-more-form");
+const fields = extras.elements;
+const nombreIngresado = form.elements.nombre;
+let cuarta = "nosotros";
+let paletaManual = false;
 const panelSolicitud = q(".pw-request");
 const portadasNoDisponibles = new Set();
-let actividad = "otra";
+let actividad = "inmobiliaria";
 let actividadPropia = "";
 let miPerfil = null;
 let pagina = "inicio";
@@ -23,7 +29,7 @@ let sinFotoCompartida = false;
 
 const planInicial = new URLSearchParams(location.search).get("plan");
 const selectorPlan = q("[data-plan-demo]");
-const opcionesDeSeccion = all("[data-seccion-opcional]");
+const seccionesOpcionales = all(".pw-site-nav [data-page]").map(b => b.dataset.page).filter(esSeccionOpcional);
 const omitidasPorPlan = new Map(Object.keys(planesWeb).map(plan => [plan, new Set(omitidasPorDefecto(plan))]));
 const ayuda = q("[data-help]");
 const chatDemo = q("#pw-chat-demo");
@@ -31,6 +37,7 @@ const editor = q("#pw-edit-item");
 const editorPrecio = q("#pw-edit-price");
 const editorAgotado = q("#pw-edit-stock");
 let planActual = normalizarPlan(planInicial) || "esencial";
+const contar = recorrido(root, () => planActual);
 let ajustes = new Map();
 let fichasActuales = [];
 
@@ -98,10 +105,14 @@ function tinta(fondo) {
   const l = luminancia(fondo);
   return (l + .05) / .05 > 1.05 / (l + .05) ? "#000000" : "#ffffff";
 }
+function nombreDeEjemplo() {
+  return actividad === "inmobiliaria" ? "Horizonte Inmobiliaria" : sectores[actividad]?.empresa || "Tu empresa";
+}
+
 function seleccion() {
   const elegidos = listaPropia();
   const propia = actividad === "otra";
-  const nombre = limpio(fields.nombre.value) || "Tu empresa";
+  const nombre = limpio(nombreIngresado.value) || nombreDeEjemplo();
   let sector = sectores[actividad] || sectores.otra;
   if (actividad === "comercio" && (!mismoNombre(nombre,sectores.comercio.empresa) || elegidos.length)) {
     sector = {...sector, titular:"Prepara tu próximo pedido.", intro:"recibimos tu lista de productos y preparamos una cotización según las cantidades que necesitas.",
@@ -114,7 +125,7 @@ function seleccion() {
     const referencia = sector.servicios.find(([label]) => mismoNombre(label, nombre));
     return [nombre, referencia ? referencia[1] : sector.catalogo ? "Consulta las opciones disponibles y solicita precios para la cantidad que necesitas." : "Consulta qué incluye y solicita una propuesta para tu empresa."];
   }) : sector.servicios;
-  return {sector, nombre, actividad:etiquetaActividad, colores, servicios, propios, titular: propia ? nombre : sector.titular};
+  return {sector, nombre, actividad:etiquetaActividad, colores, servicios, propios, titular: propia ? "Cuéntanos qué necesitas." : sector.titular};
 }
 function llenar(select, value) {all(select).forEach(el => {el.textContent = value;});}
 const camposContacto = ["direccion", "telefono", "correo", "cobertura"];
@@ -170,41 +181,46 @@ function seccionesElegidas() {
 }
 
 function aplicarSecciones() {
-  const nombre = fields.cuarta.value === "trabajos" ? "Trabajos realizados" : "Quiénes somos";
+  const nombre = cuarta === "trabajos" ? "Trabajos realizados" : "Quiénes somos";
   q('.pw-site-nav [data-page="nosotros"]').textContent = nombre;
   q("#pw-nosotros-titulo").textContent = nombre;
-  q("[data-about-option]").textContent = nombre;
   const enlaces = all(".pw-site-nav [data-page]");
-  const maximo = planesWeb[planActual].secciones;
   for (const enlace of enlaces) enlace.hidden = !tieneSeccion(enlace.dataset.page);
 
   const submenu = q("[data-site-more]");
   submenu.hidden = !submenu.querySelector("[data-page]:not([hidden])");
   if (submenu.hidden) submenu.open = false;
 
-  for (const opcion of opcionesDeSeccion) {
-    const seccion = opcion.dataset.seccionOpcional;
-    opcion.closest("label").hidden = !seccionDisponible(planActual, seccion);
-    opcion.checked = tieneSeccion(seccion);
-  }
-  const vecesElegidas = seccionesElegidas().length;
-  q(".pw-choose-sections").hidden = false;
-  q("[data-section-count]").textContent = "Hasta " + maximo + " secciones";
-  q("#pw-picked-sections").textContent = vecesElegidas + " de " + maximo + " secciones elegidas.";
   q("[data-faq-in-contact]").hidden = tieneSeccion("preguntas");
-  q("[data-about-choice]").hidden = !tieneSeccion("nosotros");
 }
+
+const menuCompacto = matchMedia("(max-width: 510px)");
+function organizarMenu() {
+  const nav = q(".pw-site-nav");
+  const enlace = pagina => nav.querySelector('[data-page="' + pagina + '"]');
+  const extra = nav.querySelector(".pw-more-menu");
+  if (menuCompacto.matches) extra.prepend(enlace("blog"), enlace("documentos"));
+  else enlace("contacto").before(enlace("blog"), enlace("documentos"));
+  if (planActual === "inteligente") enlace("recursos").before(enlace("nosotros"));
+  else enlace("contacto").after(enlace("nosotros"));
+}
+menuCompacto.addEventListener("change", () => {
+  organizarMenu();
+  aplicarSecciones();
+});
 
 function fijarPlan(plan) {
   planActual = plan;
   root.dataset.plan = plan;
   selectorPlan.value = plan;
-  const botonNosotros = q('.pw-site-nav [data-page="nosotros"]');
-  if (plan !== "inteligente") {
-    q('.pw-site-nav [data-page="contacto"]').after(botonNosotros);
-  } else {
-    q('[data-site-more] [data-page="recursos"]').before(botonNosotros);
-  }
+  q("[data-plan-title]").textContent = planesWeb[plan].nombre;
+  q("[data-plan-price]").textContent = dinero(planesWeb[plan].precio);
+  q("[data-plan-benefit]").textContent = ({
+    esencial:"Prueba una consulta desde una ficha o compara tu diseño con otro plan.",
+    comercial:"Explora el catálogo y prueba una solicitud con varios artículos o servicios.",
+    inteligente:"Prueba las respuestas preparadas y descubre cómo dar seguimiento a una consulta."
+  })[plan];
+  organizarMenu();
   aplicarSecciones();
   q("[data-site-more]").open = false;
   const avanzado = planActual !== "esencial";
@@ -258,14 +274,14 @@ function mostrarChat(abierto) {
 function aplicarPortada() {
   const clave = sectores[actividad]?.foto;
   const imagen = clave && !sinFotoCompartida && !portadasNoDisponibles.has(clave) && fotos[clave];
-  q(".pw-cover").hidden = !imagen;
-  q("[data-form-banner]").hidden = !imagen;
-  q(".pw-hero").classList.toggle("pw-has-cover",Boolean(imagen));
-  q('[data-site-view="inicio"]').setAttribute("aria-labelledby",imagen ? "pw-banner-name" : "pw-hero");
-  const lugar = imagen ? q("[data-catalog-request]") : q(".pw-hero");
+  q(".pw-cover").hidden = false;
+  q(".pw-hero").classList.add("pw-has-cover");
+  q('[data-site-view="inicio"]').setAttribute("aria-labelledby","pw-banner-name");
+  const lugar = q("[data-catalog-request]");
   if (panelSolicitud.parentNode !== lugar) lugar.append(panelSolicitud);
-  q("[data-catalog-cta]").hidden = Boolean(imagen);
+  q("[data-catalog-cta]").hidden = true;
   for (const nodo of all("[data-page-cover], [data-form-cover]")) {
+    nodo.hidden = !imagen;
     if (imagen && nodo.dataset.foto !== clave) {
       nodo.dataset.foto = clave;
       nodo.alt = imagen.alt;
@@ -283,6 +299,7 @@ q("[data-page-cover]").addEventListener("error",evento => {
   if (!clave || !valido(fotos,clave)) return;
   portadasNoDisponibles.add(clave);
   aplicarPortada();
+  actualizarEnlace();
 });
 function aplicarIdentidad() {
   const datos = seleccion();
@@ -295,9 +312,16 @@ function aplicarIdentidad() {
     "--pw-ink": mezcla(principal,"#0e1b21",.80), "--pw-wash": mezcla(principal,"#ffffff",.94), "--pw-line": mezcla(principal,"#ffffff",.76)};
   Object.entries(colores).forEach(([k,v]) => root.style.setProperty(k,v));
   llenar("[data-company]",datos.nombre);
+  nombreIngresado.placeholder = "Ej. " + nombreDeEjemplo();
+  const dominio = datos.nombre.normalize("NFD").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,38);
+  q("[data-domain]").textContent = (dominio || "tuempresa") + ".com.do";
   q("[data-red-status]").hidden = true;
   llenar("[data-initials]",iniciales);
   llenar("[data-hero]",datos.titular);
+  const termino = actividad === "limpieza" ? "Limpieza de oficinas" : datos.actividad;
+  q("[data-search-title]").textContent = termino + " en Santo Domingo | " + datos.nombre;
+  q("[data-search-text]").textContent = "Conoce " + datos.nombre + ". " + datos.titular + " Consulta por WhatsApp.";
+  q("[data-search-domain]").textContent = q("[data-domain]").textContent;
   llenar("[data-sector-label]",datos.actividad);
   all("[data-sector-label]").forEach(el => {el.hidden = datos.titular === datos.actividad;});
   llenar("[data-services-heading]",datos.sector.encabezado);
@@ -309,9 +333,11 @@ function aplicarIdentidad() {
   q(".pw-site").dataset.tipoOferta = tipo;
   llenar("[data-services-intro]",textos.introduccion);
   llenar("[data-offer-name]",textos.nombre);
-  if (actividad === "otra" && !actividadPropia) {
-    q(".pw-choose-sections [data-offer-name]").textContent = "Catálogo o Servicios";
-  }
+  q(".pw-quick-link").textContent = planActual === "inteligente" ? "Preguntas"
+    : planActual === "comercial" ? (propiedades || !catalogo ? "Ver solicitud" : "Ver pedido") : "Consultar";
+  q(".pw-story-cta").textContent = planActual === "inteligente" ? "Ver preguntas frecuentes"
+    : planActual === "comercial" ? (propiedades ? "Consultar propiedades" : catalogo ? "Probar un pedido" : "Ver solicitud de ejemplo")
+    : datos.sector.cotizar;
   llenar("[data-offer-title]",textos.titulo || textos.nombre);
   llenar("[data-explore]",textos.enlace);
   const limite = planesWeb[planActual].fichas;
@@ -332,6 +358,7 @@ function aplicarIdentidad() {
   llenar("[data-intro]","En " + datos.nombre + " " + presentacion);
   q("#pw-colors").hidden = fields.paleta.value !== "propia";
   actualizarEditor(datos);
+  actualizarEnlace();
   return datos;
 }
 function fichasConCambios(datos) {
@@ -374,9 +401,9 @@ function dibujarTrabajos(datos) {
   if (casos.length === 1) {
     casos.push(["Segundo trabajo de muestra", "Atención para otro cliente que solicitó " + casos[0][0].toLocaleLowerCase("es") + "."]);
   }
-  q("[data-about-story]").hidden = fields.cuarta.value === "trabajos";
+  q("[data-about-story]").hidden = cuarta === "trabajos";
   const panel = q("[data-projects]");
-  panel.hidden = fields.cuarta.value !== "trabajos";
+  panel.hidden = cuarta !== "trabajos";
   panel.replaceChildren(...casos.map(([titulo, descripcion]) => {
     const tarjeta = document.createElement("article");
     tarjeta.className = "pw-resource";
@@ -411,15 +438,23 @@ function dibujarServicios(datos) {
 
 function perfil() {
   return {
-    nombre:limpio(fields.nombre.value), sector:actividad, otra:actividadPropia,
+    nombre:limpio(nombreIngresado.value), sector:actividad, otra:actividadPropia,
     paleta:fields.paleta.value, principal:fields.principal.value, acento:fields.acento.value,
-    propios:listaPropia(), contacto:leerContacto(), cuarta:fields.cuarta.value,
+    propios:listaPropia(), contacto:leerContacto(), cuarta,
     modalidad:catalogo.modalidad(), ajustes:[...ajustes], omitidas:[...omitidas()]
   };
 }
 
 function perfilCompartido() {
-  return {...perfil(), plan:planActual, sinFoto:Boolean(sectores[actividad]?.foto && q(".pw-cover").hidden)};
+  return {...perfil(), nombre:limpio(nombreIngresado.value) || nombreDeEjemplo(),
+    otra:actividad === "otra" ? actividadPropia || "Tu actividad" : "",
+    plan:planActual, sinFoto:Boolean(sectores[actividad]?.foto && q("[data-page-cover]").hidden)};
+}
+
+function actualizarEnlace() {
+  const href = enlaceWhatsApp(perfilCompartido(), Boolean(limpio(nombreIngresado.value)));
+  q("[data-hire]").href = href;
+  q("[data-enviar-enlace]").href = href;
 }
 
 function marcaActual() {
@@ -445,8 +480,11 @@ const porClave = new Map(opciones.map(item=>[item.key,item]));
 const buscadorFormulario = crearBuscador(q('[data-buscador="pw-sector"]'), {
   opciones:()=>opciones,
   alElegir(item) {
-    if (actividad !== (item.key || "otra")) ajustes.clear();
-    actividad = item.key || "otra";
+    if (actividad !== item.key) ajustes.clear();
+    actividad = item.key || "inmobiliaria";
+    if (!item.key) sincronizarActividad();
+    sinFotoCompartida = false;
+    if (!paletaManual) fields.paleta.value = actividad === "inmobiliaria" ? "marino" : sectores[actividad]?.paleta || "marino";
     actividadPropia = actividad === "otra" ? item.label : "";
     aplicarIdentidad();
     validar();
@@ -460,28 +498,19 @@ const buscadorFormulario = crearBuscador(q('[data-buscador="pw-sector"]'), {
   }
 });
 
-function usarEjemplo(clave) {
-  const ejemplo = sectores[clave];
-  cargarPerfil({
-    sector:clave, nombre:ejemplo.empresa, paleta:ejemplo.paleta,
-    cuarta:fields.cuarta.value, modalidad:catalogo.modalidad()
-  });
-  iniciarMuestra("inicio", true);
-  recordarVista("muestra");
-}
-
 function sincronizarActividad() {
   const item = porClave.get(actividad) || {key:actividadPropia ? "otra" : "",label:actividadPropia};
   buscadorFormulario.fijar(item);
 }
 function cargarPerfil(d) {
-  fields.nombre.value = limitar(d.nombre,60);
+  nombreIngresado.value = limitar(d.nombre,60);
   actividad = porClave.has(d.sector) ? d.sector : "otra";
   actividadPropia = actividad === "otra" ? limitar(d.otra,70) : "";
   fields.paleta.value = valido(paletas,d.paleta) || d.paleta === "propia" ? d.paleta : "petroleo";
   fields.principal.value = color(d.principal,"#13475a");
   fields.acento.value = color(d.acento,"#efd59e");
-  fields.cuarta.value = d.cuarta === "trabajos" ? "trabajos" : "nosotros";
+  paletaManual = Boolean(d.plan);
+  cuarta = d.cuarta === "trabajos" ? "trabajos" : "nosotros";
   q("#pw-mode").value = d.modalidad === "pedido" ? "pedido" : "cotizar";
   ajustes = new Map(d.ajustes || []);
   for (const [i, campos] of camposPropios.entries()) {
@@ -494,7 +523,7 @@ function cargarPerfil(d) {
   if (Array.isArray(d.omitidas)) {
     const delPlan = new Set(d.omitidas.filter(esSeccionOpcional));
     omitidasPorPlan.set(planActual, delPlan);
-    const opcionales = opcionesDeSeccion.map(opcion => opcion.dataset.seccionOpcional).filter(tieneSeccion);
+    const opcionales = seccionesOpcionales.filter(tieneSeccion);
     opcionales.slice(planesWeb[planActual].secciones - 3).forEach(seccion => delPlan.add(seccion));
   }
   aplicarSecciones();
@@ -502,8 +531,6 @@ function cargarPerfil(d) {
 }
 
 function validar() {
-  fields.nombre.setCustomValidity(limpio(fields.nombre.value) ? "" : "Escribe el nombre que quieres en tu página.");
-  buscadorFormulario.entrada.setCustomValidity(limpio(buscadorFormulario.entrada.value) ? "" : "Escribe o elige la actividad de tu empresa.");
   for (const item of camposPropios) {
     const necesitaNombre = item.unidad.value || item.precio.value;
     item.nombre.setCustomValidity(necesitaNombre && !limpio(item.nombre.value) ? "Escribe el nombre de este artículo." : "");
@@ -514,8 +541,10 @@ function validar() {
 function mostrarVista(vista, enfocar) {
   all("[data-view]").forEach(el => {el.hidden = el.dataset.view !== vista;});
   q("[data-pw-planbar]").hidden = vista !== "formulario";
+  document.body.classList.toggle("pw-previewing", vista === "muestra");
+  if (vista === "muestra") contar("diseno");
   if (!enfocar) return;
-  const foco = vista === "formulario" ? fields.nombre : q(".pw-site-nav [aria-current]");
+  const foco = vista === "formulario" ? q("#pw-form-title") : q(".pw-wordmark");
   foco.focus({preventScroll:true});
   window.scrollTo({top:0,behavior:"instant"});
   q("[data-status]").textContent = vista === "formulario" ? "Formulario para personalizar tu página." : "Muestra de " + seleccion().nombre + " generada.";
@@ -534,7 +563,7 @@ function paginaDeMuestra(proxima, enfocar) {
     if (foco.closest("[data-site-more]")) foco = menu.querySelector("summary");
     menu.open = false;
     foco.focus({preventScroll:true});
-    q(".pw-tools").scrollIntoView({block:"start"});
+    window.scrollTo({top:0, behavior:"instant"});
     q("[data-status]").textContent = foco.textContent;
   }
 }
@@ -551,14 +580,19 @@ selectorPlan.addEventListener("change", () => {
   fijarPlan(selectorPlan.value);
   const url = new URL(location.href);
   url.searchParams.set("plan", planActual);
+  url.hash = "inicio";
   history.replaceState(null, "", url);
-  dibujarServicios(aplicarIdentidad());
+  contar("visita");
+  iniciarMuestra("inicio", true);
   q("[data-status]").textContent = "Estás viendo " + planesWeb[planActual].nombre + " por " + dinero(planesWeb[planActual].precio) + ".";
 });
 
-form.addEventListener("input", evento => {
+nombreIngresado.addEventListener("input", aplicarIdentidad);
+q("#pw-mode").addEventListener("change", actualizarEnlace);
+extras.addEventListener("input", evento => {
   const campo = evento.target;
-  if (campo.hasAttribute("data-seccion-opcional") || campo.closest("#pw-catalog-editor")) return;
+  if (campo.closest("#pw-catalog-editor")) return;
+  if ([fields.paleta, fields.principal, fields.acento].includes(campo)) paletaManual = true;
   const indice = camposPropios.findIndex(item => item.precio === campo);
   if (indice !== -1) {
     const clave = "propio-" + camposPropios.slice(0, indice).filter(item => limpio(item.nombre.value)).length;
@@ -566,23 +600,19 @@ form.addEventListener("input", evento => {
     const precio = leerPrecio(campo);
     if (ajuste && precioValido(precio)) ajuste.precioFijo = precio;
   }
-  if (!campo.matches('[role="combobox"]')) aplicarIdentidad();
+  aplicarIdentidad();
   validar();
 });
-form.addEventListener("change", evento => {
-  const seccion = evento.target.dataset.seccionOpcional;
-  if (seccion) {
-    if (evento.target.checked && seccionesElegidas().length >= planesWeb[planActual].secciones) {
-      evento.target.checked = false;
-      q("#pw-picked-sections").textContent = "Desmarca una sección opcional para elegir otra.";
-      return;
-    }
-    if (evento.target.checked) omitidas().delete(seccion);
-    else omitidas().add(seccion);
-    aplicarSecciones();
-  } else if (evento.target === fields.cuarta) {
-    aplicarSecciones();
-  }
+extras.addEventListener("change", () => {
+  if (extras.matches(":valid")) dibujarServicios(aplicarIdentidad());
+});
+extras.addEventListener("submit", evento => {
+  evento.preventDefault();
+  validar();
+  if (!extras.reportValidity()) return;
+  q(".pw-tune").open = false;
+  iniciarMuestra("inicio", true);
+  recordarVista("muestra");
 });
 
 editor.addEventListener("change", () => aplicarCamposEditor(fichasConCambios(seleccion())));
@@ -598,12 +628,14 @@ function publicarCambioDeMuestra() {
     const propios = camposPropios.filter(item => limpio(item.nombre.value));
     propios[Number(clave.slice(7))].precio.value = editorPrecio.value;
   }
-  q("[data-editor-status]").textContent = "Cambio de muestra publicado. Ya puedes verlo en el catálogo.";
+  dibujarServicios(aplicarIdentidad());
+  q("[data-editor-status]").textContent = "Cambio aplicado. Ya puedes verlo en el catálogo.";
   return true;
 }
 
 
-form.addEventListener("invalid",e=>{
+extras.addEventListener("invalid",e=>{
+  q(".pw-tune").open = true;
   const seccion = e.target.closest("details");
   if (seccion) seccion.open = true;
 },true);
@@ -620,8 +652,10 @@ form.addEventListener("submit",e=>{
 root.addEventListener("click",e=>{
   const b = e.target.closest("button");
   if (!b) return;
-  if (b.dataset.exampleSector) {
-    usarEjemplo(b.dataset.exampleSector);
+  if (b.hasAttribute("data-quick") || (planActual === "esencial" && b.hasAttribute("data-whatsapp"))) {
+    contar("prueba");
+    const ficha = fichasActuales.find(item => item.clave === b.dataset.whatsapp);
+    abrirPrueba(root, {id:planActual, nombre:planesWeb[planActual].nombre}, actividad, seleccion(), fichasActuales, ficha);
   } else if (b.hasAttribute("data-chat-toggle")) {
     mostrarChat(chatDemo.hidden);
     if (!chatDemo.hidden) q("#pw-chat-input").focus({preventScroll:true});
@@ -643,8 +677,9 @@ root.addEventListener("click",e=>{
     }
     mostrarCotizacionPorWhatsApp(destino);
   } else if (b.dataset.action === "configurar") {
-    paginaAlGenerar = pagina;
-    q("#pw-contact-settings").open = pagina === "contacto";
+    paginaAlGenerar = "inicio";
+    mostrarChat(false);
+    q(".pw-tune").open = false;
     actualizarEditor(seleccion(), true);
     mostrarVista("formulario",true);
     recordarVista("formulario");
@@ -706,11 +741,16 @@ window.addEventListener("popstate", () => {
     sinFotoCompartida = false;
     const anterior = new URLSearchParams(location.search).get("plan");
     fijarPlan(normalizarPlan(anterior) || "esencial");
-    cargarPerfil(miPerfil || {paleta:"marino"});
+    cargarPerfil(miPerfil || {sector:"inmobiliaria",paleta:"marino"});
     dibujarServicios(aplicarIdentidad());
     validar();
   }
   const destino = location.hash.slice(1);
+  const porUrl = normalizarPlan(new URLSearchParams(location.search).get("plan"));
+  if (porUrl && porUrl !== planActual) {
+    fijarPlan(porUrl);
+    dibujarServicios(aplicarIdentidad());
+  }
   if (destino && destino !== "formulario" && seccionDisponible(planActual, destino)) {
     paginaDeMuestra(destino,false);
     mostrarVista("muestra",true);
@@ -719,6 +759,7 @@ window.addEventListener("popstate", () => {
 
 fijarPlan(planActual);
 if (!abrirEnlaceCompartido()) {
+  cargarPerfil({sector:"inmobiliaria",paleta:"marino"});
   if (location.hash && location.hash !== "#formulario") {
     history.replaceState(null, "", location.pathname + location.search);
   }

@@ -1,6 +1,6 @@
 import {PDFDocument, StandardFonts, rgb} from "./vendor/pdf-lib-1.17.1.esm.min.js";
 import {dinero, fechaDeMuestra} from "./planes-web.js?v=20261205web";
-import {resumenDelDiseno} from "./envio-muestra.js?v=20261205web";
+import {resumenDelDiseno} from "./envio-muestra.js?v=20261210facil";
 
 const ancho = 612;
 const alto = 792;
@@ -172,7 +172,8 @@ export function nombreArchivo(titulo, nombre, referencia = "") {
 export async function agregarResumenDelDiseno(pdf, marca) {
   const documento = await maquetar(pdf, marca, "Diseño web elegido");
   for (const [etiqueta, valor] of resumenDelDiseno(marca)) await documento.bloque(etiqueta, valor);
-  await documento.parrafo("6 meses de alojamiento y mantenimiento incluidos", {fuerte:true});
+  await documento.parrafo("6 meses de alojamiento y 3 meses de mantenimiento incluidos", {fuerte:true});
+  await documento.parrafo("Desde la publicación. Hasta 2 ajustes menores al mes, con 30 minutos de edición en total. Los ajustes y los minutos no se acumulan.");
 }
 
 export async function generarDocumento(tipo, marca, datos) {

@@ -245,7 +245,6 @@
   width:100%; padding:6px 10px; color:var(--pw-ink); min-height:44px;
 }
 #muestra-web-publicola .pw-more-menu button:hover { background:var(--pw-wash); }
-#muestra-web-publicola .pw-section-count { color:var(--pw-muted); padding:0 2px; }
 #muestra-web-publicola .pw-qa, #muestra-web-publicola .pw-novedad { max-width:67ch; }
 #muestra-web-publicola .pw-qa[aria-label] { margin-top:20px; }
 #muestra-web-publicola .pw-qa h3 { margin-bottom:4px; font-size:1.12em; }
@@ -291,39 +290,6 @@
 #muestra-web-publicola .pw-hero-avanzada:not(.pw-has-cover) .pw-request { display:none; }
 #muestra-web-publicola .pw-hero-avanzada:not(.pw-has-cover) .pw-story-cta { display:inline-flex; }
 
-#muestra-web-publicola fieldset.pw-choose-sections {
-  margin-top: 1.15em;
-  padding: 8px 12px 10px;
-  border: 1px solid var(--pw-line);
-  border-radius: 6px;
-}
-#muestra-web-publicola .pw-choose-sections legend { padding: 0 4px; font-weight: 670; }
-#muestra-web-publicola .pw-choose-sections p { color: var(--pw-muted); font-size: .85em; }
-#muestra-web-publicola .pw-section-options {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 10px;
-  margin: .3em 0;
-}
-#muestra-web-publicola .pw-section-options label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 44px;
-  margin: 0;
-  line-height: 1.23;
-  overflow-wrap: anywhere;
-}
-#muestra-web-publicola .pw-section-options input[type="checkbox"] {
-  appearance: auto;
-  accent-color: var(--pw-link);
-  margin: 0;
-  width: 17px;
-  height: 17px;
-  min-height: 0;
-  flex: none;
-  padding: 0;
-}
 #muestra-web-publicola[data-sin-catalogo] .pw-site :is([data-page="servicios"], .pw-featured, .pw-request),
 #muestra-web-publicola[data-sin-contacto] .pw-site :is([data-page="contacto"], [data-quote], [data-quote-choice], .pw-request, .pw-close-sale) {
   display: none;
@@ -331,18 +297,10 @@
 #muestra-web-publicola:is([data-sin-catalogo], [data-sin-contacto]) .pw-hero:not(.pw-has-cover) {
   grid-template-columns: minmax(0, 1fr);
 }
-@container (max-width: 420px) {
-  #muestra-web-publicola .pw-section-options { grid-template-columns: minmax(0, 1fr); }
-}
-
 /* Controles de la muestra y sus recorridos. */
 #muestra-web-publicola .pw-sample-label {
   color:var(--pw-muted); font-size:.82em; font-weight:680;
 }
-#muestra-web-publicola .pw-quick-examples {
-  display:flex; flex-wrap:wrap; gap:0 16px; margin:0 0 14px;
-}
-#muestra-web-publicola .pw-quick-examples button { min-height:40px; text-align:left; text-decoration:underline; text-underline-offset:.18em; }
 #muestra-web-publicola .pw-field { display:grid; gap:4px; min-width:0; margin-block:.5rem; }
 #muestra-web-publicola .pw-field :is(input, select) { width:100%; min-width:0; }
 #muestra-web-publicola .pw-own-item { border:0; border-top:1px solid var(--pw-rule); margin:12px 0 0; padding:0; min-width:0; }

@@ -1,6 +1,6 @@
 import {paletas, sectores} from "./catalogo.js?v=20261204catalogos";
-import {dinero, esSeccionOpcional, modalidades, normalizarPlan, planesWeb} from "./planes-web.js?v=20261205web";
-import {claveDeFicha, precioValido} from "./catalogo-planes.js?v=20261205web";
+import {dinero, esSeccionOpcional, modalidades, normalizarPlan, omitidasPorDefecto, planesWeb} from "./planes-web.js?v=20261205web";
+import {claveDeFicha, precioValido} from "./catalogo-planes.js?v=20261210facil";
 
 const cadenaValida = (valor, limite) => typeof valor === "string" && valor.length <= limite;
 const invalido = () => new Error("Diseño inválido");
@@ -18,12 +18,17 @@ export function resumenDelDiseno(d) {
   ];
 }
 
+const sinContacto = {direccion:"", telefono:"", correo:"", cobertura:""};
+
 function codificar(d) {
-  const valores = [d.nombre.trim(), d.sector, d.paleta, d.otra,
+  const simple = d.paleta !== "propia" && d.sector !== "otra" && !d.sinFoto &&
+    d.cuarta === "nosotros" && d.modalidad === "cotizar" && !d.propios.length && !d.ajustes.length &&
+    JSON.stringify(d.omitidas) === JSON.stringify(omitidasPorDefecto(d.plan));
+  const valores = simple ? [d.nombre.trim(), d.sector, d.paleta, d.plan] : [d.nombre.trim(), d.sector, d.paleta, d.otra,
     d.paleta === "propia" ? d.principal + d.acento : "", d.plan, d.omitidas,
-    d.cuarta, d.modalidad, d.propios, d.ajustes, d.contacto, d.sinFoto];
+    d.cuarta, d.modalidad, d.propios, d.ajustes, sinContacto, d.sinFoto];
   const bytes = new TextEncoder().encode(JSON.stringify(valores));
-  return "2." + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return (simple ? "3." : "2.") + btoa(String.fromCharCode(...bytes)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
 export function enlaceDelDiseno(d, ficha) {
@@ -31,6 +36,16 @@ export function enlaceDelDiseno(d, ficha) {
   url.searchParams.set("plan", d.plan);
   url.hash = "diseno=" + codificar(d) + (ficha ? "&ficha=" + ficha : "");
   return url;
+}
+
+export function enlaceWhatsApp(d, personalizado) {
+  const plan = planesWeb[d.plan];
+  const actividad = d.otra || sectores[d.sector].nombre;
+  const inicio = personalizado ? "Vi el diseño para " + d.nombre : "Probé la muestra de " + actividad.toLocaleLowerCase("es");
+  const url = new URL("https://wa.me/18297856028");
+  url.searchParams.set("text", "Hola, Publicola. " + inicio + " con " + plan.nombre + " (" + dinero(plan.precio) +
+    "). ¿Qué necesitan para empezar y cuándo podría estar lista mi web?\n\n" + enlaceDelDiseno(d).href);
+  return url.href;
 }
 
 function leerVersionAnterior(valores) {
@@ -49,10 +64,16 @@ function leerVersionAnterior(valores) {
 }
 
 export function decodificarDiseno(clave) {
-  if (!/^[12]\.[\w-]{1,9000}$/.test(clave)) throw invalido();
+  if (!/^[123]\.[\w-]{1,9000}$/.test(clave)) throw invalido();
   const binario = atob(clave.slice(2).replace(/-/g, "+").replace(/_/g, "/"));
-  const valores = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(Uint8Array.from(binario, c => c.charCodeAt(0))));
+  let valores = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(Uint8Array.from(binario, c => c.charCodeAt(0))));
   if (!Array.isArray(valores) || valores.length < 3) throw invalido();
+  if (clave.startsWith("3.")) {
+    if (valores.length !== 4) throw invalido();
+    const [nombre, sector, paleta, plan] = valores;
+    valores = [nombre, sector, paleta, "", "", plan, omitidasPorDefecto(plan),
+      "nosotros", "cotizar", [], [], {...sinContacto}, false];
+  }
   const anterior = clave.startsWith("1.");
   let datos;
   if (anterior) {
@@ -86,7 +107,6 @@ export function conectarEnvio(root, obtenerPerfil, obtenerResumen, copiarSitio, 
   const q = selector => root.querySelector(selector);
   const dialogo = q(".pw-envio[aria-labelledby='pw-envio-titulo']");
   const compartir = q("[data-compartir-archivo]");
-  const enviar = q("[data-enviar-enlace]");
   const descargar = q("[data-descargar-envio]");
   const estado = q("[data-pdf-estado]");
   const descargarLector = q("[data-descargar-lector]");
@@ -101,7 +121,7 @@ export function conectarEnvio(root, obtenerPerfil, obtenerResumen, copiarSitio, 
     if (cache?.clave === clave) return cache.promesa;
     const copia = copiarSitio();
     const estilo = root.style.cssText;
-    const promesa = import("./diseno-pdf.js?v=20261205web").then(modulo => modulo.generarPdf(copia, estilo, resumen));
+    const promesa = import("./diseno-pdf.js?v=20261210facil").then(modulo => modulo.generarPdf(copia, estilo, resumen));
     cache = {clave, promesa};
     promesa.catch(() => { if (cache?.promesa === promesa) cache = null; });
     return promesa;
@@ -113,20 +133,12 @@ export function conectarEnvio(root, obtenerPerfil, obtenerResumen, copiarSitio, 
     elemento.hidden = false;
   }
 
-  q("[data-hire]").addEventListener("click", async () => {
+  q("[data-design-pdf]").addEventListener("click", async () => {
     const d = obtenerPerfil();
     const resumen = obtenerResumen();
     const url = enlaceDelDiseno(d);
     const turno = ++versionEnvio;
     const datos = resumenDelDiseno(resumen);
-    const texto = datos.map(([campo, valor]) => campo + ": " + valor);
-    const mensaje = [
-      "Hola, Publicola. Quiero una web como la muestra que probé.",
-      ...texto,
-      "6 meses de alojamiento y mantenimiento incluidos",
-      "Diseño elegido (Muestra): " + url.href
-    ].join("\n");
-    enviar.href = "https://wa.me/18297856028?text=" + encodeURIComponent(mensaje);
     q("[data-pdf-nombre]").textContent = "Diseño web elegido · Muestra";
     q("[data-design-summary]").replaceChildren(...datos.flatMap(([campo, valor]) => {
       const etiqueta = document.createElement("dt");
@@ -141,7 +153,7 @@ export function conectarEnvio(root, obtenerPerfil, obtenerResumen, copiarSitio, 
     estado.textContent = "Preparando tu PDF…";
     dialogo.showModal();
     try {
-      const pdf = await preparar(url.hash, resumen);
+      const pdf = await preparar(JSON.stringify([url.hash, d.contacto]), resumen);
       if (turno !== versionEnvio || !dialogo.open) return;
       archivo = pdf;
       urlEnvio = URL.createObjectURL(pdf);

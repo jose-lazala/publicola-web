@@ -1,7 +1,7 @@
 import "./vendor/html2canvas-pro-2.6.6.min.js";
 import {PDFDocument} from "./vendor/pdf-lib-1.17.1.esm.min.js";
 
-import {agregarResumenDelDiseno, nombreArchivo} from "./documentos-muestra.js?v=20261205web";
+import {agregarResumenDelDiseno, nombreArchivo} from "./documentos-muestra.js?v=20261210facil";
 
 const ancho = 1000;
 

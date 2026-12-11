@@ -1,6 +1,6 @@
 import {normalizar} from "./buscador.js?v=20261204planes";
 import {dinero, fechaDeMuestra} from "./planes-web.js?v=20261205web";
-import {mensajeDePedido, renglonTexto} from "./catalogo-planes.js?v=20261205web";
+import {mensajeDePedido, renglonTexto} from "./catalogo-planes.js?v=20261210facil";
 
 const vigenciaEnDias = 15;
 
@@ -11,7 +11,7 @@ function referencia(tipo) {
 async function descargarPdf(boton, tipo, marca, datos, avisar) {
   boton.disabled = true;
   try {
-    const {generarDocumento} = await import("./documentos-muestra.js?v=20261205web");
+    const {generarDocumento} = await import("./documentos-muestra.js?v=20261210facil");
     const pdf = await generarDocumento(tipo, marca, datos);
     const enlace = document.createElement("a");
     enlace.href = URL.createObjectURL(pdf);
