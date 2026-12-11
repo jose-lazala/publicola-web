@@ -1,9 +1,9 @@
 import {sectores} from "./catalogo.js?v=20261204catalogos";
 import {normalizar, mismoNombre} from "./buscador.js?v=20261204planes";
-import {fichasDeCatalogo} from "./contenido-planes.js?v=20261205web";
-import {dinero, planesWeb} from "./planes-web.js?v=20261205web";
+import {fichasDeCatalogo} from "./contenido-planes.js?v=20261211secciones";
+import {dinero, tipoDeSolicitud, planesWeb} from "./planes-web.js?v=20261211secciones";
 
-export const precioMaximo = 99999999;
+export const precioMaximo = 99999999999;
 export const claveDeFicha = /^(?:propio-\d|[0-9]{1,2}-[0-9]{1,2})$/;
 export const precioValido = valor => valor === null || (Number.isInteger(valor) && valor >= 0 && valor <= precioMaximo);
 
@@ -12,7 +12,7 @@ export function fichasDeMuestra(actividad, datos) {
   if (datos.propios.length) {
     return datos.propios.map((item, index) => ({
       clave: "propio-" + index,
-      categoria: datos.sector.catalogo ? "Productos" : "Servicios",
+      categoria: datos.sector.propiedades ? "Propiedades" : datos.sector.catalogo ? "Productos" : "Servicios",
       descripcion: datos.servicios[index][1],
       ...item
     }));
@@ -24,7 +24,7 @@ export function fichasDeMuestra(actividad, datos) {
     const fichas = fichasDeCatalogo[actividad]?.[numero] || [categoria];
     return fichas.map((ficha, posicion) => {
       const contenido = typeof ficha === "string" ? { nombre: ficha } : ficha;
-      const precioFijo = datos.sector.propiedades ? null : (grupo + 1) * 25000 + posicion * 7500;
+      const precioFijo = datos.sector.propiedades || datos.sector.citas ? null : (grupo + 1) * 25000 + posicion * 7500;
       return {
         clave: grupo + "-" + posicion, categoria, descripcion,
         unidad: datos.sector.catalogo ? "unidad" : "servicio",
@@ -35,6 +35,7 @@ export function fichasDeMuestra(actividad, datos) {
 }
 
 export function renglonTexto(item, incluirPrecio = false) {
+  if (item.tipo === "propiedad" || item.tipo === "cita") return item.nombre + (item.ubicacion ? " · " + item.ubicacion : "");
   const base = item.cantidad + " × " + item.nombre + " (" + item.unidad + ")";
   return incluirPrecio && item.precioFijo !== null
     ? base + " · " + dinero(item.precioFijo) + " por " + item.unidad + " = " + dinero(item.subtotal)
@@ -42,6 +43,12 @@ export function renglonTexto(item, incluirPrecio = false) {
 }
 
 export function mensajeDePedido(empresa, pedido, modo) {
+  if (pedido.tipo === "propiedad" || pedido.tipo === "cita") {
+    const visita = pedido.tipo === "propiedad";
+    return ["Hola, " + empresa + ". " + (visita ? "Me interesan estas opciones:" : "Quisiera solicitar una cita para:"),
+      ...pedido.renglones.map(item => "• " + renglonTexto(item)),
+      visita ? "¿Me confirman la disponibilidad y los horarios de visita?" : "¿Qué horarios tienen disponibles?"].join("\n");
+  }
   const fijo = modo === "pedido";
   return [
     "Hola, " + empresa + ". " + (fijo ? "Quisiera hacer este pedido:" : "Quisiera cotizar lo siguiente:"),
@@ -64,21 +71,30 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
   let empresa = "";
   let firma = "";
   let avanzado = false;
+  let tipo = "";
+  const consulta = () => tipo === "propiedad" || tipo === "cita";
   let mostrarMensaje = false;
 
   function actualizar(datos, plan, lista, modalidad) {
+    tipo = tipoDeSolicitud(datos.sector);
     const identidad = JSON.stringify([datos.nombre, datos.actividad, lista.map(item => [item.clave, item.nombre, item.unidad])]);
     if (firma !== identidad) {
       firma = identidad;
       pedido.clear();
       filtro.value = "";
+      categorias.value = "";
       mostrarMensaje = false;
     }
     empresa = datos.nombre;
     avanzado = plan !== "esencial";
-    elementos = new Map(lista.map(item => [item.clave, item]));
-    visibles = lista.slice(0, planesWeb[plan].fichas);
-    modo.value = modalidad;
+    visibles = lista.slice(0, planesWeb[plan].fichas).map(item => ({...item, tipo}));
+    elementos = new Map(visibles.map(item => [item.clave, item]));
+    // En Esencial no hay controles para retirar un filtro del plan anterior.
+    if (!avanzado) {
+      filtro.value = "";
+      categorias.value = "";
+    }
+    modo.value = consulta() || !avanzado ? "cotizar" : modalidad;
     const anterior = categorias.value;
     categorias.replaceChildren(
       new Option("Todas las categorías", ""),
@@ -87,7 +103,7 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
     if ([...categorias.options].some(opcion => opcion.value === anterior)) categorias.value = anterior;
     q("[data-catalog-tools]").hidden = !avanzado;
     q("[data-catalog-count]").hidden = !avanzado;
-    q("[data-order-mode]").hidden = !avanzado;
+    q("[data-order-mode]").hidden = !avanzado || consulta();
     q(".pw-cart").hidden = !avanzado;
     q("[data-catalog-term]").textContent = datos.sector.propiedades ? "propiedades" : datos.sector.catalogo ? "productos" : "servicios";
     dibujarModalidad();
@@ -135,13 +151,16 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
         elemento("p", "pw-item-place", item.ubicacion),
         elemento("p", "pw-item-description", item.caracteristicas)
       );
-      if (item.precio) tarjeta.append(elemento("p", "pw-item-price", item.precio));
+    }
+    if (consulta() && !item.agotado && (tipo === "propiedad" || item.precioFijo !== null)) {
+      tarjeta.append(elemento("p", "pw-item-price", item.precio ||
+        (item.precioFijo === null ? "Precio por consultar" : dinero(item.precioFijo))));
     }
     if (avanzado && modo.value === "pedido" && !item.agotado) {
       const precio = item.precioFijo === null ? "Precio por consultar" : dinero(item.precioFijo) + " / " + item.unidad;
       tarjeta.append(elemento("p", "pw-item-price", precio));
     }
-    if (item.agotado) tarjeta.append(elemento("p", "pw-item-stock", "Agotado"));
+    if (item.agotado) tarjeta.append(elemento("p", "pw-item-stock", tipo === "producto" ? "Agotado" : "No disponible"));
     if (destacada) {
       if (!item.fotos) tarjeta.append(elemento("p", "pw-item-description", item.descripcion));
       const ir = boton(["ficha", item.clave], "Ver ficha →", "pw-item-go");
@@ -162,7 +181,7 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
     const acciones = elemento("div", "pw-item-actions");
     tarjeta.append(acciones);
     if (!avanzado || !admitePedido(item)) {
-      const texto = item.ubicacion ? "Consultar esta propiedad" : "Probar una consulta";
+      const texto = tipo === "propiedad" ? "Consultar esta propiedad" : tipo === "cita" ? "Solicitar una cita" : "Probar una consulta";
       const consultar = boton(["whatsapp", item.clave], texto);
       consultar.setAttribute("aria-label", texto + " " + item.nombre);
       acciones.append(consultar);
@@ -171,10 +190,12 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
 
     const cantidad = elemento("label", null, "Cant.");
     cantidad.append(entradaCantidad(item));
-    const texto = modo.value === "pedido" ? "Añadir al pedido" : "Añadir a cotización";
-    const agregar = boton(["agregarItem", item.clave], texto);
-    agregar.setAttribute("aria-label", texto + " " + item.nombre);
-    acciones.append(cantidad, agregar);
+    const texto = consulta() ? "Añadir a mi consulta" : modo.value === "pedido" ? "Añadir al pedido" : "Añadir a cotización";
+    const agregar = boton(["agregarItem", item.clave], consulta() && pedido.has(item.clave) ? "Quitar de mi consulta" : texto);
+    if (consulta()) agregar.setAttribute("aria-pressed", String(pedido.has(item.clave)));
+    agregar.setAttribute("aria-label", agregar.textContent + " " + item.nombre);
+    if (!consulta()) acciones.append(cantidad);
+    acciones.append(agregar);
     return tarjeta;
   }
 
@@ -226,7 +247,7 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
       return [{ ...item, cantidad, subtotal }];
     });
     return {
-      renglones,
+      tipo, renglones,
       total: renglones.reduce((suma, item) => suma + (item.subtotal ?? 0), 0),
       preciosCompletos: renglones.every(item => item.subtotal !== null),
       disponible: renglones.every(item => !item.agotado)
@@ -241,11 +262,19 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
     total.textContent = datos.preciosCompletos && datos.disponible ? "Total: " + dinero(datos.total) : "Revisa los artículos seleccionados.";
     const botonMensaje = q("[data-cotizar-lista]");
     botonMensaje.disabled = !datos.renglones.length || !datos.disponible || (fijo && !datos.preciosCompletos);
+    for (const boton of root.querySelectorAll("[data-agregar-item]")) {
+      const elegido = pedido.has(boton.dataset.agregarItem);
+      if (consulta()) {
+        boton.setAttribute("aria-pressed", String(elegido));
+        boton.textContent = elegido ? "Quitar de mi consulta" : "Añadir a mi consulta";
+        boton.setAttribute("aria-label", boton.textContent + " " + elementos.get(boton.dataset.agregarItem).nombre);
+      }
+    }
     const mensaje = q("[data-order-message]");
     mensaje.hidden = !mostrarMensaje || botonMensaje.disabled;
     if (!mensaje.hidden) {
       q("[data-order-copy]").textContent = mensajeDePedido(empresa, datos, modo.value);
-      q("[data-confirm-cart]").textContent = fijo ? "Probar confirmación del pedido" : "Probar solicitud de cotización";
+      q("[data-confirm-cart]").textContent = consulta() ? "Probar envío de consulta" : fijo ? "Probar confirmación del pedido" : "Probar solicitud de cotización";
     }
     alCambiar();
   }
@@ -259,7 +288,8 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
       const nombre = elemento("strong", null, item.nombre);
       const importe = elemento("span", "pw-cart-line-price");
       const actualizarImporte = () => {
-        if (item.agotado) importe.textContent = "Agotado";
+        if (item.agotado) importe.textContent = tipo === "producto" ? "Agotado" : "No disponible";
+        else if (consulta()) importe.textContent = item.ubicacion || item.precio || "";
         else if (item.precioFijo === null && fijo) importe.textContent = "Precio por consultar";
         else importe.textContent = fijo
           ? dinero(item.precioFijo) + " / " + item.unidad + " · Subtotal: " + dinero(item.precioFijo * pedido.get(item.clave))
@@ -281,20 +311,22 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
       contenido.append(nombre, importe);
       const quitar = boton(["quitarItem", item.clave], "Quitar");
       quitar.setAttribute("aria-label", "Quitar " + item.nombre);
-      fila.append(contenido, cantidad, quitar);
+      fila.append(contenido);
+      if (!consulta()) fila.append(cantidad);
+      fila.append(quitar);
       return fila;
     });
     lista.replaceChildren(...filas);
     lista.hidden = filas.length === 0;
     q("[data-cart-count]").textContent = filas.length === 0
-      ? "Sin artículos o servicios seleccionados"
+      ? "Sin " + (tipo === "propiedad" ? "propiedades seleccionadas" : tipo === "producto" ? "productos seleccionados" : "servicios seleccionados")
       : filas.length === 1 ? "1 ficha seleccionada" : filas.length + " fichas seleccionadas";
     actualizarTotales();
   }
 
   function dibujarModalidad() {
     const fijo = modo.value === "pedido";
-    q("#pw-cart-title").textContent = fijo ? "Tu pedido" : "Tu solicitud de cotización";
+    q("#pw-cart-title").textContent = consulta() ? "Tu consulta" : fijo ? "Tu pedido" : "Tu solicitud de cotización";
     q("[data-mode-help]").textContent = fijo
       ? "Revisa los precios de muestra, las cantidades y el total. Tu empresa confirma los pedidos por WhatsApp."
       : "Reúne los artículos y las cantidades en un mensaje. Si ya tienes una lista en Excel o PDF, puedes adjuntarla directamente en el chat con la empresa.";
@@ -329,8 +361,14 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
       abrirFicha(pulsado.dataset.ficha);
     } else if (pulsado.dataset.agregarItem) {
       const cantidad = pulsado.closest(".pw-item").querySelector("input");
-      if (!cantidad.reportValidity()) return;
-      pedido.set(pulsado.dataset.agregarItem, cantidad.valueAsNumber);
+      const clave = pulsado.dataset.agregarItem;
+      if (consulta()) {
+        if (pedido.has(clave)) pedido.delete(clave);
+        else pedido.set(clave, 1);
+      } else {
+        if (!cantidad.reportValidity()) return;
+        pedido.set(clave, cantidad.valueAsNumber);
+      }
       dibujarPedido();
     } else if (pulsado.dataset.quitarItem) {
       const clave = pulsado.dataset.quitarItem;
@@ -362,6 +400,10 @@ export function conectarCatalogo(root, {mostrarCatalogo, enlaceDeFicha, alCambia
     const copia = q(".pw-site").cloneNode(true);
     copia.querySelector("[data-catalog-grid]").replaceChildren(...visibles.map(item => ficha(item, false)));
     copia.querySelector("[data-catalog-count]").textContent = textoConteo(visibles.length);
+    for (const boton of copia.querySelectorAll('[data-agregar-item][aria-pressed="true"]')) {
+      boton.textContent = "Añadir a mi consulta";
+      boton.setAttribute("aria-pressed","false");
+    }
     return copia;
   }
 

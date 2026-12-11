@@ -1,7 +1,7 @@
 import "./vendor/html2canvas-pro-2.6.6.min.js";
 import {PDFDocument} from "./vendor/pdf-lib-1.17.1.esm.min.js";
 
-import {agregarResumenDelDiseno, nombreArchivo} from "./documentos-muestra.js?v=20261210facil";
+import {agregarResumenDelDiseno, nombreArchivo} from "./documentos-muestra.js?v=20261211secciones";
 
 const ancho = 1000;
 
@@ -31,14 +31,16 @@ async function prepararLienzo(marco, muestra, estilo, {plan, modalidad}) {
   raiz.toggleAttribute("data-sin-contacto", muestra.querySelector('.pw-site-nav [data-page="contacto"]').hidden);
   raiz.append(muestra);
   doc.body.append(raiz);
-  const foto = muestra.querySelector("img[data-page-cover][src]");
-  if (foto) await foto.decode();
+  await Promise.all(Array.from(muestra.querySelectorAll("img[src]:not([hidden])"), async foto => {
+    try { await foto.decode(); } catch { foto.hidden = true; }
+  }));
   for (const campo of muestra.querySelectorAll("input, textarea")) campo.value = campo.type === "number" ? "1" : "";
   for (const selector of muestra.querySelectorAll("select")) {
     if (selector.id === "pw-mode") selector.value = modalidad;
     else selector.selectedIndex = 0;
     for (const opcion of selector.options) opcion.toggleAttribute("selected", opcion.selected);
   }
+  muestra.querySelector("[data-show-docs]").hidden = true;
   muestra.querySelector("[data-site-more]").open = false;
   muestra.querySelector(".pw-more-menu").hidden = true;
   for (const aviso of muestra.querySelectorAll(
@@ -46,14 +48,10 @@ async function prepararLienzo(marco, muestra, estilo, {plan, modalidad}) {
   )) aviso.hidden = true;
   muestra.querySelector("[data-cart-items]")?.replaceChildren();
   muestra.querySelector("[data-cart-total]").hidden = true;
-  muestra.querySelector("[data-cart-count]").textContent = "Sin artículos o servicios seleccionados";
+  muestra.querySelector("[data-cart-count]").textContent = "Sin selección";
   muestra.querySelector("[data-cotizar-lista]").disabled = true;
   muestra.querySelector("[data-chat-toggle]")?.setAttribute("aria-expanded", "false");
   for (const detalle of muestra.querySelectorAll("details:not([data-site-more])")) detalle.open = true;
-  if (!raiz.hasAttribute("data-sin-catalogo")) {
-    const fotos = Array.from(muestra.querySelectorAll(".pw-item-photo"), imagen => imagen.decode());
-    await Promise.allSettled(fotos);
-  }
   await doc.fonts.ready;
 }
 

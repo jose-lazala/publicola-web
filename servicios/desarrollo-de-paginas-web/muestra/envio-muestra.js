@@ -1,6 +1,6 @@
 import {paletas, sectores} from "./catalogo.js?v=20261204catalogos";
-import {dinero, esSeccionOpcional, modalidades, normalizarPlan, omitidasPorDefecto, planesWeb} from "./planes-web.js?v=20261205web";
-import {claveDeFicha, precioValido} from "./catalogo-planes.js?v=20261210facil";
+import {dinero, esSeccionOpcional, modalidades, normalizarPlan, omitidasPorDefecto, planesWeb} from "./planes-web.js?v=20261211secciones";
+import {claveDeFicha, precioValido} from "./catalogo-planes.js?v=20261211secciones";
 
 const cadenaValida = (valor, limite) => typeof valor === "string" && valor.length <= limite;
 const invalido = () => new Error("Diseño inválido");
@@ -14,7 +14,8 @@ export function resumenDelDiseno(d) {
     ["Precio", dinero(plan.precio)],
     ["Colores", d.colores.join(" / ")],
     ["Secciones", d.secciones.join(", ")],
-    ["Modalidad", d.plan === "esencial" ? "Formulario de cotización y contacto por WhatsApp" : modalidades[d.modalidad]]
+    ["Modalidad", d.tipo === "propiedad" ? "Consulta de propiedades y solicitud de visita"
+      : d.tipo === "cita" ? "Solicitud de cita y contacto por WhatsApp" : d.plan === "esencial" ? "Formulario de cotización y contacto por WhatsApp" : modalidades[d.modalidad]]
   ];
 }
 
@@ -121,7 +122,7 @@ export function conectarEnvio(root, obtenerPerfil, obtenerResumen, copiarSitio, 
     if (cache?.clave === clave) return cache.promesa;
     const copia = copiarSitio();
     const estilo = root.style.cssText;
-    const promesa = import("./diseno-pdf.js?v=20261210facil").then(modulo => modulo.generarPdf(copia, estilo, resumen));
+    const promesa = import("./diseno-pdf.js?v=20261211secciones").then(modulo => modulo.generarPdf(copia, estilo, resumen));
     cache = {clave, promesa};
     promesa.catch(() => { if (cache?.promesa === promesa) cache = null; });
     return promesa;

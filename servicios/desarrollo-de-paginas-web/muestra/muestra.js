@@ -1,13 +1,14 @@
+import {actualizarSecciones} from "./secciones.js?v=20261211secciones";
 import {perfilDeEmpresa} from "./quienes-somos.js?v=20261211contacto";
-import {abrirPrueba} from "./prueba-rapida.js?v=20261210facil";
+import {abrirPrueba} from "./prueba-rapida.js?v=20261211secciones";
 import {recorrido} from "./recorrido.js?v=20261210facil";
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js?v=20261204catalogos";
 import {crearBuscador, indexar, mismoNombre} from "./buscador.js?v=20261204planes";
-import {enlaceWhatsApp, conectarEnvio, decodificarDiseno, enlaceDelDiseno} from "./envio-muestra.js?v=20261210facil";
-import {dinero, planesWeb, normalizarPlan, omitidasPorDefecto, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261205web";
-import {articulos} from "./contenido-planes.js?v=20261205web";
-import {conectarCatalogo, fichasDeMuestra, precioValido} from "./catalogo-planes.js?v=20261210facil";
-import {conectarSolicitudes} from "./solicitudes-muestra.js?v=20261210facil";
+import {enlaceWhatsApp, conectarEnvio, decodificarDiseno, enlaceDelDiseno} from "./envio-muestra.js?v=20261211secciones";
+import {dinero, tipoDeSolicitud, planesWeb, normalizarPlan, omitidasPorDefecto, seccionDisponible, esSeccionOpcional} from "./planes-web.js?v=20261211secciones";
+import {articulos} from "./contenido-planes.js?v=20261211secciones";
+import {conectarCatalogo, fichasDeMuestra, precioValido} from "./catalogo-planes.js?v=20261211secciones";
+import {conectarSolicitudes} from "./solicitudes-muestra.js?v=20261211secciones";
 import {conectarTarjeta} from "./tarjeta-muestra.js?v=20261205web";
 
 const root = document.getElementById("muestra-web-publicola");
@@ -30,7 +31,8 @@ let sinFotoCompartida = false;
 
 const planInicial = new URLSearchParams(location.search).get("plan");
 const selectorPlan = q("[data-plan-demo]");
-const seccionesOpcionales = all(".pw-site-nav [data-page]").map(b => b.dataset.page).filter(esSeccionOpcional);
+const ordenSecciones = all(".pw-site-nav [data-page]").map(b => b.dataset.page);
+const seccionesOpcionales = ordenSecciones.filter(esSeccionOpcional);
 const omitidasPorPlan = new Map(Object.keys(planesWeb).map(plan => [plan, new Set(omitidasPorDefecto(plan))]));
 const ayuda = q("[data-help]");
 const chatDemo = q("#pw-chat-demo");
@@ -41,6 +43,7 @@ let planActual = normalizarPlan(planInicial) || "esencial";
 const contar = recorrido(root, () => planActual);
 let ajustes = new Map();
 let fichasActuales = [];
+let sectorAnterior = "";
 
 for (let index = 1; index <= 3; index++) {
   const fila = document.createElement("fieldset");
@@ -48,7 +51,7 @@ for (let index = 1; index <= 3; index++) {
   fila.innerHTML = '<legend>Artículo ' + index + '</legend>' +
     '<label class="pw-field">Nombre<input data-own-name maxlength="180" autocomplete="off"></label>' +
     '<label class="pw-field">Unidad<input data-own-unit maxlength="28" placeholder="galón, unidad, visita…"></label>' +
-    '<label class="pw-field">Precio (RD$)<input data-own-price type="number" min="0" max="999999.99" step="0.01" inputmode="decimal"></label>';
+    '<label class="pw-field">Precio (RD$)<input data-own-price type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal"></label>';
   q("[data-own-items]").append(fila);
 }
 
@@ -121,10 +124,12 @@ function seleccion() {
   }
   const etiquetaActividad = propia ? limpio(actividadPropia) || "Tu actividad" : sector.nombre;
   const colores = paletas[fields.paleta.value] || [color(fields.principal.value,"#13475a"), color(fields.acento.value,"#efd59e")];
-  const propios = elegidos.map(item => ({...item, unidad:item.unidad || (sector.catalogo ? "unidad" : "servicio")}));
+  const propios = elegidos.map(item => ({...item, unidad:sector.propiedades ? "propiedad" : sector.citas ? "cita"
+    : item.unidad || (sector.catalogo ? "unidad" : "servicio")}));
   const servicios = propios.length ? propios.map(({nombre}) => {
     const referencia = sector.servicios.find(([label]) => mismoNombre(label, nombre));
-    return [nombre, referencia ? referencia[1] : sector.catalogo ? "Consulta las opciones disponibles y solicita precios para la cantidad que necesitas." : "Consulta qué incluye y solicita una propuesta para tu empresa."];
+    return [nombre, referencia ? referencia[1] : sector.propiedades ? "Consulta las características, la ubicación y los horarios de visita."
+      : sector.citas ? "Consulta los horarios disponibles y solicita una cita." : sector.catalogo ? "Consulta las opciones disponibles y solicita precios para la cantidad que necesitas." : "Consulta qué incluye y solicita una propuesta para tu empresa."];
   }) : sector.servicios;
   return {sector, nombre, actividad:etiquetaActividad, colores, servicios, propios, titular: propia ? "Cuéntanos qué necesitas." : sector.titular};
 }
@@ -145,6 +150,10 @@ function contactoDeMuestra() {
   for (const campo of camposContacto) {
     if (deEjemplo || campo === "cobertura") datos[campo] ||= fields[campo].placeholder;
   }
+  if (!limpio(fields.cobertura.value) && actividad === "inmobiliaria" && !listaPropia().length) {
+    datos.cobertura = "Santo Domingo Este y Santiago de los Caballeros";
+  }
+  datos.cobertura = datos.cobertura.replace(/[.]+$/, "") || fields.cobertura.placeholder;
   return {...datos, deEjemplo};
 }
 
@@ -166,48 +175,70 @@ function mostrarCotizacionPorWhatsApp(destino = "contacto") {
   const articulo = opcion?.value ? opcion.textContent : "";
   const consulta = articulo ? "Me interesa «" + articulo + "»." : "Quisiera más información.";
   const pregunta = datos.sector.propiedades
-    ? "¿Me indican las condiciones y cómo puedo visitar la propiedad?"
+    ? "¿Me indican cómo puedo coordinar una visita?"
+    : datos.sector.citas ? "¿Qué horarios tienen disponibles para una cita?"
     : "¿Me indican precio y disponibilidad?";
   const vista = q('[data-site-view="' + destino + '"] [data-chat-status]');
   vista.hidden = false;
   vista.textContent = "Mensaje de muestra para WhatsApp\nHola, " + datos.nombre + ". " + consulta + " " + pregunta;
-  if (destino === "servicios") vista.scrollIntoView({block:"nearest"});
+  vista.scrollIntoView({block:"nearest"});
 }
 function tieneSeccion(seccion) {
   return seccionDisponible(planActual, seccion) && !omitidas().has(seccion);
 }
 
 function seccionesElegidas() {
-  return all(".pw-site-nav [data-page]").filter(enlace => tieneSeccion(enlace.dataset.page));
+  // El PDF debe mantener el mismo orden aunque se abra el diseño desde el móvil.
+  return ordenSecciones.filter(tieneSeccion).map(id => q('.pw-site-nav [data-page="' + id + '"]'));
 }
 
 function aplicarSecciones() {
   const nombre = cuarta === "trabajos" ? "Trabajos realizados" : "Quiénes somos";
   q('.pw-site-nav [data-page="nosotros"]').textContent = nombre;
   q("#pw-nosotros-titulo").textContent = nombre;
-  const enlaces = all(".pw-site-nav [data-page]");
-  for (const enlace of enlaces) enlace.hidden = !tieneSeccion(enlace.dataset.page);
-
-  const submenu = q("[data-site-more]");
-  submenu.hidden = !submenu.querySelector("[data-page]:not([hidden])");
-  if (submenu.hidden) submenu.open = false;
-
+  const reunir = planActual === "comercial" && tieneSeccion("blog") && !tieneSeccion("documentos");
+  const documentos = q("[data-documents]");
+  const seccion = q('[data-site-view="documentos"]');
+  const destino = reunir ? q('[data-site-view="blog"]') : seccion;
+  if (documentos.parentElement !== destino) destino.querySelector("[data-help-slot]").before(documentos);
+  if (reunir) seccion.removeAttribute("aria-labelledby");
+  else seccion.setAttribute("aria-labelledby", "pw-documentos-titulo");
+  q("[data-blog-docs]").hidden = !reunir;
+  q("[data-show-docs]").hidden = !reunir;
+  q("[data-blog-label]").textContent = reunir ? "Blog y documentos" : "Blog";
+  for (const enlace of all(".pw-site-nav [data-page]")) enlace.hidden = !tieneSeccion(enlace.dataset.page);
   q("[data-faq-in-contact]").hidden = tieneSeccion("preguntas");
+  organizarMenu(q(".pw-site"), menuCompacto.matches);
 }
 
-const menuCompacto = matchMedia("(max-width: 510px)");
-function organizarMenu() {
-  const nav = q(".pw-site-nav");
+const menuCompacto = matchMedia("(max-width: 640px)");
+function organizarMenu(sitio, compacto) {
+  const nav = sitio.querySelector(".pw-site-nav");
   const enlace = pagina => nav.querySelector('[data-page="' + pagina + '"]');
+  const submenu = nav.querySelector("[data-site-more]");
   const extra = nav.querySelector(".pw-more-menu");
-  if (menuCompacto.matches) extra.prepend(enlace("blog"), enlace("documentos"));
+  if (compacto && planActual === "inteligente") extra.prepend(enlace("blog"), enlace("documentos"));
   else enlace("contacto").before(enlace("blog"), enlace("documentos"));
-  if (planActual === "inteligente") enlace("recursos").before(enlace("nosotros"));
-  else enlace("contacto").after(enlace("nosotros"));
+  submenu.hidden = !extra.querySelector("[data-page]:not([hidden])");
+  submenu.open = false;
 }
-menuCompacto.addEventListener("change", () => {
-  organizarMenu();
-  aplicarSecciones();
+menuCompacto.addEventListener("change", () => organizarMenu(q(".pw-site"), menuCompacto.matches));
+
+q("[data-show-docs]").addEventListener("click", () => {
+  const titulo = q("#pw-documentos-titulo");
+  titulo.focus({preventScroll:true});
+  titulo.scrollIntoView({block:"start"});
+});
+
+const mas = q("[data-site-more]");
+root.addEventListener("click", evento => {
+  if (!mas.contains(evento.target)) mas.open = false;
+});
+mas.addEventListener("keydown", evento => {
+  if (evento.key === "Escape" && mas.open) {
+    mas.open = false;
+    mas.querySelector("summary").focus();
+  }
 });
 
 function fijarPlan(plan) {
@@ -218,12 +249,10 @@ function fijarPlan(plan) {
   q("[data-plan-price]").textContent = dinero(planesWeb[plan].precio);
   q("[data-plan-benefit]").textContent = ({
     esencial:"Prueba una consulta desde una ficha o compara tu diseño con otro plan.",
-    comercial:"Explora el catálogo y prueba una solicitud con varios artículos o servicios.",
+    comercial:"Explora las fichas y prueba una solicitud con varias opciones.",
     inteligente:"Prueba las respuestas preparadas y descubre cómo dar seguimiento a una consulta."
   })[plan];
-  organizarMenu();
   aplicarSecciones();
-  q("[data-site-more]").open = false;
   const avanzado = planActual !== "esencial";
   q("[data-catalog-request]").hidden = avanzado;
   q("#pw-catalog-editor").hidden = !avanzado;
@@ -241,7 +270,7 @@ const cierresDelBlog = {
 
 function actualizarBlog() {
   const [tituloProfesional, tituloInteligente, texto] = articulos[actividad] || articulos.otra;
-  const incluido = seccionDisponible(planActual, "blog");
+  const incluido = tieneSeccion("blog");
   const titulo = planActual === "inteligente" ? tituloInteligente : tituloProfesional;
   q("[data-blog-title]").textContent = incluido ? titulo : "";
   q("[data-blog-lead]").textContent = incluido ? texto : "";
@@ -300,6 +329,7 @@ q("[data-page-cover]").addEventListener("error",evento => {
   if (!clave || !valido(fotos,clave)) return;
   portadasNoDisponibles.add(clave);
   aplicarPortada();
+  presentarNegocio(seleccion());
   actualizarEnlace();
 });
 function aplicarIdentidad() {
@@ -320,7 +350,8 @@ function aplicarIdentidad() {
   llenar("[data-initials]",iniciales);
   llenar("[data-hero]",datos.titular);
   const termino = actividad === "limpieza" ? "Limpieza de oficinas" : datos.actividad;
-  q("[data-search-title]").textContent = termino + " en Santo Domingo | " + datos.nombre;
+  const zona = limpio(fields.cobertura.value) || "Santo Domingo";
+  q("[data-search-title]").textContent = termino + " en " + zona + " | " + datos.nombre;
   q("[data-search-text]").textContent = "Conoce " + datos.nombre + ". " + datos.titular + " Consulta por WhatsApp.";
   q("[data-search-domain]").textContent = q("[data-domain]").textContent;
   llenar("[data-sector-label]",datos.actividad);
@@ -328,16 +359,16 @@ function aplicarIdentidad() {
   llenar("[data-services-heading]",datos.sector.encabezado);
   llenar("[data-invite]",datos.sector.invitacion);
   llenar("[data-intake]",datos.sector.solicitud);
-  const {catalogo, consultas, propiedades} = datos.sector;
+  const {catalogo, propiedades, citas} = datos.sector;
   const tipo = propiedades ? "propiedades" : catalogo ? "catalogo" : "servicios";
-  const textos = consultas && planActual === "esencial" ? textosDeOferta.pedidos : textosDeOferta[tipo];
+  const textos = citas ? textosDeOferta.citas : textosDeOferta[tipo];
   q(".pw-site").dataset.tipoOferta = tipo;
-  llenar("[data-services-intro]",textos.introduccion);
+  llenar("[data-services-intro]", propiedades ? "Revisa las características de cada propiedad y consulta cuándo puedes visitarla." : textos.introduccion);
   llenar("[data-offer-name]",textos.nombre);
   q(".pw-quick-link").textContent = planActual === "inteligente" ? "Preguntas"
     : planActual === "comercial" ? (propiedades || !catalogo ? "Ver solicitud" : "Ver pedido") : "Consultar";
-  q(".pw-story-cta").textContent = planActual === "inteligente" ? "Ver preguntas frecuentes"
-    : planActual === "comercial" ? (propiedades ? "Consultar propiedades" : catalogo ? "Probar un pedido" : "Ver solicitud de ejemplo")
+  q(".pw-story-cta").textContent = planActual === "inteligente" ? "Probar preguntas y respuestas"
+    : planActual === "comercial" ? (propiedades ? "Consultar propiedades" : citas ? "Solicitar una cita" : catalogo ? "Probar un pedido" : "Ver solicitud de ejemplo")
     : datos.sector.cotizar;
   llenar("[data-offer-title]",textos.titulo || textos.nombre);
   llenar("[data-explore]",textos.enlace);
@@ -345,15 +376,16 @@ function aplicarIdentidad() {
   llenar("[data-limit]","Muestra · hasta " + limite + (propiedades ? " propiedades" : catalogo ? " productos" : " servicios"));
   llenar("[data-interest-prompt]",textos.pregunta);
   llenar("[data-interest-label]",textos.interes);
-  llenar("[data-request-title]","Pide una cotización");
-  const accion = datos.sector.citas ? "Solicitar información" : datos.sector.cotizar;
+  const accion = datos.sector.cotizar;
+  actualizarSecciones(root, datos, planActual, contactoDeMuestra().cobertura);
   llenar("[data-request-action]",accion);
-  llenar("[data-demo-action]","Probar solicitud de cotización");
   all("[data-quote='']").forEach(b => {b.textContent = accion;});
   const propios = datos.propios;
   const listado = new Intl.ListFormat("es").format(propios.map(item => item.nombre));
   const presentacion = propios.length
-    ? catalogo ? "te ofrecemos " + listado + ". Indícanos qué productos buscas y en qué cantidad."
+    ? propiedades ? "te ayudamos a comparar estas propiedades y a organizar tu visita."
+      : citas ? "te orientamos sobre los servicios disponibles y coordinamos tu cita."
+      : catalogo ? "te ofrecemos " + listado + ". Indícanos qué productos buscas y en qué cantidad."
       : "te ofrecemos " + listado + ". Escríbenos para conocer los detalles."
     : datos.sector.intro;
   llenar("[data-intro]","En " + datos.nombre + " " + presentacion);
@@ -364,7 +396,13 @@ function aplicarIdentidad() {
   return datos;
 }
 function fichasConCambios(datos) {
-  return fichasDeMuestra(actividad, datos).map(item => ({...item, ...ajustes.get(item.clave)}));
+  return fichasDeMuestra(actividad, datos).map(item => {
+    const ficha = {...item, ...ajustes.get(item.clave)};
+    if (datos.sector.propiedades) {
+      ficha.precio = ficha.precioFijo === null ? "" : dinero(ficha.precioFijo) + (ficha.periodo || "");
+    }
+    return ficha;
+  });
 }
 
 function aplicarCamposEditor(lista) {
@@ -388,7 +426,7 @@ function actualizarEditor(datos = seleccion(), forzar = false) {
 
 function presentarNegocio(datos) {
   const [presentacion, detalle] = perfilDeEmpresa(actividad, datos);
-  q("[data-about-intro]").textContent = presentacion;
+  llenar("[data-about-intro]", presentacion);
   q("[data-about-detail]").textContent = detalle;
   const foto = q("[data-about-photo]");
   const portada = q("[data-page-cover]");
@@ -442,18 +480,21 @@ function dibujarTrabajos(datos) {
 }
 
 function dibujarServicios(datos) {
-  fichasActuales = fichasConCambios(datos);
+  fichasActuales = fichasConCambios(datos).slice(0, planesWeb[planActual].fichas);
+  all("[data-chat-status]").forEach(aviso => {aviso.hidden = true;});
   solicitudes.cambiarNegocio();
   const fichas = catalogo.actualizar(datos, planActual, fichasActuales, catalogo.modalidad());
   const variasLineas = planActual !== "esencial" && datos.sector.catalogo && !datos.sector.consultas;
   const general = variasLineas ? "Pedido con varios productos" : "Consulta general";
   const interes = q("#pw-interest");
-  const anterior = interes.value;
+  const anterior = sectorAnterior === actividad ? interes.value : "";
+  sectorAnterior = actividad;
   const opcionesDeOferta = () => fichas.filter(item => !item.agotado).map(({nombre, clave}) => new Option(nombre, clave));
   interes.replaceChildren(new Option(general,""), ...opcionesDeOferta());
   if ([...interes.options].some(opcion => opcion.value === anterior)) interes.value = anterior;
   q("#pw-hero-interest").replaceChildren(...opcionesDeOferta(), new Option(general,""));
   dibujarTrabajos(datos);
+  actualizarEnlace();
 }
 
 function perfil() {
@@ -479,17 +520,18 @@ function actualizarEnlace() {
 
 function marcaActual() {
   const datos = seleccion();
-  const oferta = (datos.propios.length ? datos.propios : fichasActuales).slice(0, 3).map(item => item.nombre);
+  const oferta = fichasActuales.filter(item => !item.agotado).slice(0, 3).map(item => item.nombre);
   return {
     ...contactoDeMuestra(), nombre:datos.nombre, actividad:datos.actividad, colores:datos.colores,
-    introduccion:"En " + datos.nombre + " " + datos.sector.intro, oferta, esCatalogo:Boolean(datos.sector.catalogo),
+    introduccion:q("[data-intro]").textContent, oferta, esCatalogo:Boolean(datos.sector.catalogo),
+    tipo:tipoDeSolicitud(datos.sector),
     fichas:fichasActuales
   };
 }
 
 function resumenActual() {
   return {...marcaActual(), plan:planActual, modalidad:catalogo.modalidad(),
-    secciones:seccionesElegidas().map(boton => boton.textContent)};
+    secciones:seccionesElegidas().map(boton => boton.dataset.page === "blog" ? q("[data-blog-label]").textContent : boton.textContent)};
 }
 
 
@@ -541,7 +583,10 @@ function cargarPerfil(d) {
   }
   cargarContacto(d.contacto);
   if (Array.isArray(d.omitidas)) {
-    const delPlan = new Set(d.omitidas.filter(esSeccionOpcional));
+    // Los enlaces de la versión anterior de Comercial ocultaban el perfil por defecto.
+    const comercialAnterior = planActual === "comercial" && d.cuarta === "nosotros" &&
+      d.omitidas.length === 1 && d.omitidas[0] === "nosotros";
+    const delPlan = new Set(comercialAnterior ? omitidasPorDefecto(planActual) : d.omitidas.filter(esSeccionOpcional));
     omitidasPorPlan.set(planActual, delPlan);
     const opcionales = seccionesOpcionales.filter(tieneSeccion);
     opcionales.slice(planesWeb[planActual].secciones - 3).forEach(seccion => delPlan.add(seccion));
@@ -570,7 +615,10 @@ function mostrarVista(vista, enfocar) {
   q("[data-status]").textContent = vista === "formulario" ? "Formulario para personalizar tu página." : "Muestra de " + seleccion().nombre + " generada.";
 }
 function paginaDeMuestra(proxima, enfocar) {
+  if (proxima === "documentos" && !q("[data-blog-docs]").hidden) proxima = "blog";
   pagina = tieneSeccion(proxima) ? proxima : "inicio";
+  mas.open = false;
+  mostrarChat(false);
   colocarAyuda();
   all("[data-site-view]").forEach(el=>{el.hidden = el.dataset.siteView !== pagina;});
   all(".pw-site-nav [data-page]").forEach(b=>{
@@ -584,7 +632,7 @@ function paginaDeMuestra(proxima, enfocar) {
     menu.open = false;
     foco.focus({preventScroll:true});
     window.scrollTo({top:0, behavior:"instant"});
-    q("[data-status]").textContent = foco.textContent;
+    q("[data-status]").textContent = q("[data-site-view]:not([hidden]) :is(h1, h2)").textContent;
   }
 }
 function recordarVista(vista) {
@@ -623,8 +671,10 @@ extras.addEventListener("input", evento => {
   aplicarIdentidad();
   validar();
 });
-extras.addEventListener("change", () => {
-  if (extras.matches(":valid")) dibujarServicios(aplicarIdentidad());
+// Al perder el foco, WebKit puede cancelar el toque si se reconstruye su destino.
+// El evento input ya actualizó los textos. Solo las fichas cambian el catálogo.
+extras.addEventListener("change", evento => {
+  if (evento.target.closest("[data-own-items]") && extras.matches(":valid")) dibujarServicios(seleccion());
 });
 extras.addEventListener("submit", evento => {
   evento.preventDefault();
@@ -649,7 +699,7 @@ function publicarCambioDeMuestra() {
     propios[Number(clave.slice(7))].precio.value = editorPrecio.value;
   }
   dibujarServicios(aplicarIdentidad());
-  q("[data-editor-status]").textContent = "Cambio aplicado. Ya puedes verlo en el catálogo.";
+  q("[data-editor-status]").textContent = "Cambio aplicado. Ya puedes verlo en la ficha.";
   return true;
 }
 
@@ -678,7 +728,10 @@ root.addEventListener("click",e=>{
     abrirPrueba(root, {id:planActual, nombre:planesWeb[planActual].nombre}, actividad, seleccion(), fichasActuales, ficha);
   } else if (b.hasAttribute("data-chat-toggle")) {
     mostrarChat(chatDemo.hidden);
-    if (!chatDemo.hidden) q("#pw-chat-input").focus({preventScroll:true});
+    if (!chatDemo.hidden) {
+      q("#pw-chat-input").focus({preventScroll:true});
+      chatDemo.scrollIntoView({block:"center"});
+    }
   } else if (b.hasAttribute("data-chat-close")) {
     mostrarChat(false);
     q("[data-chat-toggle]").focus();
@@ -708,10 +761,20 @@ root.addEventListener("click",e=>{
     all("[data-chat-status]").forEach(aviso => {aviso.hidden = true;});
     paginaDeMuestra("contacto",true);
     recordarVista("muestra");
+  } else if (b.hasAttribute("data-ask-area")) {
+    q("#pw-interest").value = "";
+    if (!limpio(q("#pw-inquiry").value)) q("#pw-inquiry").value = "Quisiera confirmar si atienden en ";
+    paginaDeMuestra("contacto", true);
+    recordarVista("muestra");
+    q("#pw-inquiry").focus();
+    q("#pw-inquiry").scrollIntoView({block:"center"});
   } else if (b.dataset.page) {
     paginaDeMuestra(b.dataset.page,true);
     recordarVista("muestra");
   }
+});
+q("#pw-interest").addEventListener("change", () => {
+  q('[data-site-view="contacto"] [data-chat-status]').hidden = true;
 });
 root.addEventListener("keydown", evento => {
   if (evento.key === "Escape" && !chatDemo.hidden && evento.target.closest("[data-help]")) {
@@ -727,7 +790,13 @@ function aplicarEnlace(d) {
   cargarPerfil(d);
 }
 
-const leerPdf = conectarEnvio(root, perfilCompartido, resumenActual, catalogo.copiarSitio, d => {
+function copiarParaPdf() {
+  const copia = catalogo.copiarSitio();
+  organizarMenu(copia, false);
+  return copia;
+}
+
+const leerPdf = conectarEnvio(root, perfilCompartido, resumenActual, copiarParaPdf, d => {
   aplicarEnlace(d);
   dibujarServicios(aplicarIdentidad());
   paginaDeMuestra("inicio", false);

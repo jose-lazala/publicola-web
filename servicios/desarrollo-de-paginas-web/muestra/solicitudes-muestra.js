@@ -1,6 +1,6 @@
 import {normalizar} from "./buscador.js?v=20261204planes";
-import {dinero, fechaDeMuestra} from "./planes-web.js?v=20261205web";
-import {mensajeDePedido, renglonTexto} from "./catalogo-planes.js?v=20261210facil";
+import {dinero, fechaDeMuestra} from "./planes-web.js?v=20261211secciones";
+import {mensajeDePedido, renglonTexto} from "./catalogo-planes.js?v=20261211secciones";
 
 const vigenciaEnDias = 15;
 
@@ -11,7 +11,7 @@ function referencia(tipo) {
 async function descargarPdf(boton, tipo, marca, datos, avisar) {
   boton.disabled = true;
   try {
-    const {generarDocumento} = await import("./documentos-muestra.js?v=20261210facil");
+    const {generarDocumento} = await import("./documentos-muestra.js?v=20261211secciones");
     const pdf = await generarDocumento(tipo, marca, datos);
     const enlace = document.createElement("a");
     enlace.href = URL.createObjectURL(pdf);
@@ -64,16 +64,21 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
 
   function cambiarNegocio() {
     const marca = marcaActual();
-    const identidad = JSON.stringify([marca.nombre, marca.actividad]);
+    const identidad = JSON.stringify([marca.nombre, marca.actividad, marca.cobertura,
+      marca.fichas.map(({nombre, precioFijo, agotado}) => [nombre, precioFijo, agotado])]);
     if (identidad === empresaActual) return;
     empresaActual = identidad;
     detallesDelComprador.length = 0;
     recibo = null;
     confirmacion.hidden = true;
     historial.replaceChildren();
+    consulta.value = "";
+    contacto.value = "";
+    q("#pw-chat-input").value = "";
     limpiarResultado();
-    burbuja("Hola, soy el asistente de " + marca.nombre + ". Puedo ayudarte con " +
-      (marca.esCatalogo ? "los productos" : "los servicios") + ", los horarios y las cotizaciones.");
+    const tema = marca.tipo === "propiedad" ? "las propiedades y las visitas" : marca.tipo === "cita" ? "los servicios y las citas"
+      : (marca.esCatalogo ? "los productos" : "los servicios") + ", los horarios y las cotizaciones";
+    burbuja("Hola, soy el asistente de " + marca.nombre + ". Puedo ayudarte con " + tema + ".");
   }
 
   function resultado(texto, acciones = {}) {
@@ -86,6 +91,17 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
 
   function mostrarBorrador() {
     const pedido = catalogo.seleccion();
+    if (pedido.tipo === "propiedad" || pedido.tipo === "cita") {
+      borrador = null;
+      if (!pedido.renglones.length || !pedido.disponible) {
+        resultado(pedido.tipo === "propiedad" ? "Elige una propiedad disponible para solicitar una visita."
+          : "Elige un servicio disponible para solicitar una cita.", {catalogo:true});
+      } else {
+        resumenAsistente = mensajeDePedido(marcaActual().nombre, pedido, "cotizar");
+        resultado("Mensaje de muestra para WhatsApp\n\n" + resumenAsistente, {confirmar:true});
+      }
+      return;
+    }
     if (!pedido.renglones.length) {
       borrador = null;
       resultado("Añade productos o servicios y sus cantidades en el catálogo para preparar un borrador.", {catalogo:true});
@@ -111,10 +127,11 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
     const marca = marcaActual();
     const pedido = catalogo.seleccion();
     const notas = detallesDelComprador.length ? detallesDelComprador.map(s => "• " + s) : ["Quisiera hablar con alguien de tu equipo."];
-    const lineas = pedido.renglones.map(item => "• " + renglonTexto(item, pedido.preciosCompletos && pedido.disponible));
-    const total = lineas.length && pedido.preciosCompletos && pedido.disponible ? ["Total de muestra: " + dinero(pedido.total)] : [];
+    const conPrecios = pedido.tipo !== "propiedad" && pedido.tipo !== "cita" && pedido.preciosCompletos && pedido.disponible;
+    const lineas = pedido.renglones.map(item => "• " + renglonTexto(item, conPrecios));
+    const total = lineas.length && conPrecios ? ["Total de muestra: " + dinero(pedido.total)] : [];
     resumenAsistente = ["Hola, " + marca.nombre + ". El asistente preparó este resumen de mi consulta:", ...notas,
-      ...(lineas.length ? ["Artículos seleccionados:", ...lineas, ...total] : [])].join("\n");
+      ...(lineas.length ? ["Mi selección:", ...lineas, ...total] : [])].join("\n");
     resultado("Mensaje de muestra para WhatsApp\n\n" + resumenAsistente, {confirmar:true});
   }
 
@@ -129,6 +146,7 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
     if (/\b(humano|persona|vendedor|agente|whatsapp|alguien)\b/.test(pregunta)) return "persona";
     if (/\b(cotizar|cotizacion|borrador)\b/.test(pregunta) && catalogo.seleccion().renglones.length) return "cotizar";
 
+    if ((marca.tipo === "propiedad" || marca.tipo === "cita") && /\b(visita|visitar|cita|agendar)\b/.test(pregunta)) return "cotizar";
     limpiarResultado();
     const articulo = marca.fichas.find(ficha => pregunta.includes(normalizar(ficha.nombre))) ||
       marca.fichas.find(ficha => normalizar(ficha.nombre).split(" ").some(palabra => palabra.length >= 5 &&
@@ -138,16 +156,25 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
     } else if (/\b(cobertura|provincia|zona|municipio|llegan|entrega|entregan)\b/.test(pregunta)) {
       burbuja("Nuestra cobertura de muestra abarca " + marca.cobertura + ". Dime en qué sector necesitas atención para confirmarlo.");
     } else if (/\b(condiciones|pago|pagos|reserva|reservar|garantia)\b/.test(pregunta)) {
-      burbuja(marca.esCatalogo
+      burbuja(marca.tipo === "propiedad" ? "Indica la propiedad que te interesa. El equipo te explicará las condiciones de venta o alquiler."
+        : marca.esCatalogo
         ? "En esta muestra, los pedidos se confirman con la empresa por WhatsApp. Allí acordamos la entrega y el pago."
         : "En esta muestra, la empresa confirma el alcance, los horarios y el pago de cada servicio antes de agendarlo.");
     } else if (/\b(precio|precios|cuesta|costo|costos|vale|importe)\b/.test(pregunta)) {
+      if (marca.tipo === "propiedad" || marca.tipo === "cita") {
+        const fichas = articulo ? [articulo] : marca.fichas.slice(0, 3);
+        burbuja(fichas.map(item => item.nombre + " · " + (item.agotado ? "No disponible"
+          : item.precio || (item.precioFijo === null ? "Precio por consultar" : dinero(item.precioFijo)))).join("\n"));
+        return "";
+      }
       burbuja(articulo && !articulo.agotado && articulo.precioFijo !== null
         ? articulo.nombre + " cuesta " + dinero(articulo.precioFijo) + " por " + articulo.unidad + " en esta muestra."
         : "Puedes elegir tus artículos y cantidades en el catálogo. La empresa confirma el importe de los artículos sin precio fijo.");
     } else if (articulo) {
-      burbuja(articulo.nombre + ". " + articulo.descripcion + (articulo.agotado ? " Este artículo figura como agotado." : ""));
-    } else if (/\b(servicio|servicios|productos|catalogo|ofrecen|venden|consultar|oferta)\b/.test(pregunta)) {
+      burbuja(articulo.nombre + ". " + articulo.descripcion + (articulo.agotado ? " Esta opción no está disponible." : ""));
+    } else if (!marca.oferta.length) {
+      burbuja("No hay opciones disponibles en este momento. Puedes dejar una consulta desde Contacto.");
+    } else if (/\b(servicio|servicios|productos|propiedades|catalogo|ofrecen|venden|consultar|oferta)\b/.test(pregunta)) {
       burbuja("En " + marca.nombre + " puedes consultar " + marca.oferta.join(", ") + ". ¿Cuál te interesa?");
     } else {
       burbuja("Puedo orientarte sobre " + marca.oferta.join(", ") + ". Si tu consulta requiere más detalles, elige «Hablar con alguien» y prepararé el resumen.");
@@ -231,7 +258,7 @@ export function conectarSolicitudes(root, catalogo, marcaActual, irAContacto, ab
       accion(boton.dataset.chatAction, boton.textContent);
     } else if (boton.hasAttribute("data-chat-confirm")) {
       const resumen = resultadoActivo === "cotizar" && borrador
-        ? mensajeDePedido(marcaActual().nombre, borrador.pedido, "pedido") : resumenAsistente;
+        ? q("[data-chat-result-text]").textContent : resumenAsistente;
       confirmar(resumen);
     } else if (boton.hasAttribute("data-chat-catalog")) {
       abrirCatalogo();

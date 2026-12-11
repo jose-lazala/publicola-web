@@ -25,9 +25,9 @@
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
   <link rel="stylesheet" href="./muestra.css?v=20261211contacto">
-  <link rel="stylesheet" href="./planes-web.css?v=20261211contacto">
-  <link rel="stylesheet" href="./vista-rapida.css?v=20261210facil">
-  <script type="module" src="./muestra.js?v=20261211contacto"></script>
+  <link rel="stylesheet" href="./planes-web.css?v=20261211secciones">
+  <link rel="stylesheet" href="./vista-rapida.css?v=20261211secciones">
+  <script type="module" src="./muestra.js?v=20261211secciones"></script>
 </head>
 <body class="b-sitio pu-muestra">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -106,13 +106,13 @@
         <nav class="pw-site-nav" aria-label="Navegación de tu página">
   <button type="button" data-page="inicio" aria-current="page">Inicio</button>
   <button type="button" data-page="servicios" data-offer-name>Catálogo</button>
-  <button type="button" data-page="blog" hidden>Blog</button>
+  <button type="button" data-page="nosotros">Quiénes somos</button>
+  <button type="button" data-page="blog" hidden>Blog<span data-blog-docs hidden> y documentos</span></button>
   <button type="button" data-page="documentos" hidden>Documentos</button>
   <button type="button" data-page="contacto">Contacto</button>
   <details class="pw-more-nav" data-site-more hidden>
     <summary>Más <span aria-hidden="true">⌄</span></summary>
     <div class="pw-more-menu">
-      <button type="button" data-page="nosotros">Quiénes somos</button>
       <button type="button" data-page="recursos">Recursos</button>
       <button type="button" data-page="cobertura">Cobertura</button>
       <button type="button" data-page="preguntas">Preguntas frecuentes</button>
@@ -135,7 +135,7 @@
             </div>
           </div>
           <div class="pw-request" aria-labelledby="pw-request-title">
-              <h3 id="pw-request-title" data-request-title>Pide una cotización</h3>
+              <h3 id="pw-request-title" data-request-title>Haz una consulta</h3>
               <div class="pw-request-field"><label for="pw-hero-interest" data-interest-prompt>¿Qué productos buscas?</label><select id="pw-hero-interest"></select></div>
               <button type="button" class="pw-site-cta" data-quote-choice><span data-request-action>Cotizar mi pedido</span><span aria-hidden="true">→</span></button>
           </div>
@@ -187,7 +187,7 @@
             <div class="pw-order-message" data-order-message hidden>
               <h4>Mensaje de muestra para WhatsApp</h4>
               <pre data-order-copy role="status"></pre>
-              <button type="button" class="pw-hero-secondary" data-confirm-cart>Probar solicitud de cotización</button>
+              <button type="button" class="pw-hero-secondary" data-confirm-cart>Probar solicitud</button>
             </div>
           </section>
         </div>
@@ -196,7 +196,6 @@
         <button type="button" class="pw-site-cta" data-catalog-cta data-quote="">Solicitar una cotización</button>
       </section>
       <section data-site-view="contacto" class="pw-inside" aria-labelledby="pw-contact-title" hidden>
-        <div class="pw-help-slot" data-help-slot></div>
         <div class="pw-contact-layout"><div class="pw-contact-story">
           <p class="pw-activity" data-company>Tu empresa</p>
           <h2 class="pw-display" id="pw-contact-title">Contacto</h2>
@@ -213,7 +212,7 @@
           <p class="pw-chat-status" role="status" data-chat-status hidden></p>
         </div>
         <form class="pw-contact-form" id="pw-demo-contact" method="dialog">
-          <h3>Escríbenos por correo</h3>
+          <h3 data-contact-title>Envíanos tu consulta</h3>
           <p class="pw-contact-intro" data-intake></p>
           <label for="pw-interest" data-interest-label>Línea de productos</label>
           <select id="pw-interest"></select>
@@ -226,14 +225,7 @@
         </div>
         <div class="pw-qa" aria-label="Preguntas frecuentes" data-faq-in-contact>
           <h3>Preguntas frecuentes</h3>
-          <details>
-            <summary>¿Cómo solicito una cotización?</summary>
-            <p>Elige lo que te interesa en el catálogo o escríbenos desde Contacto. Puedes usar el formulario o WhatsApp.</p>
-          </details>
-          <details>
-            <summary>¿Qué datos debo incluir?</summary>
-            <p data-intake></p>
-          </details>
+          <div data-faq-list></div>
         </div>
         <div class="pw-confirmation" data-confirmation role="status" hidden>
           <h3>Solicitud recibida · Muestra</h3>
@@ -241,11 +233,15 @@
           <p>En tu web publicada, tu empresa recibiría el aviso por correo.</p>
           <button type="button" class="pw-site-cta" data-download-receipt>Descargar comprobante de solicitud</button>
         </div>
+        <div class="pw-help-slot" data-help-slot></div>
       </section>
       <section data-site-view="blog" class="pw-inside pw-blog" aria-labelledby="pw-blog-titulo" hidden>
         <article class="pw-nota">
           <header>
-            <p class="pw-activity">Artículo del día</p>
+            <div class="pw-blog-meta">
+              <p class="pw-activity" data-blog-label>Blog</p>
+              <button type="button" data-show-docs aria-controls="pw-documentos-titulo" hidden>Ver documentos <span aria-hidden="true">↓</span></button>
+            </div>
             <h2 class="pw-display" id="pw-blog-titulo" data-blog-title></h2>
             <p class="pw-byline">Por <span data-company></span></p>
           </header>
@@ -255,6 +251,7 @@
           <div class="pw-nota-copy">
             <p data-blog-lead></p>
             <p data-blog-close></p>
+            <button class="pw-hero-secondary" type="button" data-page="servicios"><span data-explore>Ver opciones</span> →</button>
           </div>
         </article>
         <div class="pw-help-slot" data-help-slot></div>
@@ -263,12 +260,12 @@
         <h2 class="pw-display" id="pw-recursos-titulo">Recursos</h2>
         <div class="pw-extra-grid">
           <article class="pw-resource">
-            <h3>Guía para preparar tu solicitud</h3>
+            <h3 data-guide-title>Cómo preparar tu solicitud</h3>
             <p data-intake></p>
             <button type="button" class="pw-site-cta" data-quote="">Solicitar una cotización</button>
           </article>
           <article class="pw-resource">
-            <h3>Encuentra lo que necesitas</h3>
+            <h3 data-resource-title>Encuentra lo que necesitas</h3>
             <p data-services-intro></p>
             <button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver los servicios</span> →</button>
           </article>
@@ -292,44 +289,41 @@
         <div class="pw-extra-grid" data-projects hidden></div>
         <div class="pw-help-slot" data-help-slot></div>
       </section>
-      <section data-site-view="documentos" class="pw-inside" aria-labelledby="pw-documentos-titulo" hidden>
-        <h2 id="pw-documentos-titulo" class="pw-display">Documentos</h2>
-        <div class="pw-extra-grid">
-          <article class="pw-resource">
-            <h3>Perfil de la empresa</h3>
-            <p data-intro></p>
-            <button class="pw-hero-secondary" type="button" data-download-presentation>Descargar presentación de mi empresa</button>
-          </article>
-          <article class="pw-resource">
-            <h3>Información para cotizar</h3>
-            <details><summary>Ver guía de ejemplo</summary><p data-intake></p></details>
-          </article>
+      <section data-site-view="documentos" class="pw-inside" hidden>
+        <div data-documents>
+          <h2 id="pw-documentos-titulo" tabindex="-1" class="pw-display">Documentos</h2>
+          <div class="pw-extra-grid">
+            <article class="pw-resource">
+              <h3>Perfil de la empresa</h3>
+              <p data-about-intro></p>
+              <button class="pw-hero-secondary" type="button" data-download-presentation>Descargar presentación de mi empresa</button>
+            </article>
+            <article class="pw-resource">
+              <h3 data-guide-title>Cómo preparar tu solicitud</h3>
+              <p data-intake></p>
+              <details><summary>Ver los pasos</summary><p data-guide-steps></p></details>
+            </article>
+          </div>
         </div>
         <div class="pw-help-slot" data-help-slot></div>
       </section>
       <section data-site-view="cobertura" class="pw-inside" aria-labelledby="pw-cobertura-titulo" hidden>
         <h2 id="pw-cobertura-titulo" class="pw-display">Cobertura</h2>
         <p class="pw-hero-copy" data-coverage></p>
-        <button type="button" class="pw-site-cta" data-page="contacto">Consultar cobertura</button>
+        <p class="pw-hero-copy" data-coverage-help></p>
+        <button type="button" class="pw-site-cta" data-page="contacto" data-ask-area>Consultar mi zona</button>
         <div class="pw-help-slot" data-help-slot></div>
       </section>
       <section data-site-view="preguntas" class="pw-inside" aria-labelledby="pw-preguntas-titulo" hidden>
         <h2 id="pw-preguntas-titulo" class="pw-display">Preguntas frecuentes</h2>
-        <div class="pw-qa"><details>
-        <summary>¿Cómo solicito una cotización?</summary>
-        <p>Elige lo que te interesa en el catálogo o escríbenos desde Contacto. Puedes usar el formulario o WhatsApp.</p>
-      </details>
-      <details>
-        <summary>¿Qué datos debo incluir?</summary>
-        <p data-intake></p>
-      </details></div>
+        <div class="pw-qa" data-faq-list></div>
         <div class="pw-help-slot" data-help-slot></div>
       </section>
       <section data-site-view="novedades" class="pw-inside" aria-labelledby="pw-novedades-titulo" hidden>
         <h2 id="pw-novedades-titulo" class="pw-display">Novedades</h2>
         <article class="pw-resource pw-novedad">
-          <h3>Prepara tu cotización en un solo mensaje</h3>
-          <p>Explora las fichas y reúne lo que te interesa. Puedes indicar cantidades antes de abrir el mensaje de WhatsApp.</p>
+          <h3 data-news-title></h3>
+          <p data-news-body></p>
           <button type="button" class="pw-hero-secondary" data-page="servicios"><span data-explore>Ver opciones</span> →</button>
         </article>
         <div class="pw-help-slot" data-help-slot></div>
@@ -385,20 +379,20 @@
         <details class="pw-tune">
           <summary>Ajustar detalles del ejemplo</summary>
           <details class="pw-optional" id="pw-own-services">
-          <summary>Añadir hasta tres artículos propios <span>(opcional)</span></summary>
-          <p class="pw-ayuda">Escribe un nombre y una unidad para cada producto o servicio. Añade un precio para probar pedidos. Puedes usar los ejemplos de tu actividad.</p>
+          <summary><b data-own-label>Añadir hasta tres artículos propios</b> <span>(opcional)</span></summary>
+          <p class="pw-ayuda" data-own-help>Escribe un nombre y una unidad para cada producto o servicio. Añade un precio para probar pedidos. Puedes usar los ejemplos de tu actividad.</p>
           <div class="pw-own-items" data-own-items></div>
         </details>
         <details class="pw-optional" id="pw-catalog-editor" hidden>
           <summary>Editar precios y disponibilidad de muestra</summary>
           <p class="pw-ayuda">En tu web, el dueño y sus autorizados publicarán estos cambios desde la hoja privada del negocio.</p>
           <div class="pw-field">
-            <label for="pw-edit-item">Artículo a editar</label>
+            <label for="pw-edit-item" data-edit-label>Artículo a editar</label>
             <select id="pw-edit-item"></select>
           </div>
           <div class="pw-edit-item-fields">
-            <label class="pw-field">Precio de muestra (RD$)<input id="pw-edit-price" type="number" inputmode="decimal" min="0" max="999999.99" step="0.01" aria-describedby="pw-edit-help"></label>
-            <label class="pw-stock-label"><input id="pw-edit-stock" type="checkbox"> Marcar como agotado</label>
+            <label class="pw-field">Precio de muestra (RD$)<input id="pw-edit-price" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" aria-describedby="pw-edit-help"></label>
+            <label class="pw-stock-label"><input id="pw-edit-stock" type="checkbox"> <span data-stock-label>Marcar como agotado</span></label>
           </div>
           <p class="pw-ayuda" id="pw-edit-help">Deja el precio vacío para que el cliente consulte el importe.</p>
           <button type="button" class="pw-button pw-action-outline" data-update-item>Aplicar al catálogo</button>

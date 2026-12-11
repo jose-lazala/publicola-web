@@ -93,7 +93,7 @@ export const fichasDeCatalogo = {
       nombre: "Casa con jardín",
       ubicacion: "Santo Domingo Este",
       caracteristicas: "3 habitaciones · 2 baños · 145 m²",
-      precio: "RD$ 8,900,000",
+      precioFijo: 890000000,
       descripcion: "Vivienda de un nivel con sala y comedor integrados, jardín lateral y marquesina techada.",
       fotos: [
         ["casa-jardin-fachada.jpg", "Fachada de la casa de un nivel, con jardín y marquesina."],
@@ -104,7 +104,7 @@ export const fichasDeCatalogo = {
       nombre: "Casa de dos niveles con terraza",
       ubicacion: "Santiago de los Caballeros",
       caracteristicas: "3 habitaciones · 2½ baños · 168 m²",
-      precio: "RD$ 46,000 al mes",
+      precioFijo: 4600000, periodo: " al mes",
       descripcion: "Casa de dos niveles con cocina abierta y terraza techada en la planta alta.",
       fotos: [
         ["casa-terraza-fachada.jpg", "Fachada blanca de dos niveles con detalles de piedra y madera."],

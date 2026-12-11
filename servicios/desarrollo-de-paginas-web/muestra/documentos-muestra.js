@@ -1,6 +1,6 @@
 import {PDFDocument, StandardFonts, rgb} from "./vendor/pdf-lib-1.17.1.esm.min.js";
-import {dinero, fechaDeMuestra} from "./planes-web.js?v=20261205web";
-import {resumenDelDiseno} from "./envio-muestra.js?v=20261210facil";
+import {dinero, fechaDeMuestra} from "./planes-web.js?v=20261211secciones";
+import {resumenDelDiseno} from "./envio-muestra.js?v=20261211secciones";
 
 const ancho = 612;
 const alto = 792;
@@ -191,9 +191,11 @@ export async function generarDocumento(tipo, marca, datos) {
   if (tipo === "presentacion") {
     await documento.bloque("Actividad", marca.actividad);
     await documento.parrafo(marca.introduccion);
-    await documento.bloque("Principales productos o servicios", marca.oferta.join("\n"));
+    await documento.bloque(marca.tipo === "propiedad" ? "Propiedades" : marca.esCatalogo ? "Productos" : "Servicios",
+      marca.oferta.join("\n") || "Consulta la disponibilidad con el equipo.");
     await documento.bloque("Zona de cobertura", marca.cobertura);
-    await documento.bloque("Contacto", [marca.direccion, marca.telefono, marca.correo].filter(Boolean).join("\n"));
+    await documento.bloque("Contacto", [["Dirección", marca.direccion], ["Teléfono", marca.telefono], ["Correo", marca.correo]]
+      .filter(([, valor]) => valor).map(([campo, valor]) => campo + " · " + valor).join("\n"));
   } else {
     await documento.bloque("Referencia y fecha", datos.referencia + " · " + fechaDeMuestra(datos.fecha));
     if (tipo === "comprobante") {

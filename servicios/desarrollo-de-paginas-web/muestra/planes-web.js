@@ -40,5 +40,10 @@ export function esSeccionOpcional(seccion) {
 }
 
 export function omitidasPorDefecto(plan) {
-  return plan === "comercial" ? ["nosotros"] : [];
+  // En Comercial los documentos se ofrecen al pie del blog, dentro de la misma sección.
+  return plan === "comercial" ? ["documentos"] : [];
+}
+
+export function tipoDeSolicitud(sector) {
+  return sector.propiedades ? "propiedad" : sector.citas ? "cita" : sector.catalogo ? "producto" : "servicio";
 }

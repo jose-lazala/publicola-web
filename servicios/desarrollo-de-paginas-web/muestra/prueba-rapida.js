@@ -16,7 +16,8 @@ function boton(texto, activar, etiqueta) {
 
 function consulta(panel, datos, item) {
   const texto = item ? "Me interesa «" + item.nombre + "»." : "Me gustaría recibir información.";
-  const pregunta = item?.ubicacion ? "¿Podemos coordinar una visita?" : "¿Me indican el precio y la disponibilidad?";
+  const pregunta = datos.sector.propiedades ? "¿Podemos coordinar una visita?"
+    : datos.sector.citas ? "¿Tienen citas disponibles esta semana?" : "¿Me indican el precio y la disponibilidad?";
   panel.append(elemento("p", "Hola, " + datos.nombre + ". " + texto + " " + pregunta, "pw-example-note"),
     elemento("p", "Es una consulta de ejemplo. Para hablar con Publicola, vuelve al diseño y toca «Enviar diseño por WhatsApp».", "pw-example-small"));
 }
@@ -62,8 +63,8 @@ function pedido(panel, datos, items) {
     });
     const nombres = items.map((item, i) => cantidad[i] ? "• " + (unidades ? cantidad[i] + " × " : "") + item.nombre : "").filter(Boolean);
     const casas = datos.sector.propiedades;
-    mensaje.textContent = ["Hola, " + datos.nombre + ". " + (casas ? "Me interesa conocer" : "Quisiera cotizar"),
-      ...nombres, casas ? "¿Podemos coordinar una visita?" : "¿Me confirman el precio y la disponibilidad?"].join("\n");
+    mensaje.textContent = ["Hola, " + datos.nombre + ". " + (casas ? "Me gustaría visitar estas propiedades:" : datos.sector.citas ? "Me interesa solicitar una cita para:" : "Quisiera cotizar"),
+      ...nombres, casas ? "¿Podemos coordinar una visita?" : datos.sector.citas ? "¿Qué horarios tienen disponibles?" : "¿Me confirman el precio y la disponibilidad?"].join("\n");
   }
   actualizar();
   panel.append(lista, mensaje, elemento("p", "Es una prueba. No se envía la solicitud.", "pw-example-small"));
@@ -74,8 +75,8 @@ function preguntasDeEjemplo(actividad, datos, items) {
     if (actividad === "inmobiliaria" && items.length === 2) {
       const [casa, alquiler] = items;
       return [
-        ["¿Tienen casas de 3 habitaciones?", casa.nombre + " en " + casa.ubicacion + ". " + casa.caracteristicas + ". Precio de venta de " + casa.precio + ".", "Coordinar una visita a la casa con jardín."],
-        ["¿Qué tienen en alquiler?", alquiler.nombre + " en " + alquiler.ubicacion + " por " + alquiler.precio + ".", "Confirmar el interés y el horario de visita."],
+        ["¿Tienen casas de 3 habitaciones?", casa.nombre + " en " + casa.ubicacion + ". " + casa.caracteristicas + ". " + (casa.precio ? "Precio de venta de " + casa.precio + "." : "Consulta el precio de venta."), "Coordinar una visita a la casa con jardín."],
+        ["¿Qué tienen en alquiler?", alquiler.nombre + " en " + alquiler.ubicacion + (alquiler.precio ? " por " + alquiler.precio + "." : ". Consulta el precio del alquiler."), "Confirmar el interés y el horario de visita."],
         ["¿Cómo organizo una visita?", "Indica la propiedad y el horario que prefieres. El equipo te confirmará la cita.", "Confirmar la disponibilidad para la visita."]
       ];
     }
@@ -95,8 +96,10 @@ function preguntasDeEjemplo(actividad, datos, items) {
       ["¿Organizan excursiones?", "Sí. Indica la zona, la fecha y cuántas personas van.", "Confirmar el grupo y la fecha."]
     ];
   }
-  const preguntas = datos.servicios.slice(0, 3).map(([titulo, descripcion]) =>
+  const opciones = datos.sector.propiedades || datos.propios.length ? items.map(item => [item.nombre, item.descripcion]) : datos.servicios;
+  const preguntas = opciones.slice(0, 3).map(([titulo, descripcion]) =>
     [titulo, descripcion, "Confirmar los detalles de la solicitud sobre " + titulo.toLocaleLowerCase("es") + "."]);
+  if (!preguntas.length) preguntas.push(["¿Hay disponibilidad?", "Consulta con el equipo cuándo habrá nuevas opciones.", "Comprobar la disponibilidad."]);
   if (preguntas.length < 3) preguntas.push(["¿Cómo solicito información?", datos.sector.solicitud, "Confirmar qué necesita el cliente."]);
   if (preguntas.length < 3) preguntas.push(["¿Cómo me contactan?", "Puedes dejar tu consulta desde la página de contacto.", "Revisar la consulta y responder al cliente."]);
   return preguntas;
@@ -125,12 +128,12 @@ export function abrirPrueba(root, plan, actividad, datos, fichas, ficha) {
   const panel = dialogo.querySelector("[data-quick-content]");
   const items = fichas.filter(item => !item.agotado).slice(0, 2);
   const comercial = plan.id === "comercial";
-  const titulo = comercial ? (datos.sector.propiedades ? "Una consulta de propiedades" : "Una solicitud completa")
+  const titulo = comercial ? (datos.sector.propiedades ? "Una consulta de propiedades" : datos.sector.citas ? "Una solicitud de cita" : "Una solicitud completa")
     : plan.id === "inteligente" ? "Preguntas frecuentes" : "Así te escribiría tu cliente";
   const encabezado = elemento("h2", titulo);
   encabezado.id = "pw-demo-title";
   panel.replaceChildren(elemento("span", "Ejemplo · " + plan.nombre, "pw-example-label"), encabezado);
-  if (plan.id === "inteligente") preguntas(panel, actividad, datos, items);
+  if (plan.id === "inteligente") preguntas(panel, actividad, datos, fichas.filter(item => !item.agotado).slice(0,3));
   else if (plan.id === "comercial" && items.length) pedido(panel, datos, items);
   else consulta(panel, datos, ficha || items[0]);
   dialogo.showModal();
