@@ -208,7 +208,7 @@
 }
 
 #muestra-web-publicola .pw-extra-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-#muestra-web-publicola .pw-resource, #muestra-web-publicola .pw-nosotros-ficha {
+#muestra-web-publicola .pw-resource {
   min-width:0;
   padding:clamp(15px,2.8cqw,27px);
   background:white;
@@ -216,16 +216,37 @@
   border-radius:7px;
   overflow-wrap:anywhere;
 }
-#muestra-web-publicola .pw-resource h3, #muestra-web-publicola .pw-nosotros-ficha h3 {
+#muestra-web-publicola .pw-resource h3 {
   font-size:1.18em; font-weight:690; line-height:1.2; letter-spacing:-.025em;
 }
 #muestra-web-publicola .pw-resource p { margin:.5em 0 .92em; }
 #muestra-web-publicola .pw-resource button { min-height:44px; margin:0; }
-#muestra-web-publicola .pw-nosotros .pw-extra-grid { align-items:center; gap:clamp(14px,4cqw,42px); }
-#muestra-web-publicola .pw-nosotros .pw-display { margin:.23em 0 .35em; }
-#muestra-web-publicola .pw-nosotros-ficha .pw-monogram { margin-bottom:9px; }
-#muestra-web-publicola .pw-nosotros-ficha ul { margin-top:8px; padding-inline-start:18px; }
-#muestra-web-publicola .pw-nosotros-ficha li { margin-block:3px; }
+#muestra-web-publicola .pw-about-layout { max-width:1180px; margin-inline:auto; }
+#muestra-web-publicola .pw-nosotros .pw-display { margin:.18em 0 0; }
+#muestra-web-publicola .pw-about-photo {
+  display:block; width:100%; aspect-ratio:2.45; margin-top:16px;
+  object-fit:cover; object-position:center 53%; border-radius:10px;
+}
+#muestra-web-publicola .pw-about-story { margin-top:16px; max-width:60ch; overflow-wrap:anywhere; }
+#muestra-web-publicola .pw-about-story p + p { margin-top:.65em; }
+#muestra-web-publicola .pw-about-contact {
+  margin-top:18px; gap:.7em; padding-inline:16px; background:var(--pw-brand);
+  color:var(--pw-onbrand); border-radius:6px;
+}
+@container (max-width:360px) {
+  #muestra-web-publicola .pw-about-story { font-size:.93em; line-height:1.4; margin-top:12px; }
+  #muestra-web-publicola .pw-about-contact { margin-top:12px; }
+  #muestra-web-publicola .pw-about-photo { margin-top:12px; aspect-ratio:2.8; }
+}
+@container (min-width:760px) {
+  #muestra-web-publicola .pw-about-layout:has(.pw-about-photo:not([hidden])) {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.95fr);
+    grid-template-rows:auto auto; column-gap:clamp(26px,5cqw,64px);
+  }
+  #muestra-web-publicola .pw-about-layout header { align-self:end; }
+  #muestra-web-publicola .pw-about-photo { grid-area:1/2/3/3; align-self:center; aspect-ratio:1.52; margin:0; }
+  #muestra-web-publicola .pw-about-story { align-self:start; }
+}
 @container (max-width:570px) { #muestra-web-publicola .pw-extra-grid { grid-template-columns:1fr; } }
 
 #muestra-web-publicola .pw-site-head { position:relative; z-index:5; }
@@ -334,8 +355,7 @@
   border:1px solid var(--pw-line); background:var(--pw-wash); border-radius:8px; padding:16px; margin-block-start:18px;
 }
 #muestra-web-publicola .pw-confirmation p { margin:.5em 0; }
-#muestra-web-publicola .pw-contact-mail { overflow-wrap:anywhere; }
-#muestra-web-publicola [data-projects], #muestra-web-publicola [data-about-story] { margin-block-start:14px; }
+#muestra-web-publicola [data-projects] { margin-block-start:14px; }
 #muestra-web-publicola .pw-modal-form { display:grid; gap:8px; margin-top:14px; }
 #muestra-web-publicola .pw-modal-form button { justify-self:start; }
 #muestra-web-publicola .pw-design-summary { display:grid; grid-template-columns:auto minmax(0, 1fr); gap:6px 12px; margin:.5rem 0 1rem; }

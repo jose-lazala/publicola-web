@@ -1,3 +1,4 @@
+import {perfilDeEmpresa} from "./quienes-somos.js?v=20261211contacto";
 import {abrirPrueba} from "./prueba-rapida.js?v=20261210facil";
 import {recorrido} from "./recorrido.js?v=20261210facil";
 import {paletas, sectores, fotos, consultasDeCompra, textosDeOferta} from "./catalogo.js?v=20261204catalogos";
@@ -150,11 +151,11 @@ function contactoDeMuestra() {
 function mostrarContacto() {
   const datos = contactoDeMuestra();
   q("[data-example-contact]").hidden = !datos.deEjemplo;
-  q('[data-contacto="direccion"]').hidden = !datos.direccion;
-  q('[data-contacto="telefono"]').hidden = !datos.telefono;
-  q("[data-address-value]").textContent = datos.direccion;
-  q("[data-phone-value]").textContent = datos.telefono;
-  q("[data-email-value]").textContent = datos.correo;
+  for (const fila of all("[data-contacto]")) {
+    const valor = datos[fila.dataset.contacto];
+    fila.hidden = !valor;
+    fila.querySelector("dd").textContent = valor;
+  }
   q("[data-coverage]").textContent = "Atendemos en " + datos.cobertura + ".";
 }
 
@@ -356,6 +357,7 @@ function aplicarIdentidad() {
       : "te ofrecemos " + listado + ". Escríbenos para conocer los detalles."
     : datos.sector.intro;
   llenar("[data-intro]","En " + datos.nombre + " " + presentacion);
+  presentarNegocio(datos);
   q("#pw-colors").hidden = fields.paleta.value !== "propia";
   actualizarEditor(datos);
   actualizarEnlace();
@@ -383,6 +385,29 @@ function actualizarEditor(datos = seleccion(), forzar = false) {
   if (lista.some(item => item.clave === clave)) editor.value = clave;
   aplicarCamposEditor(lista);
 }
+
+function presentarNegocio(datos) {
+  const [presentacion, detalle] = perfilDeEmpresa(actividad, datos);
+  q("[data-about-intro]").textContent = presentacion;
+  q("[data-about-detail]").textContent = detalle;
+  const foto = q("[data-about-photo]");
+  const portada = q("[data-page-cover]");
+  const mostrarFoto = tieneSeccion("nosotros") && cuarta === "nosotros" && !portada.hidden;
+  foto.hidden = !mostrarFoto;
+  if (!mostrarFoto) {
+    foto.removeAttribute("src");
+    return;
+  }
+  const interior = datos.sector.propiedades;
+  foto.alt = interior ? "Sala y comedor de una casa con acceso al jardín." : portada.alt;
+  const src = interior ? "./imagenes/casa-jardin-interior.jpg" : portada.getAttribute("src");
+  if (foto.getAttribute("src") !== src) foto.src = src;
+}
+
+q("[data-about-photo]").addEventListener("error", evento => {
+  evento.target.hidden = true;
+  evento.target.removeAttribute("src");
+});
 
 function dibujarTrabajos(datos) {
   const proyectos = {
@@ -428,11 +453,6 @@ function dibujarServicios(datos) {
   interes.replaceChildren(new Option(general,""), ...opcionesDeOferta());
   if ([...interes.options].some(opcion => opcion.value === anterior)) interes.value = anterior;
   q("#pw-hero-interest").replaceChildren(...opcionesDeOferta(), new Option(general,""));
-  q("[data-about-services]").replaceChildren(...datos.servicios.map(([nombre]) => {
-    const servicio = document.createElement("li");
-    servicio.textContent = nombre;
-    return servicio;
-  }));
   dibujarTrabajos(datos);
 }
 

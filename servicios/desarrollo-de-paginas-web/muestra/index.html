@@ -24,10 +24,10 @@
   <link rel="apple-touch-icon" href="/marca/icono-180-v3.png">
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../../../sitio-b.css?v=20261115a">
-  <link rel="stylesheet" href="./muestra.css?v=20261210facil">
-  <link rel="stylesheet" href="./planes-web.css?v=20261210facil">
+  <link rel="stylesheet" href="./muestra.css?v=20261211contacto">
+  <link rel="stylesheet" href="./planes-web.css?v=20261211contacto">
   <link rel="stylesheet" href="./vista-rapida.css?v=20261210facil">
-  <script type="module" src="./muestra.js?v=20261210facil"></script>
+  <script type="module" src="./muestra.js?v=20261211contacto"></script>
 </head>
 <body class="b-sitio pu-muestra">
 <a class="b-salto" href="#contenido">Saltar al contenido</a>
@@ -202,11 +202,13 @@
           <h2 class="pw-display" id="pw-contact-title">Contacto</h2>
           <p class="pw-contact-example" data-example-contact>Datos de ejemplo</p>
           <address class="pw-business-address">
-            <dl><div class="pw-contact-row" data-contacto="direccion"><dt>Dirección</dt><dd data-address-value></dd></div>
-            <div class="pw-contact-row" data-contacto="telefono"><dt>Teléfono</dt><dd data-phone-value></dd></div></dl>
+            <dl>
+              <div class="pw-contact-row" data-contacto="direccion"><dt>Dirección</dt><dd data-address-value></dd></div>
+              <div class="pw-contact-row" data-contacto="telefono"><dt>Teléfono</dt><dd data-phone-value></dd></div>
+              <div class="pw-contact-row" data-contacto="correo"><dt>Correo</dt><dd data-email-value></dd></div>
+            </dl>
           </address>
-          <p class="pw-contact-mail" data-email-value></p>
-          <div class="pw-contact-chat"><button class="pw-site-cta" type="button" data-sample-chat>Ver mensaje de muestra para WhatsApp</button></div>
+          <div class="pw-contact-chat"><button class="pw-site-cta" type="button" data-sample-chat>Probar mensaje de WhatsApp</button></div>
           <div class="pw-contact-chat"><button class="pw-hero-secondary" type="button" data-business-card hidden>Tarjeta digital y QR de muestra</button></div>
           <p class="pw-chat-status" role="status" data-chat-status hidden></p>
         </div>
@@ -275,17 +277,16 @@
       </section>
 
       <section data-site-view="nosotros" class="pw-inside pw-nosotros" aria-labelledby="pw-nosotros-titulo" hidden>
-        <h2 class="pw-display" id="pw-nosotros-titulo">Quiénes somos</h2>
-        <div class="pw-extra-grid" data-about-story>
-          <div>
+        <div class="pw-about-layout">
+          <header>
             <p class="pw-activity" data-sector-label></p>
-            <p class="pw-hero-copy" data-intro></p>
-            <button type="button" class="pw-hero-secondary" data-page="contacto">Habla con nosotros →</button>
-          </div>
-          <div class="pw-nosotros-ficha">
-            <span class="pw-monogram" data-initials aria-hidden="true"></span>
-            <h3 data-company></h3>
-            <ul data-about-services aria-label="Lo que ofrecemos"></ul>
+            <h2 class="pw-display" id="pw-nosotros-titulo">Quiénes somos</h2>
+          </header>
+          <img class="pw-about-photo" data-about-photo alt="" hidden>
+          <div class="pw-about-story" data-about-story>
+            <p data-about-intro></p>
+            <p data-about-detail></p>
+            <button type="button" class="pw-site-cta pw-about-contact" data-page="contacto">Ver datos de contacto <span aria-hidden="true">→</span></button>
           </div>
         </div>
         <div class="pw-extra-grid" data-projects hidden></div>

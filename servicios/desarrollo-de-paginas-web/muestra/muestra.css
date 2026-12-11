@@ -152,12 +152,11 @@
 #muestra-web-publicola .pw-optional + .pw-optional {margin-top:-1.15em;border-top:0;}
 #muestra-web-publicola .pw-contact-example {margin:0 0 .55em;font-size:.85em;color:var(--pw-muted);}
 #muestra-web-publicola .pw-business-address {font-style:normal;}
-#muestra-web-publicola .pw-business-address dl {margin:0;}
+#muestra-web-publicola .pw-business-address dl {margin:0;border-bottom:1px solid var(--pw-line);}
 #muestra-web-publicola .pw-contact-row {display:grid;grid-template-columns:minmax(76px,.35fr) minmax(0,1fr);gap:.4em 1em;padding:.78em 0;border-top:1px solid var(--pw-line);align-items:baseline;}
-#muestra-web-publicola .pw-contact-row:last-child {border-bottom:1px solid var(--pw-line);}
 #muestra-web-publicola .pw-contact-row dt {font-weight:660;line-height:1.35;}
-#muestra-web-publicola .pw-contact-row dd {margin:0;line-height:1.5;overflow-wrap:anywhere;}
-#muestra-web-publicola .pw-contact-row a {color:var(--pw-ink);text-decoration:underline;}
+#muestra-web-publicola .pw-contact-row dd {min-width:0;margin:0;line-height:1.5;overflow-wrap:anywhere;}
+#muestra-web-publicola .pw-contact-row a {color:var(--pw-ink);text-decoration:underline;white-space:normal;overflow-wrap:anywhere;}
 #muestra-web-publicola .pw-contact-chat {margin-top:1.1em;}
 #muestra-web-publicola .pw-contact-chat .pw-site-cta {text-decoration:none;}
 #muestra-web-publicola .pw-chat-status {margin-top:.65em;color:var(--pw-muted);font-size:.88em;}
