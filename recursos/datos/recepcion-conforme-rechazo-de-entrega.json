@@ -1,0 +1,41 @@
+{
+ "slug": "recepcion-conforme-rechazo-de-entrega",
+ "id_externo": "publicola:recepcion-conforme-rechazo-de-entrega",
+ "categoria_slug": "guias-para-proveedores",
+ "titulo": "Recepción conforme: qué pasa si rechazan tu entrega",
+ "titulo_seo": "Recepción conforme: qué pasa si rechazan tu entrega",
+ "meta_descripcion": "Si te rechazan una entrega, pide el informe escrito que identifique renglón, cantidad, defecto y plazo para corregir.",
+ "extracto": "Si te rechazan una entrega, pide el informe escrito que identifique renglón, cantidad, defecto y plazo para corregir. Una firma de recepción física por el almacén puede ser solo provisional. Para una…",
+ "palabra_clave": "recepción conforme rechazo entrega",
+ "alt_imagen": "Recepción conforme: qué pasa si rechazan tu entrega",
+ "contenido_html": "<p>Si te rechazan una entrega, pide el informe escrito que identifique renglón, cantidad, defecto y plazo para corregir. Una firma de recepción física por el almacén puede ser solo provisional.</p>\n<p>Para una entrega de veinte impresoras con dos observadas, deja constancia de los números de serie, las unidades aceptadas, las pendientes y la fecha de reposición. Solicita constancia al entregar los reemplazos.</p>\n\n<h2 id=\"primero-una-recepcion-provisional\">Primero, una recepción provisional</h2>\n<p>La firma en el conduce no es todavía la conformidad. El artículo 183 del <a href=\"https://transparencia.dgjp.gob.do/wp-content/uploads/2026/04/Decreto-No.52-26-Reglamento-Aplicacion-Ley-No.47-25-de-Contrataciones-Publicas.pdf\" rel=\"noopener\">Reglamento de aplicación, aprobado por el Decreto 52-26</a>, lo aclara:</p>\n<blockquote><p>«Los responsables deben recibir los bienes, servicios y obras con carácter provisional. Los recibos firmados están sujetos a la conformidad de la recepción, una vez verificado que la prestación cumple con las condiciones establecidas.»</p></blockquote>\n<p>Después de esa revisión llega la recepción conforme, que normalmente debe otorgarse en un plazo máximo de 10 días hábiles. Si la institución no se pronuncia, puedes intimarla por escrito, y si no responde en los 10 días hábiles siguientes, lo entregado se considera recibido conforme. Lo explicamos paso a paso en nuestra guía sobre <a href=\"/recursos/cuanto-tarda-el-estado-en-pagar-seguir-factura/\">cuánto tarda el Estado en pagar</a>.</p>\n\n<h2 id=\"si-faltan-cantidades\">Si faltan cantidades</h2>\n<p>El párrafo I del artículo 183 regula los faltantes:</p>\n<blockquote><p>«Si se verifican cantidades faltantes de bienes o servicios incompletos, en un plazo de cinco (5) días hábiles se debe intimar al proveedor y exigirle la entrega, otorgándole un plazo para tales fines.»</p></blockquote>\n<p>Es decir, la institución tiene cinco días hábiles para avisarte por escrito, y en ese aviso debe darte un plazo para completar. Cumplir dentro de ese plazo es lo más importante.</p>\n\n<h2 id=\"si-lo-entregado-no-cumple\">Si lo entregado no cumple</h2>\n<p>Cuando el problema no es la cantidad sino la calidad o las especificaciones, el párrafo II del mismo artículo prevé el rechazo:</p>\n<blockquote><p>«Si se verifica que los bienes, servicios u obras no cumplan con lo solicitado, se procede al rechazo de la prestación y, en un plazo de cinco (5) días hábiles, se intima al proveedor, quien debe cumplir en el plazo que se acuerde, atendiendo al tipo de bien, servicio u obra.»</p></blockquote>\n<p>Fíjate en la última parte: el plazo para cumplir «se acuerde», según el tipo de bien, servicio u obra. Si reponer un producto importado toma semanas, explícalo con documentos y propón un plazo realista.</p>\n\n<h2 id=\"retirar-lo-rechazado\">Retirar lo rechazado</h2>\n<p>El artículo 186 del Reglamento te obliga a retirar los bienes rechazados dentro del plazo que fije la institución, que no puede ser menor de cinco días hábiles y puede ampliarse según el lugar y la naturaleza de los bienes. Ese plazo empieza cinco días hábiles después de la notificación del rechazo. Organiza el retiro con tiempo y pide constancia de lo que retiras.</p>\n\n<h2 id=\"si-crees-que-el-rechazo-no-es-correcto\">Si crees que el rechazo no es correcto</h2>\n<ol>\n<li><strong>Pide el motivo por escrito</strong>, con la especificación que supuestamente no se cumple.</li>\n<li><strong>Compara con el pliego, tu oferta y el contrato.</strong> Lo que se te puede exigir es lo que se contrató.</li>\n<li><strong>Aporta pruebas:</strong> fichas técnicas, certificados del fabricante, fotos de la entrega, resultados de pruebas o muestras aprobadas.</li>\n<li><strong>Propón una inspección conjunta o una prueba de calidad.</strong> Coordinarlas es una de las atribuciones de los responsables del contrato.</li>\n<li><strong>Responde dentro del plazo</strong> de la intimación, aunque sigas discutiendo el fondo.</li>\n</ol>\n<p>Ten presente que, durante la ejecución del contrato, las decisiones de la institución se revisan por el régimen común de recursos administrativos, no por el régimen especial de las licitaciones, según el artículo 235 del Reglamento. Si el desacuerdo persiste, conviene evaluarlo con asesoría.</p>\n<p><a href=\"https://transparencia.dgjp.gob.do/wp-content/uploads/2025/08/Ley-No.47-25-de-Contrataciones-Publicas.pdf\" rel=\"noopener\">Ley núm. 47-25</a></p>",
+ "destacado": 0,
+ "publicado_en": "2026-12-12T12:30:01+00:00",
+ "actualizado_publico_en": "2026-12-12T12:30:01+00:00",
+ "imagen": {
+  "variantes": {
+   "1200": {
+    "archivo": "30e541f8c51d1aff-1200.webp",
+    "ancho": 1200,
+    "alto": 675
+   },
+   "640": {
+    "archivo": "30e541f8c51d1aff-640.webp",
+    "ancho": 640,
+    "alto": 360
+   },
+   "og": {
+    "archivo": "30e541f8c51d1aff-og.jpg",
+    "ancho": 1200,
+    "alto": 630
+   }
+  },
+  "sha256": {
+   "sha256": "30e541f8c51d1affdcff999ae756299c6f1df89fd26fe6029b23fe0b9fb38eed",
+   "formato": "WEBP",
+   "ancho": 1536,
+   "alto": 864
+  }
+ },
+ "numero_version": 1
+}
