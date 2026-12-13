@@ -1,0 +1,221 @@
+/* Presentación del directorio de Servicios y de sus áreas de asesoría y empresas. */
+.pu-servicios-claros {
+  --pu-tinta: #112039;
+  --pu-tinta-secundaria: #43536c;
+  --pu-azul: #1648b5;
+  --pu-linea: #dce4ef;
+  --pu-borde-tarjeta: #a7b9d5;
+  --pu-fondo-icono: #f0f5fd;
+  background: #fff;
+  color: var(--pu-tinta);
+  color-scheme: light;
+}
+
+/* Cabecera y pie comunes, con colores propios para estas tres páginas. */
+.pu-servicios-claros :is(.b-cabecera-sitio, .b-pie) {
+  --texto: var(--pu-tinta);
+  --texto-2: var(--pu-tinta-secundaria);
+  --apoyo: var(--pu-tinta-secundaria);
+  --filete: var(--pu-linea);
+  --filete-seccion: var(--pu-linea);
+  background: #fff;
+  border-color: var(--pu-linea);
+}
+
+.pu-servicios-claros .b-cabecera-interior {
+  width: min(100% - 64px, 1248px);
+  min-height: 76px;
+  padding-inline: 0;
+  justify-content: space-between;
+  gap: 12px clamp(12px, 2vw, 30px);
+}
+
+.pu-servicios-claros .b-logo img { width: 146px; height: auto; }
+.pu-servicios-claros .b-nav a { padding-inline: 9px; font-size: .875rem; font-weight: 600; }
+.pu-servicios-claros .b-acciones { margin-left: 0; }
+.pu-servicios-claros .b-cabecera .b-btn { padding-inline: 14px; font-size: .875rem; }
+.pu-servicios-claros .b-nav a[aria-current="page"] {
+  background: var(--pu-fondo-icono);
+  color: var(--pu-azul);
+  box-shadow: inset 0 -2px 0 var(--pu-azul);
+}
+
+.pu-servicios-claros :is(.b-nav a, .b-fantasma, .b-menu):hover {
+  background: var(--pu-fondo-icono);
+  color: var(--pu-azul);
+}
+
+.pu-servicios-claros .b-primario { background: var(--pu-azul); color: #fff; box-shadow: none; }
+.pu-servicios-claros .b-primario:hover { background: #103787; box-shadow: none; }
+.pu-servicios-claros .b-menu { border-color: var(--pu-linea); }
+.pu-servicios-claros .b-nav-movil[data-abierto] { background: #fff; }
+.pu-servicios-claros .b-pie a:hover { color: var(--pu-azul); }
+
+.pu-servicios-claros .pu-catalogo {
+  --pu-papel: #fff;
+  --pu-texto: var(--pu-tinta);
+  --pu-sec: var(--pu-tinta-secundaria);
+  --pu-enlace: var(--pu-azul);
+  --pu-sutil: var(--pu-fondo-icono);
+  font-weight: 400;
+}
+
+.pu-servicios-claros .pu-cover { background: #fff; color: var(--pu-tinta); }
+.pu-servicios-claros .pu-cover .pu-intro { color: var(--pu-tinta-secundaria); }
+.pu-servicios-claros .pu-wrap { width: min(100% - 44px, 1096px); }
+.pu-servicios-claros .pu-pad { padding: clamp(25px, 4vw, 42px) 0 0; }
+.pu-servicios-claros .pu-pad.pu-home {
+  min-height: 0;
+  padding-top: clamp(38px, 5vw, 72px);
+}
+
+.pu-servicios-claros .pu-catalogo h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+  font-weight: 780;
+  letter-spacing: -.055em;
+}
+
+.pu-servicios-claros .pu-home h1 { font-size: clamp(2.8rem, 5.15vw, 4.25rem); }
+.pu-servicios-claros .pu-intro { font-size: clamp(1rem, 1.45vw, 1.1875rem); }
+.pu-servicios-claros .pu-catalogo :is(.pu-choices, .pu-rows) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: clamp(24px, 3vw, 36px);
+  border: 0;
+}
+
+.pu-servicios-claros :is(.pu-choices .pu-choice, .pu-rows .pu-row) {
+  display: grid;
+  align-items: center;
+  gap: clamp(14px, 2.35vw, 34px);
+  min-height: 110px;
+  padding: 20px 24px;
+  border: 2px solid var(--pu-borde-tarjeta);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--pu-tinta);
+}
+
+.pu-servicios-claros :is(.pu-choice, .pu-row):focus-visible {
+  background: #fafcff;
+  border-color: var(--pu-azul);
+}
+
+@media (hover: hover) {
+  .pu-servicios-claros :is(.pu-choice, .pu-row):hover {
+    background: #fafcff;
+    border-color: var(--pu-azul);
+  }
+}
+
+.pu-servicios-claros .pu-choice {
+  grid-template-columns: 52px minmax(0, .98fr) minmax(0, 1.13fr) 9rem;
+  grid-template-areas: "icono titulo descripcion accion";
+}
+
+.pu-servicios-claros .pu-icon {
+  grid-area: icono;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  border: 1px solid #e0e9f9;
+  border-radius: 10px;
+  background: var(--pu-fondo-icono);
+  color: var(--pu-azul);
+}
+
+.pu-servicios-claros .pu-ctitle { grid-area: titulo; }
+.pu-servicios-claros :is(.pu-ctitle, .pu-row strong) {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  font-weight: 740;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+
+.pu-servicios-claros .pu-cdesc { grid-area: descripcion; }
+.pu-servicios-claros :is(.pu-cdesc, .pu-row small) {
+  max-width: 41ch;
+  margin: 0;
+  color: var(--pu-tinta-secundaria);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.pu-servicios-claros .pu-caction {
+  grid-area: accion;
+  align-self: center;
+  justify-content: flex-end;
+  gap: 12px;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  color: var(--pu-azul);
+  font-size: .9375rem;
+  font-weight: 740;
+  white-space: nowrap;
+}
+
+.pu-servicios-claros .pu-caction span { display: inline; }
+.pu-servicios-claros :is(.pu-caction b, .pu-glyph) {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d7e3f7;
+  border-radius: 50%;
+  color: var(--pu-azul);
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.pu-servicios-claros .pu-row { grid-template-columns: minmax(0, 1fr) auto; }
+.pu-servicios-claros .pu-row > span:first-child {
+  display: grid;
+  grid-template-columns: minmax(0, .98fr) minmax(0, 1.13fr);
+  align-items: center;
+  gap: 18px 26px;
+}
+
+.pu-servicios-claros .pu-foot { border: 0; }
+.pu-servicios-claros .pu-foot p { padding: 25px 0 clamp(40px, 5vw, 70px); }
+
+@media (max-width: 840px) {
+  .pu-servicios-claros .pu-choice {
+    grid-template-columns: 48px minmax(0, 1fr) 9rem;
+    grid-template-areas: "icono titulo accion" "icono descripcion accion";
+    row-gap: 6px;
+  }
+  .pu-servicios-claros .pu-icon { width: 48px; height: 48px; }
+}
+
+@media (max-width: 760px) {
+  .pu-servicios-claros .b-cabecera-interior { width: calc(100% - 32px); min-height: 66px; gap: 8px; }
+  .pu-servicios-claros .b-logo img { width: 132px; }
+}
+
+@media (max-width: 600px) {
+  .pu-servicios-claros .pu-catalogo :is(.pu-choices, .pu-rows) { gap: 12px; }
+  .pu-servicios-claros :is(.pu-choices .pu-choice, .pu-rows .pu-row) {
+    padding: 14px;
+    border-radius: 10px;
+  }
+  .pu-servicios-claros .pu-choices .pu-choice {
+    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-areas: "icono titulo" ". descripcion" ". accion";
+    gap: 7px 14px;
+    padding-bottom: 8px;
+  }
+  .pu-servicios-claros .pu-icon { width: 42px; height: 42px; border-radius: 8px; }
+  .pu-servicios-claros .pu-icon svg { width: 22px; height: 22px; }
+  .pu-servicios-claros :is(.pu-ctitle, .pu-row strong) { font-size: 1.265rem; }
+  .pu-servicios-claros :is(.pu-cdesc, .pu-row small) { font-size: .9375rem; }
+  .pu-servicios-claros .pu-caction { justify-self: start; gap: 9px; font-size: .875rem; }
+  .pu-servicios-claros :is(.pu-caction b, .pu-glyph) { width: 27px; height: 27px; font-size: .9375rem; }
+  .pu-servicios-claros .pu-row > span:first-child { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+}
