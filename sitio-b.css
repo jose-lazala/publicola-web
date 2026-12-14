@@ -354,3 +354,8 @@ a.b-cita:hover { background: var(--oro-18); color: var(--oro-hover); }
 .b-cabecera-sitio { background: var(--noche); }
 .b-nav a[aria-current="page"] { color: var(--blanco); background: var(--blanco-06); box-shadow: inset 0 -2px 0 var(--oro); }
 .b-pie-direccion { margin-top: 12px; font-style: normal; font-size: 14px; line-height: 1.6; color: var(--apoyo); max-width: 260px; }
+
+/* Botón «Acceso a clientes» de la cabecera (vitrina de servicios, 14-dic-2026). Va aquí porque las Guías del robot
+   solo cargan sitio-b.css. */
+.b-acciones .b-acceso-clientes { height: 42px; padding: 0 16px; font-size: 14px; }
+@media (max-width: 760px) { .b-acciones .b-acceso-clientes { height: 44px; padding: 0 12px; } }
