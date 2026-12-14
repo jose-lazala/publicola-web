@@ -1,4 +1,11 @@
 "use strict";
+// Explorador de licitaciones y solicitud del informe técnico (pagado; el precio lo da el servidor).
+// Desde el 14-dic-2026 (José: «ya no es solicitar informe técnico gratis, ahora es solicitar informe técnico de
+// cualquier licitación») el botón de cada licitación abre el formulario del informe para la empresa:
+//   1. la persona escribe el RNC (y, si quiere, el RPE) y pulsa «Buscar mi empresa»;
+//   2. ve lo que encontramos de su empresa y el precio;
+//   3. escribe su correo, marca la casilla y pulsa «Recibir la orden de pago».
+// La orden de pago llega a su correo; el informe se envía cuando el equipo confirma el pago.
 (() => {
   const panel = document.querySelector("[data-explorador-informes]");
   if (!panel) return;
@@ -6,8 +13,7 @@
   const id = clave => document.getElementById(clave);
   const portada = panel.dataset.exploradorInformes === "portada";
   const ruta = "/solicitar-informe/";
-  const pausaEncuesta = 1350;
-  const plazoEntrega = "El PDF puede llegar a tu correo entre 5 segundos y 12 minutos después de solicitarlo.";
+  const API_INFORME = "/api/v1/informe-empresa";
   const limite = portada ? 2 : 10;
   const formato = new Intl.NumberFormat("es-DO");
   const consulta = id("consulta"), buscador = id("buscador");
@@ -15,20 +21,31 @@
   const opciones = Array.from(buscador.querySelectorAll("[name=tipo_compra]"));
   const tipos = opciones.map(boton => boton.value);
   const lista = id("lista"), estado = id("estado"), mas = id("mas-resultados");
-  const solicitud = id("solicitud"), envio = id("envio"), entrega = id("entrega");
-  const encuesta = id("encuesta-solicitud");
+  const solicitud = id("solicitud"), entrega = id("entrega");
+  const consultaEmpresa = id("empresa-consulta"), pedidoEmpresa = id("empresa-pedido");
+  // Lo que la página dice ante cada respuesta del servidor (voz de marca: plural, sin dramatismo).
   const mensajes = {
-    consentimiento_requerido: "Actualiza la página y acepta el texto vigente para solicitar el informe técnico.",
-    correo_invalido: "Revisa la dirección de correo.",
-    correo_no_disponible: "El servicio de correo no pudo entregar el informe técnico. Puedes volver a intentarlo más tarde.",
-    licitacion_no_encontrada: "Esta licitación ya no está disponible. Vuelve al buscador.",
-    limite_temporal: "Se alcanzó el límite de solicitudes. Vuelve a intentarlo dentro de una hora.",
-    envio_en_proceso: "Tu solicitud sigue en proceso. Revisa tu correo dentro de unos minutos.",
-    envio_por_confirmar: "El servicio de correo todavía no ha confirmado el envío. Revisa tu buzón antes de volver a intentarlo."
+    rnc_invalido: "Escribe el RNC de la empresa: 9 dígitos.",
+    correo_invalido: "Revisa el correo.",
+    aceptacion_requerida: "Marca la casilla para continuar.",
+    empresa_no_encontrada: "No encontramos una empresa con ese RNC. Revisa el número; si es correcto, escríbenos a info@publicola.com.do.",
+    licitacion_no_encontrada: "Esta licitación ya no está recibiendo ofertas.",
+    limite_temporal: "Recibimos muchas solicitudes seguidas. Inténtalo de nuevo en unos minutos.",
+    no_disponible: "Este informe no está disponible en este momento. Inténtalo más tarde o escríbenos a info@publicola.com.do."
   };
-  let tipo = "", pagina = 1, consentimiento, seleccion, pendiente;
-  let cargando, reloj, relojEncuesta, ultimoCodigo = "", devolverFoco = false;
+  let tipo = "", pagina = 1, seleccion, pendiente, aceptacion = null;
+  let cargando, reloj, ultimoCodigo = "", devolverFoco = false;
   let resultados = new Map();
+  // Si el informe está disponible y su precio. Solo se pregunta en la página completa (no en la portada).
+  const servicio = portada ? Promise.resolve({disponible:false}) :
+    fetch(API_INFORME + "/disponible", {credentials:"omit", cache:"no-store"})
+      .then(res => (res.ok ? res.json() : {disponible:false}))
+      .catch(() => ({disponible:false}));
+  servicio.then(datos => {
+    if (!datos.disponible || !datos.precio) return;
+    document.querySelectorAll("[data-precio-informe]").forEach(nodo => { nodo.textContent = datos.precio; });
+    document.querySelectorAll("[data-con-precio]").forEach(nodo => { nodo.hidden = false; });
+  });
 
   function elemento(etiqueta, clase, texto) {
     const nodo = document.createElement(etiqueta);
@@ -74,8 +91,7 @@
     if (resumen) resumen.hidden = true;
     if (solicitud && !solicitud.hidden) {
       solicitud.hidden = true;
-      envio.reset();
-      limpiarConfirmacion();
+      reiniciarFormulario();
     }
     id("explorar-informes").hidden = false;
     seleccion = null;
@@ -93,49 +109,134 @@
     return elemento("span", monto ? "ir-importe" : "", monto || "Sin dato publicado");
   }
 
-  function limpiarConfirmacion() {
-    clearTimeout(relojEncuesta);
-    encuesta?.replaceChildren();
-    delete panel.dataset.informeEnviado;
-    panel.setAttribute("aria-labelledby", "titulo-buscador");
+  function aviso(texto, error = false) {
+    entrega.textContent = texto || "";
+    if (error) entrega.dataset.error = ""; else delete entrega.dataset.error;
+    if (texto && error) entrega.focus({preventScroll:false});
+  }
+
+  function reiniciarFormulario() {
+    consultaEmpresa?.reset();
+    pedidoEmpresa?.reset();
+    aceptacion = null;
+    if (!solicitud) return;
+    id("empresa-encontrada").hidden = true;
+    id("empresa-hecho").hidden = true;
+    consultaEmpresa.hidden = false;
+    aviso("");
   }
 
   function abrirSolicitud(item) {
-    if (!solicitud || !consentimiento || !item) return;
+    if (!solicitud || !item) return;
     seleccion = item;
     ultimoCodigo = item.codigo;
     id("explorar-informes").hidden = true;
     resumen.hidden = true;
     solicitud.hidden = false;
-    limpiarConfirmacion();
-    solicitud.prepend(id("cerrar"));
-    envio.reset();
-    envio.hidden = false;
-    id("cerrar").disabled = false;
-    id("enviar").disabled = false;
-    id("titulo-solicitud").textContent = "Recibir gratis el informe técnico por correo";
+    reiniciarFormulario();
     id("ref").textContent = [item.tipo, item.codigo].filter(Boolean).join(" · ");
     id("objeto").textContent = item.titulo || "Licitación pública";
     const monto = montoDe(item);
     const entidad = id("entidad-elegida");
     entidad.textContent = item.institucion || "";
     if (monto) entidad.append(item.institucion ? " · Monto estimado " : "Monto estimado ", importe(monto));
-    id("consentimiento").textContent = consentimiento.texto;
-    entrega.textContent = "";
-    delete entrega.dataset.error;
     id("titulo-solicitud").focus();
+    servicio.then(datos => {
+      if (seleccion !== item || datos.disponible) return;
+      consultaEmpresa.hidden = true;
+      aviso(mensajes.no_disponible, true);
+    });
   }
 
-  function mostrarEncuesta(informacion) {
-    const encuestas = window.EncuestasPrivadas;
-    if (!encuesta || !informacion || !encuestas?.informeSolicitado) return;
-    relojEncuesta = setTimeout(() => {
-      if (solicitud.hidden || !envio.hidden) return;
-      const espacio = elemento("div"), aviso = elemento("p", "ir-opinion-estado");
-      aviso.setAttribute("role", "status");
-      encuesta.replaceChildren(espacio, aviso);
-      encuestas.informeSolicitado(espacio, informacion, texto => { aviso.textContent = texto; });
-    }, pausaEncuesta);
+  // RNC: 9 dígitos (o 11 si es una cédula). Se revisa aquí para dar el aviso claro antes de llamar al servidor.
+  function rncValido() {
+    const digitos = id("empresa-rnc").value.replace(/\D/g, "");
+    return digitos.length === 9 || digitos.length === 11;
+  }
+
+  async function llamar(ruta, cuerpo) {
+    const res = await fetch(API_INFORME + ruta, {
+      method:"POST", credentials:"omit", cache:"no-store",
+      headers:{"Content-Type":"application/json"}, body:JSON.stringify(cuerpo)
+    });
+    let datos = {};
+    try { datos = await res.json(); } catch { /* respuesta sin cuerpo */ }
+    if (!res.ok) {
+      const detalle = (datos && datos.detail) || {};
+      const texto = (typeof detalle === "object" && (detalle.texto || mensajes[detalle.motivo])) ||
+        (res.status === 422 ? "Revisa los datos del formulario." : mensajes.no_disponible);
+      throw new Error(texto);
+    }
+    return datos;
+  }
+
+  function datosEmpresa() {
+    return {codigo:seleccion.codigo, rnc:id("empresa-rnc").value.trim(), rpe:id("empresa-rpe").value.trim() || null};
+  }
+
+  async function buscarEmpresa(evento) {
+    evento.preventDefault();
+    if (!seleccion || pendiente) return;
+    if (!rncValido()) { aviso(mensajes.rnc_invalido, true); return; }
+    const item = seleccion, boton = id("empresa-buscar");
+    pendiente = item;
+    boton.disabled = true;
+    id("empresa-encontrada").hidden = true;
+    aviso("Buscando tu empresa…");
+    try {
+      const datos = await llamar("/consultar", datosEmpresa());
+      if (seleccion !== item) return;
+      aceptacion = datos.aceptacion;
+      id("empresa-texto").textContent = datos.empresa;
+      id("empresa-precio").textContent = datos.precio;
+      id("empresa-acepto").textContent = aceptacion.texto;
+      id("empresa-encontrada").hidden = false;
+      aviso("");
+      id("empresa-texto").focus();
+    } catch (error) {
+      if (seleccion === item) aviso(error.message, true);
+    } finally {
+      pendiente = null;
+      boton.disabled = false;
+    }
+  }
+
+  async function pedirOrden(evento) {
+    evento.preventDefault();
+    if (!seleccion || pendiente || !pedidoEmpresa.reportValidity()) return;
+    const item = seleccion, boton = id("empresa-enviar");
+    pendiente = item;
+    boton.disabled = id("cerrar").disabled = true;
+    aviso("Preparando tu orden de pago…");
+    try {
+      const datos = await llamar("/pedir", {...datosEmpresa(), correo:id("empresa-correo").value.trim(),
+        acepta:id("empresa-acepta").checked, version_aceptacion:aceptacion && aceptacion.version});
+      if (seleccion !== item) return;
+      consultaEmpresa.hidden = true;
+      id("empresa-encontrada").hidden = true;
+      id("empresa-numero").textContent = datos.numero;
+      id("empresa-hecho-texto").textContent = datos.estado === "ya_existe"
+        ? "Ya habíamos emitido esta orden de pago para tu correo. Búscala en tu bandeja de entrada."
+        : datos.estado === "orden_en_cola"
+          ? "Estamos enviando la orden de pago a tu correo. Puede tardar unos minutos."
+          : "Te enviamos la orden de pago a tu correo, en el texto del mensaje y en PDF.";
+      id("empresa-hecho").hidden = false;
+      aviso("");
+      id("empresa-numero").focus();
+    } catch (error) {
+      if (seleccion === item) aviso(error.message, true);
+    } finally {
+      pendiente = null;
+      boton.disabled = id("cerrar").disabled = false;
+    }
+  }
+
+  // Los avisos del navegador salen en español, sea cual sea su idioma.
+  function mensajeEnEspanol(campo, texto) {
+    if (!campo) return;
+    campo.addEventListener("invalid", () => campo.setCustomValidity(texto(campo)));
+    campo.addEventListener("input", () => campo.setCustomValidity(""));
+    campo.addEventListener("change", () => campo.setCustomValidity(""));
   }
 
   function fila(item) {
@@ -156,10 +257,10 @@
     if (item.modalidad) detalle.append(elemento("span","",item.modalidad));
     if (item.cierre) detalle.append(elemento("span","","Cierre · " + item.cierre));
     datos.append(detalle);
-    const enlace = elemento("a","ir-pedir","Solicitar informe técnico gratis");
+    const enlace = elemento("a","ir-pedir","Solicitar informe técnico");
     enlace.href = urlCompleta(pagina,item.codigo);
     enlace.dataset.codigo = item.codigo;
-    enlace.setAttribute("aria-label","Solicitar informe técnico gratis de la licitación " + item.codigo);
+    enlace.setAttribute("aria-label","Solicitar informe técnico de la licitación " + item.codigo);
     tarjeta.append(datos, enlace);
     return tarjeta;
   }
@@ -205,7 +306,6 @@
       if (!res.ok) throw new Error(String(res.status));
       const datos = await res.json();
       if (signal.aborted) return;
-      consentimiento = datos.consentimiento;
       if (accion === "solicitar") { abrirSolicitud(datos.item); return; }
       seleccion = datos.item;
       pintarResumen(datos.item);
@@ -245,7 +345,6 @@
     try {
       const datos = await pedirLista(parametros,control.signal);
       if (control.signal.aborted) return;
-      consentimiento = datos.consentimiento;
       const paginas = Math.max(1,Math.ceil(datos.total / limite));
       if (pagina > paginas) {
         pagina = paginas;
@@ -339,46 +438,12 @@
         cargar();
       }
     });
-    envio.addEventListener("submit", async evento => {
-      evento.preventDefault();
-      if (!seleccion || pendiente || !envio.reportValidity()) return;
-      const item = seleccion;
-      const correo = id("correo").value.trim();
-      pendiente = item;
-      id("enviar").disabled = id("cerrar").disabled = true;
-      delete entrega.dataset.error;
-      entrega.textContent = "Preparando tu PDF y enviándolo por correo…";
-      try {
-        const res = await fetch("/api/v1/expedientes/solicitar-informe", {method:"POST", credentials:"omit",
-          headers:{"Content-Type":"application/json"}, body:JSON.stringify({codigo:item.codigo, correo,
-            acepta_publicidad:id("acepta").checked, version_consentimiento:consentimiento.version})});
-        const datos = await res.json();
-        const enPreparacion = res.status === 202 && datos.estado === "en_preparacion";
-        if (!res.ok || (!enPreparacion && datos.estado !== "enviado")) throw new Error(mensajes[datos.error || datos.detail] || "");
-        if (seleccion !== item) return;
-        envio.reset();
-        envio.hidden = true;
-        panel.setAttribute("aria-labelledby", "titulo-solicitud");
-        solicitud.append(id("cerrar"));
-        if (enPreparacion) {
-          id("titulo-solicitud").textContent = "Estamos preparando tu informe técnico";
-          entrega.textContent = "Publicola está leyendo el pliego y sus anexos. " + plazoEntrega;
-        } else {
-          panel.dataset.informeEnviado = "";
-          id("titulo-solicitud").textContent = "Tu informe técnico ha sido enviado a tu correo";
-          entrega.textContent = plazoEntrega;
-        }
-        mostrarEncuesta(datos.encuesta);
-        id("titulo-solicitud").focus();
-      } catch (error) {
-        if (seleccion !== item) return;
-        entrega.dataset.error = "";
-        entrega.textContent = Object.values(mensajes).includes(error.message) ? error.message : "No pudimos confirmar el envío. Revisa tu correo antes de intentarlo de nuevo.";
-      } finally {
-        pendiente = null;
-        id("enviar").disabled = id("cerrar").disabled = false;
-      }
-    });
+    consultaEmpresa.addEventListener("submit", buscarEmpresa);
+    pedidoEmpresa.addEventListener("submit", pedirOrden);
+    mensajeEnEspanol(id("empresa-rnc"), () => mensajes.rnc_invalido);
+    mensajeEnEspanol(id("empresa-correo"), campo => (campo.validity.valueMissing ? "Escribe tu correo electrónico." :
+      "Revisa el correo: debe tener la forma nombre@empresa.com."));
+    mensajeEnEspanol(id("empresa-acepta"), () => mensajes.aceptacion_requerida);
   }
   leerUrl();
   cargar();

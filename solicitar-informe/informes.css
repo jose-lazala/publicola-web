@@ -178,3 +178,14 @@
     text-wrap: balance;
   }
 }
+
+/* Informe técnico para la empresa (pagado; 14-dic-2026): el formulario de RNC, RPE y correo con el mismo aspecto
+   que el formulario anterior. */
+.ir-panel .ir-form-empresa > label:not(.ir-acepto) { display: block; margin: 14px 0 8px; font: 570 14px/1.4 var(--fuente); }
+.ir-panel .ir-form-empresa input[type="text"], .ir-panel .ir-form-empresa input[type="email"] { width: 100%; height: 46px; border: 1px solid var(--filete-4); border-radius: 9px; padding: 9px 12px; background: var(--panel-hundido); color: var(--texto); font-size: 16px; }
+.ir-panel .ir-form-empresa button { display: flex; margin-top: 16px; }
+.ir-empresa-encontrada { margin: 18px 0 6px; font-size: 16px; line-height: 1.5; color: var(--texto-claro); overflow-wrap: anywhere; }
+.ir-empresa-cifras { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 10px 0 4px; }
+.ir-empresa-cifras dt { color: var(--apoyo-2); font-size: 13px; }
+.ir-empresa-cifras dd { margin: 2px 0 0; font-weight: 650; }
+@media (max-width: 560px) { .ir-panel .ir-form-empresa button { width: 100%; justify-content: center; } }
