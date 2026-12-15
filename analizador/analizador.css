@@ -56,6 +56,10 @@
 
 .a-logo { flex: none; }
 .a-logo img { display: block; width: 8.75rem; height: auto; }
+.a-cabecera-enlaces { display: flex; align-items: center; gap: 1.4rem; }
+.a-cabecera-enlaces .a-cabecera-enlace { white-space: nowrap; }
+@media (max-width: 400px) { .a-cabecera-enlaces { gap: .85rem; } .a-cabecera-enlaces .a-cabecera-enlace { font-size: .84rem; } }
+@media (max-width: 350px) { .a-barra .a-logo img { width: 6.25rem; } .a-cabecera-enlaces { gap: .7rem; } }
 .a-cabecera-enlace { font-size: .9rem; font-weight: 650; text-decoration: none; }
 .a-cabecera-enlace:hover { text-decoration: underline; }
 

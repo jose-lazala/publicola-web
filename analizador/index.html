@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../favicon-v3.ico">
   <link rel="apple-touch-icon" href="../marca/icono-180-v3.png">
-  <link rel="stylesheet" href="./analizador.css?v=5">
+  <link rel="stylesheet" href="./analizador.css?v=6">
   <script type="module">
     // La vista de archivo usa los datos publicados y conserva el diseño local.
     const base = location.protocol === "file:" ? "https://publicola.com.do/analizador/" : import.meta.url;
@@ -35,7 +35,10 @@
       <a class="a-logo" href="https://publicola.com.do/" aria-label="Publicola, ir al inicio">
         <img src="../marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168">
       </a>
-      <a href="https://publicola.com.do/solicitar-informe/" class="a-cabecera-enlace">Explorar licitaciones</a>
+      <nav class="a-cabecera-enlaces" aria-label="Principal">
+        <a href="https://publicola.com.do/" class="a-cabecera-enlace">Inicio</a>
+        <a href="https://publicola.com.do/solicitar-informe/" class="a-cabecera-enlace">Explorar licitaciones</a>
+      </nav>
     </div>
   </header>
   <main id="contenido">
