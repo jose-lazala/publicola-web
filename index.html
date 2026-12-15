@@ -20,12 +20,11 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/marca/icono-180-v3.png">
   <link rel="preload" href="/tipografia/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/sitio-b.css?v=20261115a">
-  <link rel="stylesheet" href="/portada-b.css?v=20261127montos5">
   <link rel="stylesheet" href="/solicitar-informe/informes.css?v=20261214explica">
-  <link rel="stylesheet" href="/portada-servicios.css?v=20261214carrusel">
+  <link rel="stylesheet" href="/portada-servicios.css?v=20261215portada">
   <link rel="stylesheet" href="/vitrina-servicios.css?v=20261214carrusel">
   <script defer src="/solicitar-informe/informes.js?v=20261214pagado"></script>
-  <script defer src="/portada-carrusel.js?v=20261214carrusel"></script>
+  <script defer src="/portada-carrusel.js?v=20261215portada"></script>
   <!-- Con la sesión abierta, esta portada lleva directo a Mi PUBLICOLA (ver acceso-directo.js). -->
   <style>html.comprobando-sesion body { visibility: hidden; }</style>
   <script src="acceso-directo.js?v=20261010b"></script>
@@ -61,103 +60,52 @@
     </nav>
   </header>
 <div id="publicola-linea-carrusel">
-  <div class="pub-page">
-<main id="contenido">
-      <section class="pc-hero" aria-label="Servicios de Publicola" aria-roledescription="carrusel">
-        <div class="pc-stage">
-          <section class="pc-inner pc-panel" id="pc-panel-asesoria" data-slide="asesoria" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-asesoria">
-            <div class="pc-intro" aria-label="Mensaje de asesoría">
-              <p class="pc-kicker">Asesoría en compras y contrataciones públicas</p>
-              <h1 class="pc-title" id="pc-slide-asesoria">Hacemos que tu empresa <span>gane más contratos del Estado.</span></h1>
-              <p>Partimos de lo que ya vende tu empresa. Te acercamos licitaciones afines. Cuando eliges una, nuestros abogados revisan el pliego y preparan la oferta para tu aprobación.</p>
-              <div class="pc-actions">
-                <a class="pub-btn pub-primary" href="/contacto/">
-                  <span>Hablar con un abogado</span>
-                  <span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
-                </a>
-                <a href="#pc-asesoria" class="pub-link">Ver cómo trabajamos <span aria-hidden="true">↓</span></a>
-              </div>
-            </div>
-            <figure class="pc-art" role="img" aria-label="Ilustración de un pliego revisado y de una oferta lista para presentar">
-              <div class="pc-art-scene" aria-hidden="true">
-                <div class="pc-paper pc-paper-back">
-                  <div class="pc-lines"></div><div class="pc-lines pc-lines-short"></div>
-                </div>
-                <div class="pc-paper pc-paper-front">
-                  <span class="pc-paper-label"><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span> Licitación pública</span>
-                  <strong class="pc-paper-title">Pliego de condiciones</strong>
-                  <div class="pc-paper-row"><span>✓</span> Requisitos</div>
-                  <div class="pc-paper-row"><span>✓</span> Plazos y entregas</div>
-                  <div class="pc-paper-row"><span>✓</span> Garantías y anexos</div>
+    <main id="contenido">
+      <!-- 1. PORTADA: a la izquierda los mensajes que rotan (.pc-mensajes); a la derecha, fijo, el bloque del buscador (.pc-buscador). -->
+      <section class="pc-hero" aria-label="Servicios de Publicola">
+        <div class="b-wrap pc-frente">
+          <div class="pc-mensajes" role="group" aria-roledescription="carrusel" aria-label="Servicios de Publicola">
+            <div class="pc-stage">
+              <div class="pc-intro" id="pc-panel-asesoria" data-slide="asesoria" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-asesoria">
+                <p class="pc-kicker">Asesoría en compras y contrataciones públicas</p>
+                <h1 class="pc-title" id="pc-slide-asesoria">Hacemos que tu empresa <span>gane más contratos del Estado.</span></h1>
+                <p>Partimos de lo que ya vende tu empresa. Te acercamos licitaciones afines. Cuando eliges una, nuestros abogados revisan el pliego y preparan la oferta para tu aprobación.</p>
+                <div class="pc-actions">
+                  <a class="pub-btn pub-primary" href="/contacto/"><span>Hablar con un abogado</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
+                  <a class="pub-link" href="#pc-asesoria">Ver cómo trabajamos <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
-              <div class="pc-proof" aria-hidden="true"><span class="pc-proof-check">✓</span><div><strong>Oferta lista para presentar</strong><small>Revisada por tu abogado</small></div></div>
-            </figure>
-          </section>
-
-          <section class="pc-inner pc-panel" id="pc-panel-documentos" data-slide="documentos" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-documentos" hidden inert>
-            <div class="pc-intro">
-              <p class="pc-kicker">Gestión de documentos</p>
-              <h2 class="pc-title" id="pc-slide-documentos">Mantenemos tus documentos <span>listos para ofertar.</span></h2>
-              <p>Revisamos la vigencia de tus documentos, gestionamos los que te faltan y damos seguimiento a sus renovaciones para que puedas responder a tiempo.</p>
-              <div class="pc-actions">
-                <a class="pub-btn pub-primary" href="/servicios/solicitud-de-documentos/">Organizar mis documentos <span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-                <a href="#pc-guias" class="pub-link">Ver guías para tu empresa <span aria-hidden="true">↓</span></a>
+              <div class="pc-intro" id="pc-panel-documentos" data-slide="documentos" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-documentos" hidden inert>
+                <p class="pc-kicker">Gestión de documentos</p>
+                <h2 class="pc-title" id="pc-slide-documentos">Mantenemos tus documentos <span>listos para ofertar.</span></h2>
+                <p>Revisamos la vigencia de tus documentos, gestionamos los que te faltan y damos seguimiento a sus renovaciones para que puedas responder a tiempo.</p>
+                <div class="pc-actions">
+                  <a class="pub-btn pub-primary" href="/servicios/solicitud-de-documentos/"><span>Organizar mis documentos</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
+                  <a class="pub-link" href="#pc-guias">Ver guías para tu empresa <span aria-hidden="true">↓</span></a>
+                </div>
+              </div>
+              <div class="pc-intro" id="pc-panel-empresa" data-slide="empresa" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-empresa" hidden inert>
+                <p class="pc-kicker">Constitución y modificación de empresas</p>
+                <h2 class="pc-title" id="pc-slide-empresa">Preparamos tu empresa <span>para venderle al Estado.</span></h2>
+                <p>Constituimos o modificamos tu empresa, organizamos tus documentos societarios y gestionamos los registros que correspondan a tu actividad.</p>
+                <div class="pc-actions">
+                  <a class="pub-btn pub-primary" href="/servicios/empresas/"><span>Hablar sobre mi empresa</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
+                  <a class="pub-link" href="#pc-licitaciones">Ver el diagnóstico gratis <span aria-hidden="true">↓</span></a>
+                </div>
               </div>
             </div>
-            <figure class="pc-art pc-art-documents" role="img" aria-label="Expediente al día con RPE y documentos organizados para cotejar con el pliego">
-              <div class="pc-art-scene" aria-hidden="true">
-                <div class="pc-folder"></div>
-                <div class="pc-folder-card"><div class="pc-lines"></div><div class="pc-lines pc-lines-short"></div></div>
-                <div class="pc-folder-card"><span class="pc-paper-label">Proveedor del Estado</span><strong class="pc-paper-title">RPE</strong><div class="pc-lines"></div></div>
-                <div class="pc-folder-face"><strong>Expediente al día</strong></div>
-              </div>
-              <div class="pc-proof" aria-hidden="true"><span class="pc-proof-check">✓</span><div><strong>Documentos organizados</strong><small>Listos para cotejar con el pliego</small></div></div>
-            </figure>
-          </section>
-
-          <section class="pc-inner pc-panel" id="pc-panel-empresa" data-slide="empresa" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-empresa" hidden inert>
-            <div class="pc-intro">
-              <p class="pc-kicker">Constitución y modificación de empresas</p>
-              <h2 class="pc-title" id="pc-slide-empresa">Preparamos tu empresa <span>para venderle al Estado.</span></h2>
-              <p>Constituimos o modificamos tu empresa, organizamos tus documentos societarios y gestionamos los registros que correspondan a tu actividad.</p>
-              <div class="pc-actions">
-                <a class="pub-btn pub-primary" href="/servicios/empresas/">Hablar sobre mi empresa <span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
-                <a href="#pc-licitaciones" class="pub-link">Ver el diagnóstico gratis <span aria-hidden="true">↓</span></a>
-              </div>
+            <div class="pc-slide-arrows" role="group" aria-label="Navegar por los servicios">
+              <button type="button" class="pub-btn pub-outline" data-shift="-1" aria-label="Servicio anterior" aria-describedby="pc-carousel-help"><span aria-hidden="true">←</span></button>
+              <button type="button" class="pub-btn pub-outline" data-shift="1" aria-label="Servicio siguiente" aria-describedby="pc-carousel-help"><span aria-hidden="true">→</span></button>
             </div>
-            <figure class="pc-art" role="img" aria-label="Ilustración de una empresa con sus documentos de constitución y sus registros">
-              <div class="pc-art-scene" aria-hidden="true">
-                <div class="pc-building"></div>
-                <div class="pc-paper pc-building-paper"><span class="pc-paper-label">Sociedad</span><strong class="pc-paper-title">Acta y estatutos</strong><div class="pc-lines"></div><div class="pc-lines pc-lines-short"></div></div>
-              </div>
-              <div class="pc-proof" aria-hidden="true"><span class="pc-proof-check">✓</span><div><strong>Empresa formalizada</strong><small>Acta y estatutos organizados</small></div></div>
-            </figure>
-          </section>
-        </div>
-
-        <div class="pc-inner pc-hero-controls">
-          <div class="pc-slide-arrows" role="group" aria-label="Navegar por los servicios">
-            <button type="button" class="pub-btn pub-outline" data-shift="-1" aria-label="Servicio anterior" aria-describedby="pc-carousel-help"><span aria-hidden="true">←</span></button>
-            <button type="button" class="pub-btn pub-outline" data-shift="1" aria-label="Servicio siguiente" aria-describedby="pc-carousel-help"><span aria-hidden="true">→</span></button>
+            <p class="pc-sr" id="pc-carousel-help">Cambiar de servicio detiene el avance automático.</p>
+            <p class="pc-sr" aria-live="polite" aria-atomic="true" data-slide-status></p>
           </div>
-          <p class="pc-sr" id="pc-carousel-help">Cambiar de servicio detiene el avance automático.</p>
-          <p class="pc-sr" aria-live="polite" aria-atomic="true" data-slide-status></p>
-        </div>
-        <div class="pc-timeline" aria-hidden="true"><span data-rotation-meter></span></div>
-      </section>
-
-      <section class="pc-tools pc-section" id="pc-licitaciones" aria-labelledby="pc-tools-title">
-        <div class="pc-inner">
-          <div data-enter>
-            <h2 class="pc-section-title" id="pc-tools-title">Encuentra una licitación para tu empresa.</h2>
-            <p class="pc-lead">Busca por institución, palabra clave o código y consulta el monto y los plazos publicados.</p>
-            <div class="pc-tools-actions">
-              <a class="pub-btn pub-gold" href="/analizador/">Diagnóstico de empresa gratis</a>
-              <a class="pub-btn pub-outline" href="/solicitar-informe/">Solicitar el informe técnico de cualquier licitación</a>
-            </div>
-          </div>
-          <div class="pc-explorador" data-enter>
+          <div class="pc-buscador" id="pc-licitaciones">
+            <div class="pc-buscador-cab"><h2 id="pc-tools-title">Encuentra una licitación para tu empresa.</h2><p class="pc-lead">Busca por institución, palabra clave o código y consulta el monto y los plazos publicados.</p></div>
+            <div class="pc-tools-actions"><a class="pub-btn pub-gold" href="/analizador/">Diagnóstico de empresa gratis</a><a class="pub-btn pub-outline" href="/solicitar-informe/">Solicitar el informe técnico de cualquier licitación</a></div>
+            <!-- El buscador de siempre: mismo marcado, mismos id y mismo JavaScript (solicitar-informe/informes.js). Solo cambió de lugar. -->
+            <div class="pc-explorador">
 <section class="b-panel ir-panel" data-explorador-informes="portada" aria-labelledby="titulo-buscador">
   <div class="b-luz" aria-hidden="true"></div>
   <header class="ir-cabecera">
@@ -200,104 +148,36 @@
   </div>
 
 </section>
+            </div>
           </div>
         </div>
+        <div class="pc-timeline" aria-hidden="true"><span data-rotation-meter></span></div>
       </section>
 
-      <section class="pc-work pc-section" id="pc-asesoria" aria-labelledby="pc-work-title">
-        <div class="pc-inner">
-          <div data-enter>
-            <h2 class="pc-section-title" id="pc-work-title">Un equipo para cada etapa de tu oferta.</h2>
-            <p class="pc-lead">Te ayudamos a encontrar oportunidades y a presentar las ofertas que decidas trabajar con nosotros.</p>
-          </div>
-          <ol class="pc-steps">
-            <li class="pc-step" data-enter>
-              <span class="pc-step-icon"><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span></span>
-              <h3>Buscamos licitaciones que encajan con tu empresa</h3>
-              <p>Identificamos procesos acordes con tu actividad y capacidad de cumplir. Tú decides en cuáles participar.</p>
-            </li>
-            <li class="pc-step" data-enter style="--pc-delay:65ms">
-              <span class="pc-step-icon"><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3"/><path d="m9 18-1.5-1.5"/><circle cx="5" cy="14" r="3"/></svg></span></span>
-              <h3>Revisamos el expediente</h3>
-              <p>Leemos el pliego, sus anexos y enmiendas. Te explicamos qué exige el proceso y qué riesgos vemos antes de ofertar.</p>
-            </li>
-            <li class="pc-step" data-enter style="--pc-delay:130ms">
-              <span class="pc-step-icon"><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span></span>
-              <h3>Preparamos tu oferta</h3>
-              <p>Armamos la oferta técnica y económica. La presentamos cuando tú la apruebas y nos autorizas.</p>
-            </li>
-            <li class="pc-step" data-enter style="--pc-delay:195ms">
-              <span class="pc-step-icon"><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span></span>
-              <h3>Le damos seguimiento</h3>
-              <p>Revisamos los avisos y requerimientos y te informamos cómo avanza el proceso.</p>
-            </li>
-          </ol>
-          <a class="pub-link" href="/servicios/">Ver todos los servicios <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
+<section class="pc-work" id="pc-asesoria" aria-labelledby="pc-work-title"><div class="b-wrap pc-intro2">
+<div class="pc-cab rv"><h2 class="pc-section-title" id="pc-work-title">Un equipo para cada etapa de tu oferta.</h2><div><p class="pc-lead">Te ayudamos a encontrar oportunidades y a presentar las ofertas que decidas trabajar con nosotros.</p><a class="pub-link" href="/servicios/">Ver todos los servicios <span aria-hidden="true">→</span></a></div></div></div>
+<ol>
+<!-- Etapa 1: Buscamos. La lista de licitaciones sale de las abiertas que sirve la API (portada-carrusel.js); sin datos, la etapa queda solo con su texto. -->
+<li class="e1 esc-solo"><div class="b-wrap esc-in"><div class="esc-t rv"><p class="pc-kicker">Etapa 1 de 4</p><h3>Buscamos licitaciones que encajan con tu empresa</h3><p>Identificamos procesos acordes con tu actividad y capacidad de cumplir. Tú decides en cuáles participar.</p></div><div class="esc-g rv" hidden><div class="g1"><ul class="g1-t" aria-hidden="true" data-lista-etapa1></ul><div class="g1-s g1-s1"></div><div class="g1-s g1-s2"></div><div class="g1-f"><span class="g1-c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Encaja con tu empresa</span></div></div></div></div></li>
+<!-- Etapa 2: Revisamos -->
+<li class="e2 esc-i"><div class="b-wrap esc-in"><div class="esc-t rv"><p class="pc-kicker">Etapa 2 de 4</p><h3>Revisamos el expediente</h3><p>Leemos el pliego, sus anexos y enmiendas. Te explicamos qué exige el proceso y qué riesgos vemos antes de ofertar.</p></div><div class="esc-g rv"><div class="g2"><div class="g2-h3"></div><div class="g2-h2"></div><div class="g2-h"><span class="g2-k">Licitación pública</span><strong class="g2-t">Pliego de condiciones</strong><div class="g2-s"><b>Requisitos</b><p>Registro de Proveedores del Estado <mark class="m1">activo y con el rubro correcto</mark>.</p><span class="g2-n n1">Un documento que debes tener al día</span></div><div class="g2-s"><b>Plazos y entregas</b><p>Las ofertas se reciben en la <mark class="m2">fecha y hora del cronograma</mark>. Después no se aceptan.</p><span class="g2-n n2">Una fecha que no se puede pasar</span></div><div class="g2-s"><b>Garantías y anexos</b><p>La oferta económica se entrega con la <mark class="m3">garantía de seriedad</mark>, cuando aplique.</p><span class="g2-n n3 g2-r">Riesgo: la fianza toma días en salir</span></div></div></div></div></div></li>
+<!-- Etapa 3: Preparamos -->
+<li class="e3"><div class="b-wrap esc-in"><div class="esc-t rv"><p class="pc-kicker">Etapa 3 de 4</p><h3>Preparamos tu oferta</h3><p>Armamos la oferta técnica y económica. La presentamos cuando tú la apruebas y nos autorizas.</p></div><div class="esc-g rv"><div class="g3"><div class="g3-h g3-a"><span class="g2-k">Sobre A</span><strong class="g2-t">Oferta técnica</strong><ul><li class="f1"><span>Documentación legal</span><i class="c1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li><li class="f2"><span>Documentación financiera</span><i class="c2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li><li class="f3"><span>Experiencia en contratos similares</span><i class="c3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li><li class="f4"><span>Especificaciones y fichas técnicas</span><i class="c4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li></ul></div><div class="g3-h g3-b"><span class="g2-k">Sobre B</span><strong class="g2-t">Oferta económica</strong><ul><li class="f5"><span>Precio de cada ítem</span><i class="c5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li><li class="f6"><span>Total de la oferta</span><i class="c6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li><li class="f7"><span>Garantía de seriedad, cuando aplique</span><i class="c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i></li></ul></div><div class="g3-p"><span class="g3-e" role="img" aria-label="Escudo de Publicola"></span><span><strong>Oferta lista para presentar</strong><small>Solo se presenta cuando tú la apruebas</small></span></div></div></div></div></li>
+<!-- Etapa 4: Seguimiento -->
+<li class="e4 esc-i"><div class="b-wrap esc-in"><div class="esc-t rv"><p class="pc-kicker">Etapa 4 de 4</p><h3>Le damos seguimiento</h3><p>Revisamos los avisos y requerimientos y te informamos cómo avanza el proceso.</p></div><div class="esc-g rv"><div class="g4"><span class="g4-l"></span><ol><li><i class="d1"></i><strong class="h1">Oferta presentada</strong></li><li><i class="d2"></i><strong class="h2">Apertura de ofertas</strong><div class="g4-a a2"><span class="">Aviso</span><b>El acta ya está publicada</b><em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Te informamos</em></div></li><li><i class="d3"></i><strong class="h3">Evaluación</strong><div class="g4-a a3"><span class="g4-q">Requerimiento</span><b>Piden aclarar un documento</b><em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Te informamos</em></div></li><li><i class="d4"></i><strong class="h4">Adjudicación</strong><div class="g4-a a4"><span class="">Aviso</span><b>Publicaron el resultado</b><em><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg>Te informamos</em></div></li></ol></div></div></div></li></ol></section>
+      <!-- 3. FRANJA AZUL: lo que exige el pliego y lo que responde la oferta -->
+      <section class="pc-case pc-section" aria-labelledby="pc-case-title"><div class="b-wrap"><div class="pc-cab rv"><h2 class="pc-section-title" id="pc-case-title">Hacemos que tu oferta responda a lo que exige el pliego.</h2><p class="pc-lead">En procesos de bienes, servicios y obras, cotejamos los requisitos con lo que tu empresa puede cumplir. La oferta define el alcance, el precio y los documentos que respaldan tu propuesta.</p></div>
+<div class="jn"><div class="j-cab"><span>Lo que exige el pliego</span><span>Lo que responde tu oferta</span></div><ol><li><span class="j-l l1">Experiencia en contratos similares</span><i class="j-c k1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r1">Contratos y actas de recepción</span></li><li><span class="j-l l2">Especificaciones técnicas</span><i class="j-c k2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r2">Fichas técnicas y catálogos</span></li><li><span class="j-l l3">Plazo de entrega</span><i class="j-c k3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r3">Cronograma de entrega</span></li><li><span class="j-l l4">Precio de cada ítem</span><i class="j-c k4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r4">Oferta económica completa</span></li></ol></div></div></section>
 
-      <section class="pc-case pc-section" aria-labelledby="pc-case-title">
-        <div class="pc-inner">
-          <div data-enter>
-            <h2 class="pc-section-title" id="pc-case-title">Hacemos que tu oferta responda a lo que exige el pliego.</h2>
-            <p class="pc-lead">En procesos de bienes, servicios y obras, cotejamos los requisitos con lo que tu empresa puede cumplir. La oferta define el alcance, el precio y los documentos que respaldan tu propuesta.</p>
-          </div>
-          <figure class="pc-case-art" data-enter role="img" aria-label="Del pliego con requisitos y plazos a la oferta con alcance, precio y documentos de respaldo">
-            <div class="pc-card-paper" aria-hidden="true"><span class="pc-paper-label">Pliego</span><strong>Qué exige el proceso</strong><div class="pc-lines"></div><div class="pc-card-mark">Requisitos y plazos</div></div>
-            <span class="pc-case-arrow" aria-hidden="true">→</span>
-            <div class="pc-card-paper" aria-hidden="true"><span class="pc-paper-label">Oferta</span><strong>Qué propone tu empresa</strong><div class="pc-card-mark">Alcance, precio y soportes</div><div class="pc-lines pc-lines-short"></div></div>
-          </figure>
-        </div>
-      </section>
+      <!-- 4. GUÍAS -->
+      <section class="pc-guides pc-section" id="pc-guias" aria-labelledby="pc-guides-title"><div class="b-wrap"><div class="pc-cab rv"><h2 class="pc-section-title" id="pc-guides-title">Guías para proveedores del Estado</h2><div><p class="pc-lead">Pon al día tu registro, revisa qué exige un pliego y organiza lo que debes hacer al ganar una licitación.</p><a class="pub-link" href="/recursos/">Ver el centro de guías <span aria-hidden="true">→</span></a></div></div>
+<div class="pc-guide-grid rv"><article class="pc-guide"><p class="pc-kicker">Poner tu empresa al día</p><h3>Cómo actualizar el RPE</h3><p>Comprueba que tus datos, actividades y documentos coincidan con los que figuran en tu registro.</p><a class="pub-link" href="/recursos/actualizar-rpe-republica-dominicana/" aria-label="Leer guía sobre actualizar el RPE">Leer la guía <span aria-hidden="true">→</span></a></article><article class="pc-guide"><p class="pc-kicker">Antes de presentar oferta</p><h3>Qué revisar en el pliego</h3><p>Identifica qué debes cumplir, qué documentos lo prueban y cuánto te costará ejecutar.</p><a class="pub-link" href="/recursos/pliego-de-condiciones-que-revisar-antes-de-ofertar/" aria-label="Leer guía sobre revisar el pliego">Leer la guía <span aria-hidden="true">→</span></a></article><article class="pc-guide"><p class="pc-kicker">Después de la adjudicación</p><h3>Qué hacer cuando ganas una licitación</h3><p>Cómo organizar el paso de la adjudicación a la firma y a la ejecución del contrato.</p><a class="pub-link" href="/recursos/ganaste-licitacion-plazos-firma-garantia/" aria-label="Leer guía sobre adjudicación y firma">Leer la guía <span aria-hidden="true">→</span></a></article></div></div></section>
 
-      <section class="pc-guides pc-section" id="pc-guias" aria-labelledby="pc-guides-title">
-        <div class="pc-inner">
-          <div data-enter>
-            <h2 class="pc-section-title" id="pc-guides-title">Guías de contratación pública</h2>
-            <p class="pc-lead">Pon al día tu registro, revisa qué exige un pliego y organiza lo que debes hacer al ganar una licitación.</p>
-          </div>
-          <div class="pc-guide-grid">
-            <article class="pc-guide" data-enter>
-              <p class="pc-kicker">Poner tu empresa al día</p>
-              <h3>Cómo actualizar el RPE</h3>
-              <p>Comprueba que tus datos, actividades y documentos coincidan con los que figuran en tu registro.</p>
-              <a class="pub-link" href="/recursos/actualizar-rpe-republica-dominicana/" aria-label="Leer guía sobre actualizar el RPE">Leer la guía <span aria-hidden="true">→</span></a>
-            </article>
-            <article class="pc-guide" data-enter style="--pc-delay:75ms">
-              <p class="pc-kicker">Antes de presentar oferta</p>
-              <h3>Qué revisar en el pliego</h3>
-              <p>Identifica qué debes cumplir, qué documentos lo prueban y cuánto te costará ejecutar.</p>
-              <a class="pub-link" href="/recursos/pliego-de-condiciones-que-revisar-antes-de-ofertar/" aria-label="Leer guía sobre revisar el pliego">Leer la guía <span aria-hidden="true">→</span></a>
-            </article>
-            <article class="pc-guide" data-enter style="--pc-delay:150ms">
-              <p class="pc-kicker">Después de la adjudicación</p>
-              <h3>Qué hacer cuando ganas una licitación</h3>
-              <p>Cómo organizar el paso de la adjudicación a la firma y a la ejecución del contrato.</p>
-              <a class="pub-link" href="/recursos/ganaste-licitacion-plazos-firma-garantia/" aria-label="Leer guía sobre adjudicación y firma">Leer la guía <span aria-hidden="true">→</span></a>
-            </article>
-          </div>
-          <a class="pub-link pc-guide-list-link" href="/recursos/">Ver el centro de guías <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <div class="pc-inner pc-end" id="pc-contacto">
-        <div class="pc-end-grid">
-          <section class="pc-contact" data-enter>
-            <h2>Hablemos de tu próxima licitación.</h2>
-            <p>Cuéntanos qué vende tu empresa o comparte el código de la licitación que te interesa.</p>
-            <a class="pub-btn pub-gold" href="/contacto/">Hablar con un abogado <span aria-hidden="true">→</span></a>
-          </section>
-          <section class="pc-client" data-enter>
-            <h2>Acceso a clientes</h2>
-            <p>Si ya contrataste un servicio, podemos habilitar tu cuenta para consultar el Radar y seguir las licitaciones que te interesan.</p>
-            <a class="pub-link" href="/clientes/">Entrar a mi cuenta <span aria-hidden="true">→</span></a>
-          </section>
-        </div>
-      </div>
+      <!-- 5. CIERRE -->
+      <div class="pc-fin" id="pc-contacto"><div class="b-wrap pc-end"><div class="pc-end-grid rv"><section class="pc-contact"><h2>Hablemos de tu próxima licitación.</h2><p>Cuéntanos qué vende tu empresa o comparte el código de la licitación que te interesa.</p><a class="pub-btn pub-gold" href="/contacto/">Hablar con un abogado <span aria-hidden="true">→</span></a></section><section class="pc-client"><h2>Acceso a clientes</h2><p>Si ya contrataste un servicio, podemos habilitar tu cuenta para consultar el Radar y seguir las licitaciones que te interesan.</p><a class="pub-link" href="/clientes/">Entrar a mi cuenta <span aria-hidden="true">→</span></a></section></div></div></div>
     </main>
-  </div>
 </div>
-<footer class="b-pie">
+<footer class="b-pie b-pie-portada">
   <div class="b-wrap b-pie-interior">
     <div class="b-pie-columnas">
       <div class="b-pie-marca">
