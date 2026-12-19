@@ -110,9 +110,10 @@
 #publicola-linea-carrusel .pc-cab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 20px 64px; }
 #publicola-linea-carrusel .pc-cab .pc-lead { margin-top: 0; }
 #publicola-linea-carrusel .pc-cab .pub-link { margin-top: 4px; }
-/* Encabezado centrado de «Un equipo para cada etapa» (José, 19-dic): título grande en oro y la introducción debajo, centrada. */
+/* Encabezado centrado de «Un equipo para cada etapa» (José, 19-dic): título grande en oro y la introducción debajo, centrada.
+   El título va siempre más grande que el de la Etapa 1 (34–58px), y en computadora cabe en una sola línea. */
 #publicola-linea-carrusel .pc-cab-centro { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; }
-#publicola-linea-carrusel .pc-cab-centro .pc-titulo-oro { max-width: none; color: var(--oro); font-size: clamp(30px, 3.6cqw, 52px); line-height: 1.06; }
+#publicola-linea-carrusel .pc-cab-centro .pc-titulo-oro { max-width: none; color: var(--oro); font-size: clamp(38px, 4.9cqw, 70px); line-height: 1.04; }
 #publicola-linea-carrusel .pc-cab-centro .pc-lead { max-width: 64ch; font-size: clamp(16px, 1.6cqw, 19px); }
 #publicola-linea-carrusel .pc-cab-centro .pub-link { margin-top: 0; }
 /* Menos aire alrededor del encabezado centrado (José, 19-dic: «se ve muy vacío, cierra el espacio»):
