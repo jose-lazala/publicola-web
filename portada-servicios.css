@@ -319,6 +319,20 @@
 }
 
 /* Tabletas y celulares */
+/* Sin salto al cargar (José, 19-dic: «aparece arriba y después aparece abajo»). En computadora el título de la
+   izquierda se centra respecto del buscador; antes, el buscador crecía ~190-380 px al llegar las dos licitaciones y el
+   título bajaba. Ahora cada fila tiene un alto fijo (título de la licitación en 2 líneas como máximo, institución en
+   1) y la lista reserva ese alto desde el primer instante, así el título nace ya en su sitio. */
+@container (min-width: 1081px) {
+  #publicola-linea-carrusel .pc-explorador .ir-lista-fila { min-height: 192px; }
+  #publicola-linea-carrusel .pc-explorador .ir-lista-fila h3 { -webkit-line-clamp: 2; }
+  #publicola-linea-carrusel .pc-explorador .ir-entidad { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #publicola-linea-carrusel .pc-explorador .ir-metadatos { flex-wrap: nowrap; min-width: 0; }
+  #publicola-linea-carrusel .pc-explorador .ir-codigo { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  #publicola-linea-carrusel .pc-explorador #lista { min-height: 385px; }
+  /* Toda la zona de resultados reserva también el pie «Ver las … licitaciones», que aparece con la lista. */
+  #publicola-linea-carrusel .pc-explorador .ir-resultados { min-height: 478px; }
+}
 @container (max-width: 1320px) {
   #publicola-linea-carrusel .g2-h { padding: 30px 28px; }
   #publicola-linea-carrusel .g2-n { left: calc(100% + 14px); }
