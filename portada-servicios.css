@@ -112,8 +112,8 @@
 #publicola-linea-carrusel .pc-cab .pub-link { margin-top: 4px; }
 /* Encabezado centrado de «Un equipo para cada etapa» (José, 19-dic): título grande en oro y la introducción debajo, centrada. */
 #publicola-linea-carrusel .pc-cab-centro { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; }
-#publicola-linea-carrusel .pc-cab-centro .pc-titulo-oro { max-width: 15em; color: var(--oro); font-size: clamp(38px, 5.6cqw, 80px); line-height: 1.02; }
-#publicola-linea-carrusel .pc-cab-centro .pc-lead { max-width: 44ch; font-size: clamp(17px, 1.9cqw, 21px); }
+#publicola-linea-carrusel .pc-cab-centro .pc-titulo-oro { max-width: none; color: var(--oro); font-size: clamp(30px, 3.6cqw, 52px); line-height: 1.06; }
+#publicola-linea-carrusel .pc-cab-centro .pc-lead { max-width: 64ch; font-size: clamp(16px, 1.6cqw, 19px); }
 #publicola-linea-carrusel .pc-cab-centro .pub-link { margin-top: 0; }
 
 /* 2. Recorrido: cuatro etapas, cada una con su gráfico */
