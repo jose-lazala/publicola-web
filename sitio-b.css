@@ -5,7 +5,8 @@
 @font-face {
   font-family: "Mona Sans";
   font-style: normal;
-  font-display: swap;
+  /* block (19-dic): con swap, al volver a una página se veía un instante otra letra, más grande, antes de la propia. */
+  font-display: block;
   font-weight: 200 900;
   font-stretch: 75% 125%;
   src: url("/tipografia/mona-sans-latin-wdth-normal.woff2") format("woff2-variations"),
@@ -15,7 +16,8 @@
 @font-face {
   font-family: "Mona Sans";
   font-style: normal;
-  font-display: swap;
+  /* block (19-dic): con swap, al volver a una página se veía un instante otra letra, más grande, antes de la propia. */
+  font-display: block;
   font-weight: 200 900;
   font-stretch: 75% 125%;
   src: url("/tipografia/mona-sans-latin-ext-wdth-normal.woff2") format("woff2-variations"),
