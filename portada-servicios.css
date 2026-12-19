@@ -115,6 +115,11 @@
 #publicola-linea-carrusel .pc-cab-centro .pc-titulo-oro { max-width: none; color: var(--oro); font-size: clamp(30px, 3.6cqw, 52px); line-height: 1.06; }
 #publicola-linea-carrusel .pc-cab-centro .pc-lead { max-width: 64ch; font-size: clamp(16px, 1.6cqw, 19px); }
 #publicola-linea-carrusel .pc-cab-centro .pub-link { margin-top: 0; }
+/* Menos aire alrededor del encabezado centrado (José, 19-dic: «se ve muy vacío, cierra el espacio»):
+   menos espacio arriba del título y entre «Ver todos los servicios» y la Etapa 1. */
+#publicola-linea-carrusel .pc-intro2:has(.pc-cab-centro) { padding-top: clamp(36px, 4cqw, 60px); padding-bottom: 0; }
+#publicola-linea-carrusel .pc-cab-centro { gap: 14px; }
+#publicola-linea-carrusel #pc-asesoria li.e1 .esc-in { padding-top: 20px; }
 
 /* 2. Recorrido: cuatro etapas, cada una con su gráfico */
 #publicola-linea-carrusel .pc-work { background: var(--pc-etapa-1); }
