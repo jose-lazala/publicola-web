@@ -1,0 +1,41 @@
+{
+ "slug": "contrasena-portal-transaccional-recuperar-acceso",
+ "id_externo": "publicola:contrasena-portal-transaccional-recuperar-acceso",
+ "categoria_slug": "guias-para-proveedores",
+ "titulo": "Contraseña del Portal Transaccional: cómo recuperar el acceso",
+ "titulo_seo": "Contraseña del Portal Transaccional: cómo recuperar el acceso",
+ "meta_descripcion": "Si conoces tu usuario y controlas el correo registrado, usa la recuperación de contraseña del portal.",
+ "extracto": "Si conoces tu usuario y controlas el correo registrado, usa la recuperación de contraseña del portal. Si el correo pertenece a alguien que salió de la empresa, tramita la recuperación del acceso o…",
+ "palabra_clave": "recuperar contraseña Portal Transaccional",
+ "alt_imagen": "Contraseña del Portal Transaccional: cómo recuperar el acceso",
+ "contenido_html": "<p>Si conoces tu usuario y controlas el correo registrado, usa la recuperación de contraseña del portal. Si el correo pertenece a alguien que salió de la empresa, tramita la recuperación del acceso o una nueva vinculación por el canal oficial.</p>\n<p>En el aviso a soporte indica la referencia del proceso, la hora del error y el texto del mensaje. Oculta datos personales en las capturas y mantén las contraseñas y los códigos de recuperación fuera del correo.</p>\n\n<h2 id=\"como-funciona-la-recuperacion-de-la-contrasena\">Cómo funciona la recuperación de la contraseña</h2>\n<p>Cuando creas tu usuario, el portal te pide una pregunta de seguridad, que eliges de una lista o defines tú, y su respuesta. Según el <a href=\"https://dgcp.gob.do/wp-content/uploads/page/manual-tecnico-proveedores.pdf\" rel=\"noopener\">manual técnico para proveedores de la DGCP</a>, esa pregunta es la que te permite recuperar la contraseña si la olvidas. Por eso la <a href=\"https://www.dgcp.gob.do/wp-content/uploads/page/mejores-practicas-pt-proveedores.pdf\" rel=\"noopener\">guía de buenas prácticas de la DGCP para proveedores</a> recomienda anotar la pregunta y la respuesta de seguridad.</p>\n<p>Si la recuerdas y tienes acceso al correo que registraste, normalmente puedes resolverlo tú mismo desde la pantalla de acceso del portal.</p>\n\n<h2 id=\"que-hacer-en-cada-caso\">Qué hacer en cada caso</h2>\n<table>\n<thead><tr><th>Tu situación</th><th>Qué hacer</th></tr></thead>\n<tbody>\n<tr><td>Olvidaste la contraseña y recuerdas tu pregunta de seguridad</td><td>Recupérala desde la pantalla de acceso del <a href=\"https://portaltransaccional.gob.do/\" rel=\"noopener\">Portal Transaccional</a>, respondiendo tu pregunta de seguridad.</td></tr>\n<tr><td>No recuerdas la pregunta o la respuesta de seguridad</td><td>Contacta a la Asistencia al Usuario de la DGCP con el nombre de la empresa y tu nombre de usuario.</td></tr>\n<tr><td>No recuerdas tu nombre de usuario</td><td>Contacta a la Asistencia al Usuario de la DGCP y ten a mano el RNC o la cédula del RPE.</td></tr>\n<tr><td>Ya no tienes acceso al correo registrado</td><td>Contacta a la DGCP. Si el usuario no se puede recuperar, crea uno nuevo y pide su vinculación al RPE de la empresa.</td></tr>\n<tr><td>Quien manejaba el usuario ya no trabaja en la empresa</td><td>Crea un usuario nuevo para otra persona y pide la membresía con la carta firmada por el representante de la empresa.</td></tr>\n</tbody>\n</table>\n\n<h2 id=\"si-la-persona-que-tenia-el-acceso-se-fue\">Si la persona que tenía el acceso se fue</h2>\n<p>Este es el caso más delicado, porque el usuario del portal es personal. La empresa no debería depender del usuario de un exempleado. La salida ordenada es que otra persona cree su propio usuario y pida la vinculación al RPE de la empresa, la llamada membresía, con la carta modelo de la DGCP firmada por el representante. El <a href=\"https://www.dgcp.gob.do/wp-content/uploads/page/Reglamento-DGCP-SNCP-01-2026-2.pdf\" rel=\"noopener\">reglamento del RPE, núm. DGCP-SNCP-01-2026</a>, exige que esa solicitud vaya «debidamente firmado» y prevé que se verifique la documentación legal de la representación (artículo 20). Te explicamos los pasos en nuestra guía sobre <a href=\"/recursos/vincular-usuario-portal-transaccional-rpe/\">cómo vincular tu usuario a tu RPE</a>.</p>\n<p>Después, consulta con la DGCP cómo retirar el acceso del usuario anterior, para que nadie ajeno pueda actuar en nombre de tu empresa.</p>\n\n<h2 id=\"como-pedir-ayuda-a-la-dgcp-para-que-te-respondan-rapido\">Cómo pedir ayuda a la DGCP para que te respondan rápido</h2>\n<p>La guía de buenas prácticas de la DGCP explica qué información conviene dar al reportar un problema del portal, para que se genere un ticket de atención:</p>\n<ul>\n<li>Una descripción del problema, con el detalle del error si aparece en pantalla.</li>\n<li>Los pasos que seguiste antes de que se presentara el error.</li>\n<li>El nombre del proveedor.</li>\n<li>Tu nombre de usuario.</li>\n</ul>\n<p>Usa los canales de Asistencia al Usuario que la DGCP publica en su sitio web, y guarda el número de tu caso.</p>\n\n<h2 id=\"no-lo-dejes-para-el-dia-del-cierre\">No lo dejes para el día del cierre</h2>\n<p>Recuperar un acceso o vincular un usuario nuevo puede tomar días, y una oferta presentada después de la hora límite es irrecibible. Si vas a participar en una licitación, entra al portal con anticipación para comprobar que tu usuario funciona. Te explicamos qué pasa con las ofertas tardías en nuestra guía sobre la <a href=\"/recursos/oferta-fuera-de-plazo-irrecibible/\">oferta fuera de plazo</a>.</p>",
+ "destacado": 0,
+ "publicado_en": "2026-12-20T12:30:01+00:00",
+ "actualizado_publico_en": "2026-12-20T12:30:01+00:00",
+ "imagen": {
+  "variantes": {
+   "1200": {
+    "archivo": "4215667285906bdb-1200.webp",
+    "ancho": 1200,
+    "alto": 675
+   },
+   "640": {
+    "archivo": "4215667285906bdb-640.webp",
+    "ancho": 640,
+    "alto": 360
+   },
+   "og": {
+    "archivo": "4215667285906bdb-og.jpg",
+    "ancho": 1200,
+    "alto": 630
+   }
+  },
+  "sha256": {
+   "sha256": "4215667285906bdb53adbe1add995c917482ed1cd4e63e91e0cc7ca4da4fc88b",
+   "formato": "WEBP",
+   "ancho": 1536,
+   "alto": 864
+  }
+ },
+ "numero_version": 1
+}
