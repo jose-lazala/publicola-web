@@ -219,3 +219,6 @@
 @media (max-width: 520px) {
   .ir-explica-bloque { padding: 18px 18px; border-radius: 16px; }
 }
+
+/* Muestra del informe (21-dic-2026) */
+.ir-explica-precio .ir-muestra { display: inline-flex; align-items: center; min-height: 32px; padding: 0 6px; color: var(--azul-luz); font-size: 15px; font-weight: 640; text-underline-offset: 3px; }

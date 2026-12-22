@@ -1,7 +1,7 @@
 /* Portada de servicios de publicola.com.do: diseño aprobado por José el 15-dic-2026.
    Se carga solo en la portada (index.html). Todo está dentro de #publicola-linea-carrusel para no tocar otras páginas.
    Los colores salen de las variables de sitio-b.css; los que allí no existen se definen aquí como variables --pc-*.
-   El buscador (.ir-panel) conserva sus estilos de solicitar-informe/informes.css y vitrina-servicios.css. */
+   Las cuatro etapas están en portada-etapas.css; el buscador, el informe técnico y el cierre, en portada-buscador.css. */
 
 #publicola-linea-carrusel {
   /* Colores propios de la portada (los demás son las variables de sitio-b.css) */
@@ -25,19 +25,12 @@
   --pc-azul-claro: #A2C0FF;
   --pc-etapa-1: #071026;
   --pc-etapa-2: #0A1736;
-  --pc-etapa-1-48: rgba(7, 16, 38, .48);
   --pc-hoja: #F3F6FD;
-  --pc-tinta-papel: #14264A;
   --pc-etiqueta-papel: #38558C;
   --pc-filete-papel: #C5D0E6;
-  --pc-texto-papel: #33466E;
   --pc-resalte: #FFD271;
-  --pc-hoja-azul: #C3D5FF;
-  --pc-sombra-45: rgba(3, 8, 22, .45);
-  --pc-filete-papel-28: rgba(56, 85, 140, .28);
   --pc-visto: #1C7A55;
   --pc-sombra-50: rgba(3, 8, 22, .5);
-  --pc-chip: #D5E1FF;
   --pc-chip-texto: #1B3F9C;
   --pc-verde-oscuro: #17664A;
   --pc-franja-1: #264EB2;
@@ -46,12 +39,7 @@
   --pc-franja-texto: #DCE6FA;
   --pc-guia-borde: #2C416C;
   --pc-guia-fondo: #0C1733;
-  --pc-cierre-borde: #39538E;
-  --pc-cierre-fondo: #0F1B38;
-  --pc-cierre-azul: #1C42A8;
-  --pc-cierre-borde-azul: rgba(160, 190, 255, .4);
   --pc-cierre-texto: #D1DEF5;
-  --pc-azul-luz-35: rgba(143, 176, 255, .35);
   container-type: inline-size;
   min-width: 0;
   overflow-x: clip;
@@ -82,9 +70,9 @@
 #publicola-linea-carrusel .pub-icon svg { width: 100%; height: 100%; }
 #publicola-linea-carrusel .pc-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* 1. Portada: mensajes a la izquierda, buscador a la derecha */
+/* 1. Portada: mensajes a la izquierda, buscador a la derecha (portada-buscador.css) */
 #publicola-linea-carrusel .pc-hero { background: radial-gradient(at 83% 20%, var(--pc-halo-hero), transparent 58%), linear-gradient(135deg, var(--pc-hero-1), var(--pc-hero-2) 65%, var(--pc-hero-3)); border-bottom: 1px solid var(--pc-hero-borde); }
-#publicola-linea-carrusel .pc-frente { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: clamp(28px, 3.4cqw, 48px); padding-block: 36px 44px; }
+#publicola-linea-carrusel .pc-frente { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 3.4cqw, 48px); }
 #publicola-linea-carrusel .pc-stage { display: grid; }
 #publicola-linea-carrusel .pc-intro[hidden] { display: grid !important; visibility: hidden; pointer-events: none; }
 #publicola-linea-carrusel .pc-intro { grid-area: 1 / 1; display: grid; align-content: start; gap: 18px; }
@@ -98,10 +86,6 @@
 #publicola-linea-carrusel .pc-slide-arrows .pub-btn { width: 45px; padding: 0; font-size: 20px; font-weight: 540; }
 #publicola-linea-carrusel .pc-timeline { height: 2px; overflow: hidden; background: var(--pc-linea-fondo); }
 #publicola-linea-carrusel .pc-timeline span { display: block; width: 100%; height: 100%; background: linear-gradient(90deg, var(--azul), var(--pc-azul-claro)); transform: scaleX(0); transform-origin: left center; }
-#publicola-linea-carrusel .pc-buscador { min-width: 0; display: grid; gap: 16px; }
-#publicola-linea-carrusel .pc-buscador-cab h2 { font-size: clamp(25px, 2.05cqw, 30px); letter-spacing: -.04em; }
-#publicola-linea-carrusel .pc-buscador .pc-lead { margin-top: 6px; font-size: 15px; }
-#publicola-linea-carrusel .pc-tools-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* Títulos y textos de sección */
 #publicola-linea-carrusel .pc-section { padding-block: clamp(52px, 7.2cqw, 104px); }
@@ -110,86 +94,18 @@
 #publicola-linea-carrusel .pc-cab { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 20px 64px; }
 #publicola-linea-carrusel .pc-cab .pc-lead { margin-top: 0; }
 #publicola-linea-carrusel .pc-cab .pub-link { margin-top: 4px; }
-/* Encabezado centrado de «Un equipo para cada etapa» (José, 19-dic): título grande (en blanco desde el 19-dic, a pedido de José) y la introducción debajo, centrada.
-   El título va siempre más grande que el de la Etapa 1 (34–58px), y en computadora cabe en una sola línea. */
-#publicola-linea-carrusel .pc-cab-centro { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; text-align: center; }
-#publicola-linea-carrusel .pc-cab-centro .pc-titulo-oro { max-width: none; color: var(--blanco); font-size: clamp(38px, 4.9cqw, 70px); line-height: 1.04; }
-#publicola-linea-carrusel .pc-cab-centro .pc-lead { max-width: 64ch; font-size: clamp(16px, 1.6cqw, 19px); }
-#publicola-linea-carrusel .pc-cab-centro .pub-link { margin-top: 0; }
-/* Menos aire alrededor del encabezado centrado (José, 19-dic: «se ve muy vacío, cierra el espacio»):
-   menos espacio arriba del título y entre «Ver todos los servicios» y la Etapa 1. */
-#publicola-linea-carrusel .pc-intro2:has(.pc-cab-centro) { padding-top: clamp(36px, 4cqw, 60px); padding-bottom: 0; }
-#publicola-linea-carrusel .pc-cab-centro { gap: 14px; }
 #publicola-linea-carrusel #pc-asesoria li.e1 .esc-in { padding-top: 20px; }
 
-/* 2. Recorrido: cuatro etapas, cada una con su gráfico */
+/* 2. Recorrido: cuatro etapas, cada una con su gráfico (portada-etapas.css) */
 #publicola-linea-carrusel .pc-work { background: var(--pc-etapa-1); }
 #publicola-linea-carrusel .pc-intro2 { padding-top: clamp(52px, 7.2cqw, 104px); padding-bottom: clamp(8px, 2cqw, 24px); }
 #publicola-linea-carrusel .esc-in { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); align-items: center; gap: clamp(32px, 6cqw, 88px); padding-block: 64px; }
 #publicola-linea-carrusel .esc-i .esc-t { order: 2; }
 #publicola-linea-carrusel .esc-i .esc-in { grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); }
-#publicola-linea-carrusel .esc-solo .esc-in { grid-template-columns: minmax(0, 1fr); }
 #publicola-linea-carrusel .e2, #publicola-linea-carrusel .e4 { background: var(--pc-etapa-2); }
 #publicola-linea-carrusel .esc-t h3 { font-size: clamp(34px, 4.1cqw, 58px); line-height: 1.02; letter-spacing: -.05em; margin-top: 18px; text-wrap: balance; }
 #publicola-linea-carrusel .esc-t > p:last-child { margin-top: 20px; font-size: 19px; line-height: 1.52; color: var(--pc-apagado); max-width: 30em; }
-#publicola-linea-carrusel .esc-g { position: relative; height: 560px; min-width: 0; }
-
-/* Etapa 1: lista de licitaciones abiertas que se repite */
-#publicola-linea-carrusel .g1 { --h: 112px; position: relative; height: 560px; overflow: hidden; }
-#publicola-linea-carrusel .g1-t li { height: var(--h); padding: 17px 30px 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 3px 20px; line-height: 1.3; }
-#publicola-linea-carrusel .g1-t .ir-categoria { grid-column: 1 / -1; }
-#publicola-linea-carrusel .g1-t strong { font-size: 21px; font-weight: 680; letter-spacing: -.02em; color: var(--blanco); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#publicola-linea-carrusel .g1-i { grid-row: 3; font-size: 15px; color: var(--texto-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#publicola-linea-carrusel .g1-m { grid-row: 2; grid-column: 2; font-size: 19px; font-weight: 660; color: var(--verde); font-variant-numeric: tabular-nums; white-space: nowrap; }
-#publicola-linea-carrusel .g1-s { position: absolute; left: 0; right: 0; height: calc(var(--h) * 2); pointer-events: none; }
-#publicola-linea-carrusel .g1-s1 { top: 0; background: linear-gradient(var(--pc-etapa-1) 8%, var(--pc-etapa-1-48)); }
-#publicola-linea-carrusel .g1-s2 { bottom: 0; background: linear-gradient(var(--pc-etapa-1-48), var(--pc-etapa-1) 92%); }
-#publicola-linea-carrusel .g1-f { position: absolute; left: 0; right: 0; top: calc(var(--h) * 2); height: var(--h); border: 2px solid var(--oro); border-radius: 18px; background: var(--azul-velo); }
-#publicola-linea-carrusel .g1-c { position: absolute; right: 24px; bottom: 0; transform: translateY(50%); display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: var(--oro); color: var(--pc-tinta-oro); font-size: 15px; font-weight: 700; line-height: 1.2; }
-
-/* Etapa 2: el pliego con sus requisitos marcados */
-#publicola-linea-carrusel .g2 { position: absolute; inset: 0 0 -64px 0; overflow: hidden; }
-#publicola-linea-carrusel .g2-h, #publicola-linea-carrusel .g2-h2, #publicola-linea-carrusel .g2-h3 { position: absolute; width: min(480px, calc(100% - 202px)); background: var(--pc-hoja); border-radius: 5px 5px 0 0; }
-#publicola-linea-carrusel .g2-h { left: 0; top: 40px; bottom: 0; padding: 36px 38px; color: var(--pc-tinta-papel); }
-#publicola-linea-carrusel .g2-h2 { left: 20px; top: 20px; bottom: 0; background: var(--azul-etiqueta); }
-#publicola-linea-carrusel .g2-h3 { left: 40px; top: 0; bottom: 0; background: var(--azul-foco); }
-#publicola-linea-carrusel .g2-k { display: block; font: 600 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--pc-etiqueta-papel); }
-#publicola-linea-carrusel .g2-t { display: block; margin-top: 6px; font-size: 33px; font-weight: 760; line-height: 1.05; letter-spacing: -.045em; color: var(--panel-2); }
-#publicola-linea-carrusel .g2-s { position: relative; margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--pc-filete-papel); }
-#publicola-linea-carrusel .g2-s b { font-size: 18px; font-weight: 720; letter-spacing: -.02em; color: var(--panel-2); }
-#publicola-linea-carrusel .g2-s p { margin-top: 5px; font-size: 17px; line-height: 1.5; color: var(--pc-texto-papel); }
-#publicola-linea-carrusel .g2-s mark { color: var(--panel-2); font-weight: 640; background: linear-gradient(var(--pc-resalte), var(--pc-resalte)) no-repeat 0 0 / 100% 100%; padding: 1px 2px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-#publicola-linea-carrusel .g2-n { position: absolute; left: calc(100% + 24px); top: 34px; width: 212px; padding: 13px 16px; border-radius: 12px; background: var(--azul); color: var(--blanco); font-size: 16px; font-weight: 660; line-height: 1.28; }
-#publicola-linea-carrusel .g2-n::before { content: ""; position: absolute; right: 100%; top: 22px; width: 20px; height: 2px; background: var(--azul); }
-#publicola-linea-carrusel .g2-r { background: var(--oro); color: var(--pc-tinta-oro); }
-#publicola-linea-carrusel .g2-r::before { background: var(--oro); }
-
-/* Etapa 3: oferta técnica, oferta económica y escudo */
-#publicola-linea-carrusel .g3-h { position: absolute; border-radius: 6px; color: var(--pc-tinta-papel); padding: 30px 30px 22px; }
-#publicola-linea-carrusel .g3-a { left: 0; top: 0; width: 57%; background: var(--pc-hoja); }
-#publicola-linea-carrusel .g3-b { right: 0; top: 84px; width: 48%; background: var(--pc-hoja-azul); box-shadow: -14px 18px 40px var(--pc-sombra-45); }
-#publicola-linea-carrusel .g3-h ul { margin-top: 20px; }
-#publicola-linea-carrusel .g3-h li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 58px; padding: 9px 0; border-top: 1px solid var(--pc-filete-papel-28); font-size: 17px; font-weight: 620; line-height: 1.25; }
-#publicola-linea-carrusel .g3-a li { padding-right: 20%; }
-#publicola-linea-carrusel .g3-h i { flex: none; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--pc-visto); color: var(--blanco); }
-#publicola-linea-carrusel .g3-p { position: absolute; left: 8%; right: 8%; bottom: 8px; display: flex; align-items: center; gap: 20px; padding: 16px 26px 16px 18px; border-radius: 18px; background: var(--oro); color: var(--pc-tinta-oro); box-shadow: 0 22px 46px var(--pc-sombra-50); }
-#publicola-linea-carrusel .g3-e { flex: none; width: 74px; height: 92px; background: url("/marca/publicola-logo-blanco-v1.png") 0 0 / auto 92px no-repeat; }
-#publicola-linea-carrusel .g3-p strong { display: block; font-size: 25px; font-weight: 760; letter-spacing: -.04em; line-height: 1.1; }
-#publicola-linea-carrusel .g3-p small { display: block; margin-top: 5px; font-size: 16px; font-weight: 520; line-height: 1.3; }
-
-/* Etapa 4: seguimiento del proceso */
-#publicola-linea-carrusel .g4 { position: absolute; inset: 12px 0 0; padding-left: 8px; }
-#publicola-linea-carrusel .g4-l { position: absolute; left: 21px; top: 20px; height: 382px; width: 4px; border-radius: 2px; background: var(--filete-2); overflow: hidden; }
-#publicola-linea-carrusel .g4-l::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--azul), var(--pc-azul-claro)); transform-origin: top; }
-#publicola-linea-carrusel .g4 li { position: relative; height: 148px; padding-left: 66px; }
-#publicola-linea-carrusel .g4 li:first-child { height: 86px; }
-#publicola-linea-carrusel .g4 i { position: absolute; left: 0; top: 4px; width: 30px; height: 30px; border-radius: 50%; background: var(--azul-luz); border: 6px solid var(--pc-etapa-2); }
-#publicola-linea-carrusel .g4 strong { display: block; font-size: 25px; font-weight: 740; letter-spacing: -.035em; line-height: 1.45; color: var(--blanco); }
-#publicola-linea-carrusel .g4-a { display: flex; align-items: center; gap: 14px; max-width: 560px; margin-top: 9px; padding: 14px 18px; border-radius: 14px; background: var(--pc-hoja); color: var(--panel-2); font-size: 17px; line-height: 1.25; }
-#publicola-linea-carrusel .g4-a span { flex: none; padding: 5px 9px; border-radius: 6px; background: var(--pc-chip); color: var(--pc-chip-texto); font: 600 12px/1.3 var(--mono); }
-#publicola-linea-carrusel .g4-a .g4-q { background: var(--oro); color: var(--pc-tinta-oro); }
-#publicola-linea-carrusel .g4-a b { flex: 1 1 0; font-weight: 640; }
-#publicola-linea-carrusel .g4-a em { flex: none; display: inline-flex; align-items: center; gap: 6px; font-style: normal; font-size: 15px; font-weight: 660; color: var(--pc-verde-oscuro); }
+#publicola-linea-carrusel .esc-g { position: relative; min-width: 0; }
 
 /* 3. Franja azul: lo que exige el pliego y lo que responde la oferta */
 #publicola-linea-carrusel .pc-case { background: linear-gradient(120deg, var(--pc-franja-1), var(--pc-franja-2) 62%, var(--pc-franja-3)); }
@@ -216,19 +132,6 @@
 #publicola-linea-carrusel .pc-guide p:not(.pc-kicker) { color: var(--pc-apagado); font-size: 16px; line-height: 1.5; }
 #publicola-linea-carrusel .pc-guide .pub-link { align-self: end; min-height: 38px; }
 
-/* 5. Cierre */
-#publicola-linea-carrusel .pc-fin { background: var(--noche-2); }
-#publicola-linea-carrusel .pc-end { padding-bottom: clamp(40px, 7.2cqw, 104px); }
-#publicola-linea-carrusel .pc-end-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, .85fr); gap: 16px; }
-#publicola-linea-carrusel .pc-contact, #publicola-linea-carrusel .pc-client { display: grid; align-content: start; gap: 16px; min-width: 0; padding: clamp(24px, 3.6cqw, 52px); border: 1px solid var(--pc-cierre-borde); border-radius: 22px; background: var(--pc-cierre-fondo); }
-#publicola-linea-carrusel .pc-contact { background: linear-gradient(130deg, var(--azul), var(--pc-cierre-azul) 70%); border-color: var(--pc-cierre-borde-azul); }
-#publicola-linea-carrusel .pc-end-grid h2 { font-size: clamp(25px, 2.2cqw, 32px); }
-#publicola-linea-carrusel .pc-contact h2 { font-size: clamp(34px, 4.1cqw, 58px); line-height: 1.02; letter-spacing: -.05em; max-width: 11em; }
-#publicola-linea-carrusel .pc-client { align-content: end; }
-#publicola-linea-carrusel .pc-end-grid p { color: var(--pc-cierre-texto); font-size: 16px; }
-#publicola-linea-carrusel .pc-contact p { max-width: 34em; font-size: 18px; color: var(--blanco); }
-#publicola-linea-carrusel .pc-contact .pub-gold { margin-top: 12px; min-height: 52px; padding-inline: 20px; font-size: 16px; }
-
 /* Aparición al bajar: solo donde el navegador sabe animar según el desplazamiento y sin "reducir movimiento".
    Donde no, el contenido se ve normal. */
 @supports (animation-timeline: view()) {
@@ -242,62 +145,9 @@
    data-motion y mantiene .quieta en pausa hasta que el gráfico se ve). Sin eso, cada gráfico se ve completo y quieto. */
 #publicola-linea-carrusel .quieta *, #publicola-linea-carrusel .quieta *::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
-@keyframes g1t { 0%, 30% { transform: translateY(0); } 50%, 80% { transform: translateY(calc(var(--h) * -3)); } 100% { transform: translateY(calc(var(--h) * -6)); } }
-@keyframes g1c { 0% { opacity: 0; transform: translateY(50%) scale(.8); } 5%, 28% { opacity: 1; transform: translateY(50%); } 31%, 50% { opacity: 0; transform: translateY(50%) scale(.8); } 55%, 78% { opacity: 1; transform: translateY(50%); } 81%, 100% { opacity: 0; transform: translateY(50%) scale(.8); } }
-@keyframes g1f { 0% { border-color: var(--pc-azul-luz-35); } 5%, 28% { border-color: var(--oro); } 31%, 50% { border-color: var(--pc-azul-luz-35); } 55%, 78% { border-color: var(--oro); } 81%, 100% { border-color: var(--pc-azul-luz-35); } }
-#publicola-linea-carrusel[data-motion] .g1-t { animation: g1t 9s cubic-bezier(.65, 0, .2, 1) infinite; }
-#publicola-linea-carrusel[data-motion] .g1-c { animation: g1c 9s cubic-bezier(.2, .8, .2, 1) infinite; }
-#publicola-linea-carrusel[data-motion] .g1-f { animation: g1f 9s linear infinite; }
-@keyframes marca { from { background-size: 0% 100%; } }
-@keyframes nota { from { opacity: 0; transform: translateX(-30px); } }
-@keyframes cae { from { opacity: 0; transform: translateY(-30px); } }
-@keyframes visto { from { opacity: 0; transform: scale(0); } }
-@keyframes sello { from { opacity: 0; transform: translateY(44px) scale(.94); } }
-@keyframes escudo { from { opacity: 0; transform: scale(2.2) rotate(-14deg); } }
-@keyframes linea { from { transform: scaleY(0); } }
-@keyframes punto { from { transform: scale(.5); background: var(--filete-2); } }
-@keyframes titulo { from { opacity: .3; } }
-@keyframes aviso { from { opacity: 0; transform: translateX(50px); } }
 @keyframes entra-izq { from { opacity: 0; transform: translateX(-24%); } }
 @keyframes entra-der { from { opacity: 0; transform: translateX(24%); } }
 @keyframes check-fila { from { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
-/* Etapa 2: cada marca y su nota */
-#publicola-linea-carrusel[data-motion] .m1 { animation: marca .5s cubic-bezier(.5, 0, .3, 1) .35s both; }
-#publicola-linea-carrusel[data-motion] .n1 { animation: nota .5s cubic-bezier(.2, .8, .2, 1) .70s both; }
-#publicola-linea-carrusel[data-motion] .m2 { animation: marca .5s cubic-bezier(.5, 0, .3, 1) 1.10s both; }
-#publicola-linea-carrusel[data-motion] .n2 { animation: nota .5s cubic-bezier(.2, .8, .2, 1) 1.45s both; }
-#publicola-linea-carrusel[data-motion] .m3 { animation: marca .5s cubic-bezier(.5, 0, .3, 1) 1.85s both; }
-#publicola-linea-carrusel[data-motion] .n3 { animation: nota .5s cubic-bezier(.2, .8, .2, 1) 2.20s both; }
-/* Etapa 3: cada renglón y su visto */
-#publicola-linea-carrusel[data-motion] .f1 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) .25s both; }
-#publicola-linea-carrusel[data-motion] .c1 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) .53s both; }
-#publicola-linea-carrusel[data-motion] .f2 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) .49s both; }
-#publicola-linea-carrusel[data-motion] .c2 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) .77s both; }
-#publicola-linea-carrusel[data-motion] .f3 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) .73s both; }
-#publicola-linea-carrusel[data-motion] .c3 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) 1.01s both; }
-#publicola-linea-carrusel[data-motion] .f4 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) .97s both; }
-#publicola-linea-carrusel[data-motion] .c4 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) 1.25s both; }
-#publicola-linea-carrusel[data-motion] .f5 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) 1.21s both; }
-#publicola-linea-carrusel[data-motion] .c5 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) 1.49s both; }
-#publicola-linea-carrusel[data-motion] .f6 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) 1.45s both; }
-#publicola-linea-carrusel[data-motion] .c6 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) 1.73s both; }
-#publicola-linea-carrusel[data-motion] .f7 { animation: cae .5s cubic-bezier(.2, .8, .2, 1) 1.69s both; }
-#publicola-linea-carrusel[data-motion] .c7 { animation: visto .35s cubic-bezier(.3, 1.6, .5, 1) 1.97s both; }
-#publicola-linea-carrusel[data-motion] .g3-p { animation: sello .6s cubic-bezier(.2, .8, .2, 1) 2.15s both; }
-#publicola-linea-carrusel[data-motion] .g3-e { animation: escudo .45s cubic-bezier(.2, .8, .2, 1) 2.50s both; }
-/* Etapa 4: la línea baja y cada hito aparece con su aviso */
-#publicola-linea-carrusel[data-motion] .g4-l::after { animation: linea 2.4s cubic-bezier(.45, .1, .5, .95) .2s both; }
-#publicola-linea-carrusel[data-motion] .d1 { animation: punto .4s cubic-bezier(.3, 1.6, .5, 1) .10s both; }
-#publicola-linea-carrusel[data-motion] .h1 { animation: titulo .4s cubic-bezier(.2, .8, .2, 1) .10s both; }
-#publicola-linea-carrusel[data-motion] .d2 { animation: punto .4s cubic-bezier(.3, 1.6, .5, 1) .75s both; }
-#publicola-linea-carrusel[data-motion] .h2 { animation: titulo .4s cubic-bezier(.2, .8, .2, 1) .75s both; }
-#publicola-linea-carrusel[data-motion] .a2 { animation: aviso .55s cubic-bezier(.2, .8, .2, 1) .95s both; }
-#publicola-linea-carrusel[data-motion] .d3 { animation: punto .4s cubic-bezier(.3, 1.6, .5, 1) 1.50s both; }
-#publicola-linea-carrusel[data-motion] .h3 { animation: titulo .4s cubic-bezier(.2, .8, .2, 1) 1.50s both; }
-#publicola-linea-carrusel[data-motion] .a3 { animation: aviso .55s cubic-bezier(.2, .8, .2, 1) 1.70s both; }
-#publicola-linea-carrusel[data-motion] .d4 { animation: punto .4s cubic-bezier(.3, 1.6, .5, 1) 2.25s both; }
-#publicola-linea-carrusel[data-motion] .h4 { animation: titulo .4s cubic-bezier(.2, .8, .2, 1) 2.25s both; }
-#publicola-linea-carrusel[data-motion] .a4 { animation: aviso .55s cubic-bezier(.2, .8, .2, 1) 2.45s both; }
 /* Franja azul: cada fila entra por los lados y se cierra con su visto */
 #publicola-linea-carrusel[data-motion] .l1 { animation: entra-izq .6s cubic-bezier(.2, .8, .2, 1) .20s both; }
 #publicola-linea-carrusel[data-motion] .r1 { animation: entra-der .6s cubic-bezier(.2, .8, .2, 1) .28s both; }
@@ -319,35 +169,6 @@
 }
 
 /* Tabletas y celulares */
-/* Sin salto al cargar (José, 19-dic: «aparece arriba y después aparece abajo»). En computadora el título de la
-   izquierda se centra respecto del buscador; antes, el buscador crecía ~190-380 px al llegar las dos licitaciones y el
-   título bajaba. Ahora cada fila tiene un alto fijo (título de la licitación en 2 líneas como máximo, institución en
-   1) y la lista reserva ese alto desde el primer instante, así el título nace ya en su sitio. */
-@container (min-width: 1081px) {
-  #publicola-linea-carrusel .pc-explorador .ir-lista-fila { min-height: 192px; }
-  #publicola-linea-carrusel .pc-explorador .ir-lista-fila h3 { -webkit-line-clamp: 2; }
-  #publicola-linea-carrusel .pc-explorador .ir-entidad { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  #publicola-linea-carrusel .pc-explorador .ir-metadatos { flex-wrap: nowrap; min-width: 0; }
-  #publicola-linea-carrusel .pc-explorador .ir-codigo { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-  #publicola-linea-carrusel .pc-explorador #lista { min-height: 385px; }
-  /* Toda la zona de resultados reserva también el pie «Ver las … licitaciones», que aparece con la lista. */
-  #publicola-linea-carrusel .pc-explorador .ir-resultados { min-height: 478px; }
-}
-@container (max-width: 1320px) {
-  #publicola-linea-carrusel .g2-h { padding: 30px 28px; }
-  #publicola-linea-carrusel .g2-n { left: calc(100% + 14px); }
-  #publicola-linea-carrusel .g2-s { margin-top: 20px; padding-top: 13px; }
-  #publicola-linea-carrusel .g2-s p { font-size: 16px; }
-  #publicola-linea-carrusel .g3-h { padding: 24px 22px 12px; }
-  #publicola-linea-carrusel .g3 .g2-t { font-size: clamp(24px, 2.15cqw, 28px); }
-  #publicola-linea-carrusel .g3-h li { min-height: 54px; padding: 7px 0; font-size: 16px; }
-  #publicola-linea-carrusel .g3-a li { padding-right: 17%; }
-  #publicola-linea-carrusel .g3-h ul { margin-top: 14px; }
-  #publicola-linea-carrusel .g3-b { top: 60px; }
-  #publicola-linea-carrusel .g3-p { bottom: 74px; padding: 12px 22px 12px 16px; }
-  #publicola-linea-carrusel .g3-e { width: 62px; height: 76px; background-size: auto 76px; }
-  #publicola-linea-carrusel .g3-p strong { font-size: 23px; }
-}
 @container (max-width: 1080px) {
   #publicola-linea-carrusel .pc-frente { grid-template-columns: minmax(0, 1fr); }
   #publicola-linea-carrusel .pc-title { font-size: clamp(41px, 8cqw, 74px); }
@@ -356,55 +177,13 @@
 }
 @container (max-width: 760px) {
   #publicola-linea-carrusel .b-wrap { padding-left: 17px; padding-right: 17px; }
-  #publicola-linea-carrusel .pc-frente { padding-block: 30px 34px; }
-  #publicola-linea-carrusel .pc-tools-actions .pub-btn { width: 100%; }
   #publicola-linea-carrusel .pc-cab { grid-template-columns: minmax(0, 1fr); }
-  #publicola-linea-carrusel .pc-guide-grid, #publicola-linea-carrusel .pc-end-grid { grid-template-columns: minmax(0, 1fr); }
+  #publicola-linea-carrusel .pc-guide-grid { grid-template-columns: minmax(0, 1fr); }
   #publicola-linea-carrusel .pc-guide-grid { margin-top: 28px; gap: 12px; }
   #publicola-linea-carrusel .pc-guide { padding: 20px 18px; }
   #publicola-linea-carrusel .pc-guide h3 { min-height: 0; font-size: 22px; }
   #publicola-linea-carrusel .pc-guide p:not(.pc-kicker) { font-size: 15px; }
   #publicola-linea-carrusel .esc-t > p:last-child { font-size: 17px; }
-  #publicola-linea-carrusel .g1, #publicola-linea-carrusel .e1 .esc-g { height: 460px; }
-  #publicola-linea-carrusel .g1 { --h: 92px; }
-  #publicola-linea-carrusel .g1-t li { padding: 12px 14px 0; gap: 1px 10px; }
-  #publicola-linea-carrusel .g1-t strong { font-size: 16px; grid-column: 1 / -1; }
-  #publicola-linea-carrusel .g1-m { grid-row: 3; font-size: 14px; }
-  #publicola-linea-carrusel .g1-i { font-size: 13px; }
-  #publicola-linea-carrusel .g1-c { font-size: 13px; padding: 7px 12px; right: 14px; }
-  #publicola-linea-carrusel .e2 .esc-g { height: 640px; }
-  #publicola-linea-carrusel .g2 { inset: 0 0 -52px 0; }
-  #publicola-linea-carrusel .g2-h, #publicola-linea-carrusel .g2-h2, #publicola-linea-carrusel .g2-h3 { width: calc(100% - 28px); }
-  #publicola-linea-carrusel .g2-h2 { left: 14px; }
-  #publicola-linea-carrusel .g2-h3 { left: 28px; }
-  #publicola-linea-carrusel .g2-h { padding: 24px 20px; }
-  #publicola-linea-carrusel .g2-t { font-size: 27px; }
-  #publicola-linea-carrusel .g2-s { margin-top: 18px; padding-top: 12px; }
-  #publicola-linea-carrusel .g2-s p { font-size: 16px; }
-  #publicola-linea-carrusel .g2-n { position: relative; display: block; left: 0; top: 0; width: auto; margin-top: 10px; padding: 10px 13px; font-size: 15px; }
-  #publicola-linea-carrusel .g2-n::before { display: none; }
-  #publicola-linea-carrusel .e3 .esc-g { height: auto; }
-  #publicola-linea-carrusel .g3 { display: grid; gap: 12px; }
-  #publicola-linea-carrusel .g3-h, #publicola-linea-carrusel .g3-p { position: relative; inset: auto; width: auto; }
-  #publicola-linea-carrusel .g3-h { padding: 22px 18px 10px; }
-  #publicola-linea-carrusel .g3-b { margin-left: 24px; }
-  #publicola-linea-carrusel .g3-a { margin-right: 24px; }
-  #publicola-linea-carrusel .g3-a li { padding-right: 0; }
-  #publicola-linea-carrusel .g3-h ul { margin-top: 12px; }
-  #publicola-linea-carrusel .g3-h li { min-height: 50px; font-size: 16px; }
-  #publicola-linea-carrusel .g3-p { padding: 14px 16px; gap: 14px; }
-  #publicola-linea-carrusel .g3-e { width: 52px; height: 64px; background-size: auto 64px; }
-  #publicola-linea-carrusel .g3-p strong { font-size: 20px; }
-  #publicola-linea-carrusel .g3-p small { font-size: 14px; }
-  #publicola-linea-carrusel .g4 { padding-left: 0; }
-  #publicola-linea-carrusel .g4-l { left: 13px; height: 362px; }
-  #publicola-linea-carrusel .g4 li { height: 145px; padding-left: 44px; }
-  #publicola-linea-carrusel .g4 li:first-child { height: 72px; }
-  #publicola-linea-carrusel .e4 .esc-g { height: 490px; }
-  #publicola-linea-carrusel .g4 strong { font-size: 21px; }
-  #publicola-linea-carrusel .g4-a { flex-wrap: wrap; gap: 6px 10px; padding: 11px 13px; font-size: 15px; }
-  #publicola-linea-carrusel .g4-a b { flex: 1 1 100%; order: 3; }
-  #publicola-linea-carrusel .g4-a em { margin-left: auto; font-size: 13px; }
   #publicola-linea-carrusel .jn { margin-top: 30px; }
   #publicola-linea-carrusel .j-cab { font-size: 14px; }
   #publicola-linea-carrusel .j-cab span { padding: 0 12px; }

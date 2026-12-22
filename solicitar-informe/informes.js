@@ -43,9 +43,11 @@
       .catch(() => ({disponible:false}));
   servicio.then(datos => {
     if (!datos.disponible || !datos.precio) return;
-    document.querySelectorAll("[data-precio-informe]").forEach(nodo => { nodo.textContent = datos.precio; });
+    document.querySelectorAll("[data-precio-informe]").forEach(nodo => { nodo.textContent = precioCorto(datos.precio); });
     document.querySelectorAll("[data-con-precio]").forEach(nodo => { nodo.hidden = false; });
   });
+
+  function precioCorto(texto) { return String(texto).replace(/\.00$/, ""); }   // «RD$2,000.00» → «RD$2,000»
 
   function elemento(etiqueta, clase, texto) {
     const nodo = document.createElement(etiqueta);
@@ -102,7 +104,8 @@
     const monto = Number(item.monto);
     if (!Number.isFinite(monto)) return "";
     const unidad = {DOP:"RD$", USD:"US$"}[item.moneda] || item.moneda || "";
-    return unidad + " " + monto.toLocaleString("es-DO", {minimumFractionDigits:2, maximumFractionDigits:2});
+    // Sin céntimos y con coma de miles, igual que en la portada.
+    return unidad + (unidad.endsWith("$") ? "" : " ") + Math.floor(monto).toLocaleString("en-US");
   }
 
   function importe(monto) {
@@ -188,7 +191,7 @@
       if (seleccion !== item) return;
       aceptacion = datos.aceptacion;
       id("empresa-texto").textContent = datos.empresa;
-      id("empresa-precio").textContent = datos.precio;
+      id("empresa-precio").textContent = precioCorto(datos.precio);
       id("empresa-acepto").textContent = aceptacion.texto;
       id("empresa-encontrada").hidden = false;
       aviso("");

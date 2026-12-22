@@ -314,6 +314,16 @@ a.b-cita:hover { background: var(--oro-18); color: var(--oro-hover); }
 .b-pie-legal a { color: var(--texto-2); }
 
 
+/* Pie en una sola fila (21-dic-2026): la columna de Contacto se caía a una segunda fila en las páginas interiores */
+@media (min-width: 1081px) { .b-pie-columnas { display: grid; grid-template-columns: 1.5fr 1.05fr 1.2fr .85fr 1.1fr; gap: 40px; } }
+
+/* Seis enlaces en el menú (con «Quiénes somos», 21-dic-2026): en pantallas justas se acercan un poco */
+@media (min-width: 1081px) and (max-width: 1200px) {
+  .b-cabecera-interior { column-gap: 22px; }
+  .b-nav { gap: 0; }
+  .b-nav a { padding-inline: 10px; }
+}
+
 /* Móvil */
 @media (max-width: 1080px) {
   .b-nav { display: none; }
