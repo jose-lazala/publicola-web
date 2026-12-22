@@ -12,9 +12,9 @@
 
 /* ---------- Título e índice del recorrido ---------- */
 #publicola-linea-carrusel .x0 { align-items: end; }
-#publicola-linea-carrusel .x0-n { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 2px solid var(--filete-elevado); }
+#publicola-linea-carrusel .x0-n { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; }
 #publicola-linea-carrusel .x0-n a { position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 0 6px; font-size: 20px; font-weight: 660; letter-spacing: -.02em; color: var(--blanco); text-decoration: none; }
-#publicola-linea-carrusel .x0-n a::before { content: ""; position: absolute; left: 0; top: -2px; width: calc(100% - 20px); height: 2px; background: var(--oro); }
+#publicola-linea-carrusel .x0-n a::before { content: ""; position: absolute; left: 0; top: 0; width: calc(100% - 20px); height: 2px; background: var(--oro); }
 #publicola-linea-carrusel .x0-n a:hover { color: var(--pc-antetitulo); }
 #publicola-linea-carrusel .x0-n b { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--oro); color: var(--oro-tinta); font-size: 16px; }
 
