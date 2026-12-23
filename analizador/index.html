@@ -2,101 +2,12 @@
 <html lang="es-DO">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#050B1E">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Consulta gratis el estado de tu RNC, RPE y certificación MIPYME. Descubre tu actividad registrada y las licitaciones abiertas relacionadas.">
-  <title>Diagnóstico de empresa gratis | Publicola</title>
-  <link rel="canonical" href="https://publicola.com.do/analizador/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Publicola">
-  <meta property="og:title" content="¿Qué le falta a tu empresa para licitar?">
-  <meta property="og:description" content="Consulta el RNC, el RPE y la certificación MIPYME de tu empresa. Encuentra licitaciones abiertas relacionadas con su actividad.">
-  <meta property="og:url" content="https://publicola.com.do/analizador/">
-  <meta property="og:image" content="https://publicola.com.do/marca/og-image-v3.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="../favicon-v3.ico">
-  <link rel="apple-touch-icon" href="../marca/icono-180-v3.png">
-  <link rel="stylesheet" href="./analizador.css?v=6">
-  <script type="module">
-    // La vista de archivo usa los datos publicados y conserva el diseño local.
-    const base = location.protocol === "file:" ? "https://publicola.com.do/analizador/" : import.meta.url;
-    import(new URL("./analizador.js?v=7", base)).catch(() => {
-      const aviso = document.getElementById("aviso");
-      aviso.textContent = "El diagnóstico no cargó. Recarga la página para intentarlo de nuevo.";
-      aviso.hidden = false;
-    });
-  </script>
+  <meta name="robots" content="noindex">
+  <title>Publicola</title>
+  <link rel="canonical" href="https://publicola.com.do/servicios/asesoria-legal-compras-publicas/">
+  <meta http-equiv="refresh" content="0; url=/servicios/asesoria-legal-compras-publicas/">
 </head>
-<body class="a-pagina">
-  <a class="a-salto" href="#contenido">Saltar al contenido</a>
-  <header class="a-cabecera">
-    <div class="a-ancho a-barra">
-      <a class="a-logo" href="https://publicola.com.do/" aria-label="Publicola, ir al inicio">
-        <img src="../marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168">
-      </a>
-      <nav class="a-cabecera-enlaces" aria-label="Principal">
-        <a href="https://publicola.com.do/" class="a-cabecera-enlace">Inicio</a>
-        <a href="https://publicola.com.do/solicitar-informe/" class="a-cabecera-enlace">Explorar licitaciones</a>
-      </nav>
-    </div>
-  </header>
-  <main id="contenido">
-    <section class="a-portada" aria-labelledby="titulo">
-      <div class="a-ancho a-portada-interior">
-        <div class="a-presentacion">
-          <p class="a-ceja">Diagnóstico de empresa gratis</p>
-          <h1 id="titulo"><span>¿Qué le falta a tu empresa</span> <em>para licitar?</em></h1>
-          <p class="a-intro">Revisa tu RNC, tu RPE y tu certificación MIPYME. Descubre cuántas licitaciones abiertas se relacionan con tu actividad.</p>
-        </div>
-        <form id="consulta" class="a-formulario" novalidate>
-          <label for="rnc">RNC de la empresa</label>
-          <p id="rnc-ayuda" class="a-ayuda">Escribe los 9 dígitos de tu RNC.</p>
-          <input id="rnc" inputmode="numeric" autocomplete="off" spellcheck="false"
-            maxlength="24" placeholder="000-00000-0" required aria-describedby="rnc-ayuda aviso">
-          <button id="consultar" class="a-boton" type="submit" disabled>Ver mi diagnóstico</button>
-          <p id="aviso" class="a-aviso" role="status" hidden></p>
-          <p class="a-gratis">Sin crear una cuenta.</p>
-          <noscript><p class="a-aviso">Activa JavaScript para consultar tu RNC.</p></noscript>
-        </form>
-      </div>
-    </section>
-
-    <section id="diagnostico" class="a-resultados" aria-labelledby="titulo-resultado" hidden>
-      <div class="a-ancho a-documento">
-        <header class="a-identidad">
-          <h2 id="titulo-resultado" class="a-ceja" tabindex="-1">Estado de tu empresa</h2>
-          <p id="empresa" class="a-meta"></p>
-        </header>
-        <div class="a-lectura">
-          <p id="resumen-estado" class="a-resumen"></p>
-          <p id="oportunidades" class="a-licitaciones-resumen" hidden></p>
-          <p class="a-meta" id="aviso-licitaciones" role="status" hidden></p>
-          <p class="a-acompanamiento">Nuestro equipo te ayuda a preparar tu empresa para licitar.</p>
-          <a id="enviar-diagnostico" class="a-boton" target="_blank" rel="noopener noreferrer">Envíanos tu diagnóstico por WhatsApp</a>
-        </div>
-
-        <details class="a-detalle" id="datos-consulta">
-          <summary>Ver datos de la consulta</summary>
-          <p id="consultado" class="a-meta"></p>
-          <dl class="a-informe" id="comprobaciones"></dl>
-          <section id="expedientes-consulta" class="a-expedientes" aria-labelledby="titulo-expedientes" hidden>
-            <h3 id="titulo-expedientes">Licitaciones encontradas</h3>
-            <ul id="lista-licitaciones" class="a-procesos"></ul>
-          </section>
-          <a class="a-explorar" href="https://publicola.com.do/solicitar-informe/">Explorar licitaciones en Publicola</a>
-        </details>
-      </div>
-    </section>
-  </main>
-  <footer class="a-pie">
-    <div class="a-ancho a-pie-interior">
-      <p>Publicola · Compras públicas en República Dominicana</p>
-      <nav aria-label="Información">
-        <a href="https://publicola.com.do/fuentes/">Fuentes y metodología</a>
-        <a href="https://publicola.com.do/privacidad/">Privacidad</a>
-      </nav>
-    </div>
-  </footer>
+<body>
+  <p>Esta página cambió. <a href="/servicios/asesoria-legal-compras-publicas/">Continuar</a></p>
 </body>
 </html>
