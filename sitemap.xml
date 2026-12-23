@@ -2,43 +2,54 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://publicola.com.do/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/solicitar-informe/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/licitaciones/equipos-informaticos/</loc>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/compras-y-contrataciones-publicas/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/empresas/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/desarrollo-de-paginas-web/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/asesoria-legal-compras-publicas/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/solicitud-de-documentos/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/creacion-de-empresas/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/modificacion-de-empresas/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/empresa-llc-estados-unidos/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/servicios/eficompras/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/legal/</loc>
@@ -48,12 +59,27 @@
   </url>
   <url>
     <loc>https://publicola.com.do/quienes-somos/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://publicola.com.do/contacto/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
-  <url><loc>https://publicola.com.do/leyes/</loc></url>
-  <url><loc>https://publicola.com.do/leyes/ley-47-25/</loc></url>
-  <url><loc>https://publicola.com.do/leyes/reglamento-52-26/</loc></url>
+  <url>
+    <loc>https://publicola.com.do/leyes/</loc>
+  </url>
+  <url>
+    <loc>https://publicola.com.do/leyes/ley-47-25/</loc>
+  </url>
+  <url>
+    <loc>https://publicola.com.do/leyes/reglamento-52-26/</loc>
+  </url>
+  <url>
+    <loc>https://publicola.com.do/servicios/registro-de-proveedores-del-estado/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://publicola.com.do/preguntas-frecuentes/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>

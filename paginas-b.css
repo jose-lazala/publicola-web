@@ -265,6 +265,16 @@
 .s-lectura { display: grid; grid-template-columns: 260px minmax(0, 720px); gap: 64px; align-items: start; }
 .s-prose ul, .s-prose ol { margin: 0 0 22px; padding-left: 22px; }
 .s-prose li { margin-bottom: 8px; }
+/* 23-dic-2026: los pasos y las listas de las guías llevan sus números y sus viñetas */
+.rec-contenido ul { list-style: disc; }
+.rec-contenido ol { list-style: decimal; }
+.rec-contenido li::marker { color: var(--azul-luz); }
+/* 23-dic-2026: en el teléfono, las tablas de las guías con menos aire entre columnas, para que quepan sin deslizarlas */
+@media (max-width: 480px) {
+  .s-prose .rec-contenido table { font-size: 14.5px; -webkit-hyphens: auto; hyphens: auto; -webkit-hyphenate-limit-before: 5; -webkit-hyphenate-limit-after: 4; hyphenate-limit-chars: 10 5 4; }
+  .s-prose .rec-contenido th, .s-prose .rec-contenido td { padding: 10px 10px 10px 0; }
+  .s-prose .rec-contenido th { font-size: 10.5px; letter-spacing: .03em; }
+}
 .s-prose strong { color: var(--blanco); }
 .s-prose blockquote { margin: 6px 0 28px; padding: 20px 22px; border-radius: 16px; border: 1px solid var(--s-oro-4); background: var(--oro-velo); font-size: 16.5px; color: var(--texto); }
 .s-prose figure { margin: 0 0 26px; }

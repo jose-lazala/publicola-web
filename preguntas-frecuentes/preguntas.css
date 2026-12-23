@@ -1,0 +1,17 @@
+/* Preguntas frecuentes. Usa los estilos del catálogo de servicios y solo añade el índice por temas. */
+.pf-indice {display: flex; flex-wrap: wrap; gap: .5em; margin-top: 1.4em;}
+.pf-indice a {display: inline-flex; align-items: center; min-height: 42px; padding: .35em .95em; border: 1px solid var(--pu-filete); border-radius: 999px; background: #fff; color: var(--pu-texto); font-size: .93em; font-weight: 600; text-decoration: none;}
+.pf-tema {margin-top: clamp(2.1em, 5cqw, 3.6em); scroll-margin-top: 90px;}
+.pf-tema > h2 {font-size: 1.42em; line-height: 1.2; margin-bottom: .6em;}
+.pf-tema details {border-bottom: 1px solid var(--pu-filete); scroll-margin-top: 90px;}
+.pf-tema details:first-of-type {border-top: 1px solid var(--pu-filete);}
+.pf-tema .pu-detailbody ul {margin: 0 0 .55em;}
+.pf-cierre {margin-top: clamp(2.4em, 6cqw, 4em); padding: 1.4em 1.5em; border: 1px solid var(--pu-filete); border-radius: 12px; background: var(--pu-sutil);}
+.pf-cierre p {max-width: 62ch; margin-top: .45em; color: var(--pu-sec);}
+@media (hover: hover) {.pf-indice a:hover {background: var(--pu-sutil); border-color: #a9bde4;}}
+@container (min-width: 860px) {
+  .pf-tema {display: grid; grid-template-columns: minmax(0, .42fr) minmax(0, 1fr); gap: 0 56px;}
+  .pf-tema > h2 {margin: .55em 0 0; max-width: 11em;}
+}
+.pf-tema summary h3 {display: inline; margin: 0; font: inherit; letter-spacing: inherit; color: inherit;}
+.pf-ayuda {margin-top: .7em; padding-left: .9em; border-left: 3px solid var(--pu-filete);}

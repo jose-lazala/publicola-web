@@ -353,7 +353,7 @@ a.b-cita:hover { background: var(--oro-18); color: var(--oro-hover); }
   .b-pie-col, .b-pie-col-ancha { flex: 1 1 140px; }
   .b-pie-legal { margin-top: 40px; }
   .b-pie-col nav { gap: 4px; }
-  .b-pie-col a { min-height: 36px; }
+  .b-pie-col a { min-height: 36px; padding: 5px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
