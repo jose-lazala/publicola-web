@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+
+# Gemini, el asistente de Google, puede leer y citar estas páginas.
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://publicola.com.do/sitemap.xml
 Sitemap: https://publicola.com.do/sitemap-recursos.xml
