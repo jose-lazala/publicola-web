@@ -23,13 +23,6 @@
 .qs .qs-r + h2 { margin-top: 14px; }
 .qs .qs-c { margin: 8px 0 22px; font-weight: 560; color: #8FB0FF; }
 
-/* Presentación ampliada del fundador (26-dic-2026) */
-.qs-b h3 { margin-top: 34px; }
-.qs-b h3 + p { margin-top: 10px; }
-.qs-h { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 36px; }
-.qs-h li { padding-top: 14px; border-top: 1px solid rgba(143, 176, 255, .28); font-size: 17px; line-height: 1.55; }
-.qs-h b { display: block; margin-bottom: 4px; font-weight: 680; color: var(--blanco); }
-
 .qs-g { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 56px; margin-top: 38px; }
 .qs-g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .qs-g p { margin-top: 10px; font-size: 17px; }
@@ -49,7 +42,6 @@
   .qs-a { gap: 24px; }
   .qs-a > div:last-child { padding-top: 0; }
   .qs-b { gap: 28px; }
-  .qs-h { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .qs-b img { height: 420px; }
   .qs-g { gap: 28px; margin-top: 28px; }
   .qs-o .b-btn { width: 100%; }
