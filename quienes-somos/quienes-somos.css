@@ -36,6 +36,8 @@
 .qs-o li a { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; font-size: 17px; }
 .qs .qs-n { margin-top: 14px; font-size: 15px; color: var(--apoyo-2); }
 
+/* La foto acompaña la lectura mientras se baja por el texto */
+@media (min-width: 761px) { .qs-b img { position: sticky; top: 110px; } }
 @media (max-width: 1000px) { .qs-b { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } .qs-b img { height: 400px; } }
 @media (max-width: 760px) {
   .qs-a, .qs-b, .qs-g, .qs-o { grid-template-columns: minmax(0, 1fr); }
