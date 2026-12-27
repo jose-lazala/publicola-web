@@ -1,5 +1,16 @@
 User-agent: *
 Allow: /
+# El buscador de licitaciones crea dos direcciones por cada proceso, y todas
+# muestran la misma página de solicitud. Los buscadores leen solo la principal.
+Disallow: /solicitar-informe/?*ver=
+Disallow: /solicitar-informe/?*solicitar=
+
+# Las redes sociales sí pueden abrir esas direcciones, para que el enlace
+# de una licitación compartida salga con su título y su imagen.
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
+Allow: /
 
 # Gemini, el asistente de Google, puede leer y citar estas páginas.
 User-agent: Google-Extended
