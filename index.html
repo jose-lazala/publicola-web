@@ -28,7 +28,7 @@
   <noscript><style>.bv-hueco, .bv-t, .bv-chips, .pc-slide-arrows { display: none !important; } .bv-sinjs { display: block !important; }</style></noscript>
   <script defer src="/portada-carrusel.js?v=20261222vitrina"></script>
   <script defer src="/portada-buscador.js?v=20261222vitrina"></script>
-  <script defer src="/solicitud.js?v=20261222vitrina"></script>
+  <script defer src="/solicitud.js?v=20261228"></script>
   <!-- Con la sesión abierta, esta portada lleva directo a Mi PUBLICOLA (ver acceso-directo.js). -->
   <style>html.comprobando-sesion body { visibility: hidden; }</style>
   <script src="acceso-directo.js?v=20261010b"></script>
@@ -108,12 +108,12 @@
           </div>
           <div class="pc-buscador" id="pc-licitaciones">
             <!-- El cuadro tiene tres vistas: la lista, el formulario «Quiero participar» y la respuesta (portada-buscador.js y solicitud.js).
-                 Sin JavaScript, la búsqueda abre /solicitar-informe/. -->
+                 Sin JavaScript, la búsqueda abre /contacto/. -->
             <section class="bv" data-buscador aria-label="Licitaciones abiertas">
               <div class="bv-vista" data-vista="lista">
                 <h2>¿Qué vende tu empresa?</h2>
                 <p class="bv-s">Escribe el producto o servicio y mira qué compra el Estado hoy.</p>
-                <form class="bv-caja" action="/solicitar-informe/" method="get" role="search" data-caja><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" maxlength="160" autocomplete="off" enterkeyhint="search" aria-label="Producto o servicio que ofrece tu empresa" placeholder="Ej. limpieza"></label><button type="submit">Ver licitaciones</button></form>
+                <form class="bv-caja" action="/contacto/" method="get" role="search" data-caja><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" maxlength="160" autocomplete="off" enterkeyhint="search" aria-label="Producto o servicio que ofrece tu empresa" placeholder="Ej. limpieza"></label><button type="submit">Ver licitaciones</button></form>
                 <div class="bv-chips" role="group" aria-label="Búsquedas frecuentes"><button type="button" data-busca="Limpieza" aria-pressed="false">Limpieza</button><button type="button" data-busca="Construcción" aria-pressed="false">Construcción</button><button type="button" data-busca="Transporte" aria-pressed="false">Transporte</button><button type="button" data-busca="Seguridad" aria-pressed="false">Seguridad</button></div>
                 <div class="bv-r" data-resultados>
                   <p class="bv-t"><strong data-encabezado>¿Te interesa participar en una?</strong><span data-cuenta role="status">Cargando…</span></p>

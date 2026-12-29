@@ -111,4 +111,8 @@
     });
   }
   for (const form of document.querySelectorAll("form.sol")) preparar(form);
+  // Quien llega desde una licitación (/contacto/?codigo=…) encuentra el código ya escrito.
+  const codigo = (new URLSearchParams(location.search).get("codigo") || "").trim().slice(0, 80);
+  const casilla = document.querySelector('form.sol[data-tipo="contacto"] input[name="codigo"]');
+  if (casilla && codigo && !casilla.value) casilla.value = codigo;
 })();
