@@ -152,6 +152,9 @@
 }
 
 /* Plataforma (28-dic-2026): dos pantallas recortadas */
+#publicola-linea-carrusel .pla-l { grid-template-columns: minmax(0, 1fr); gap: 13px; }
+#publicola-linea-carrusel .pla-l li { font-weight: 450; color: var(--pc-apagado); }
+#publicola-linea-carrusel .pla-l strong { color: #fff; font-weight: 660; }
 #publicola-linea-carrusel .pla-v { margin-top: 30px; }
 #publicola-linea-carrusel .pla-d { position: relative; height: 560px; overflow: hidden; border-radius: 22px; background: linear-gradient(160deg, #2A62F0, #173B9C); }
 #publicola-linea-carrusel .pla-d img { position: absolute; width: 50%; height: auto; border-radius: 16px 16px 0 0; box-shadow: 0 0 0 1px rgba(160, 185, 255, .3), 0 26px 60px -18px rgba(2, 6, 20, .85); }
