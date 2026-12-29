@@ -33,7 +33,8 @@
 .df-ind a { display: grid; grid-template-columns: 2.2em 1fr 22px; align-items: center; gap: 14px; min-height: 62px; padding: 12px 6px; border-bottom: 1px solid var(--l); color: var(--t); text-decoration: none; }
 .df-ind span, .df-c h3 span { color: var(--a); font-weight: 680; }
 .df-ind b { font-size: 20px; font-weight: 640; letter-spacing: -.015em; line-height: 1.3; }
-.df-ind svg { color: var(--a); transform: rotate(90deg); }
+/* Safari necesita el alto escrito: sin él, la flecha crece y separa las filas */
+.df-ind svg { width: 22px; height: 22px; color: var(--a); transform: rotate(90deg); }
 .df-ind a:hover { background: var(--f); }
 .df-c { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 34px 64px; align-items: start; margin-top: 78px; scroll-margin-top: 28px; }
 .df-c h3 { font-size: clamp(27px, 2.6vw, 36px); }
