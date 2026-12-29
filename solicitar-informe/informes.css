@@ -235,3 +235,6 @@
   .ir-hojas { width: 100%; max-width: 440px; margin: 26px auto 0; }
 }
 @media (max-width: 640px) { .ir-hojas-b { width: 100%; } }
+
+/* 28-dic-2026: la explicación va en una sola columna */
+.ir-explica, .ir-explica-bloques { grid-template-columns: minmax(0, 860px); }
