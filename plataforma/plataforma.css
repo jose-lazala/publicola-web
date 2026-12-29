@@ -1,0 +1,43 @@
+/* Página «Plataforma» (28-dic-2026). Los colores salen de las variables de sitio-b.css. */
+.pl { color: var(--texto-2); font-size: 17px; line-height: 1.6; }
+.pl section { padding: clamp(56px, 7vw, 100px) 0; }
+.pl h1 { color: var(--blanco); font: 720 clamp(38px, 4.8vw, 62px)/1.03 var(--fuente); letter-spacing: -.045em; text-wrap: balance; }
+.pl h2 { color: var(--blanco); font: 720 clamp(29px, 3.5vw, 46px)/1.07 var(--fuente); letter-spacing: -.04em; text-wrap: balance; }
+.pl-l { margin-top: 20px; color: var(--azul-luz); font-size: 21px; font-weight: 600; line-height: 1.35; }
+.pl-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 88px); }
+.pl-t p + p { margin-top: 16px; }
+.pl-t { font-size: 18px; }
+.pl-a { background: linear-gradient(180deg, #0D2152 0%, var(--noche) 100%); }
+.pl-b { background: #08132D; }
+.pl-c, .pl-h { background: var(--noche); }
+.pl-f { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 36px clamp(32px, 7vw, 104px); align-items: center; }
+.pl-i { grid-template-columns: minmax(0, 520px) minmax(0, 1fr); }
+.pl-i > figure { order: -1; }
+.pl-k { margin-bottom: 14px; color: var(--oro); font-size: 15px; font-weight: 640; }
+.pl-f > div > p:not(.pl-k) { margin-top: 18px; max-width: 44ch; font-size: 18px; }
+.pl figure { margin: 0; height: 560px; overflow: hidden; border-radius: 22px; background: linear-gradient(160deg, #2A62F0, #173B9C); padding: 40px 0 0; }
+.pl figure img { display: block; width: min(390px, 78%); height: auto; margin: 0 auto; border-radius: 18px 18px 0 0; box-shadow: 0 0 0 1px rgba(160, 185, 255, .28), 0 26px 60px -18px rgba(2, 6, 20, .8); }
+.pl .pl-ent { height: auto; padding-bottom: 40px; }
+.pl .pl-ent img { width: min(340px, 78%); border-radius: 18px; }
+.pl .pl-hoja { background: #DCE5F8; }
+.pl .pl-hoja img { border-radius: 4px 4px 0 0; box-shadow: 0 0 0 1px #C5D0E6, 0 26px 50px -20px rgba(10, 25, 70, .5); }
+.pl dl { margin: 28px 0 0; }
+.pl dl div { padding: 16px 0; border-top: 1px solid var(--filete-2); }
+.pl dt { color: var(--blanco); font-size: 18px; font-weight: 660; }
+.pl dd { margin: 4px 0 0; }
+.pl-z { background: linear-gradient(120deg, #2A62F0, #1C48BE); color: #E9EFFF; }
+.pl-z p { font-size: 18px; }
+.pl-q { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 26px; }
+.pl-oro, .pl-oro:hover { background: var(--oro); color: var(--oro-tinta); }
+.pl-oro:hover { background: var(--oro-hover); }
+.pl-e { color: #fff; font-weight: 640; text-decoration: none; }
+.pl-e:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 860px) {
+  .pl-2, .pl-f, .pl-i { grid-template-columns: minmax(0, 1fr); }
+  .pl-i > figure { order: 0; }
+  .pl figure { height: 440px; padding-top: 28px; border-radius: 18px; }
+  .pl figure img { width: 82%; }
+  .pl .pl-ent { height: auto; padding-bottom: 28px; }
+  .pl .pl-ent img { width: 82%; }
+  .pl .pl-hoja { height: 400px; }
+}
