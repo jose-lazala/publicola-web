@@ -119,10 +119,9 @@
   .df-m li { grid-template-columns: 1fr; padding: 24px 0; }
   .df-m li div { grid-column: 1; }
   .df-comp > div { grid-template-columns: 1fr; gap: 2px; }
-  .df .b-btn { width: 100%; justify-content: center; }
+  .df .b-btn { width: 100%; justify-content: center; height: auto; min-height: 52px; padding: 12px 16px; line-height: 1.25; white-space: normal; text-align: center; }
   .df-hitos { gap: 10px; }
 }
 @media (max-width: 350px) {
-  .df .b-btn { height: auto; min-height: 52px; padding: 12px 16px; line-height: 1.25; white-space: normal; text-align: center; }
   .df-hitos { grid-template-columns: 1fr; }
 }

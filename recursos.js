@@ -2,6 +2,28 @@
    servidor, no guarda nada y no usa servicios externos. Si el archivo no carga, la lista completa sigue ahí. */
 (function () {
   "use strict";
+  // La navegación por categoría también aparece en páginas sin buscador.
+  var categorias = document.querySelector(".rec-categorias");
+  if (categorias) {
+    var actual = categorias.querySelector('[aria-current="page"]');
+    var boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "s-rec-toggle";
+    boton.textContent = actual && actual.textContent.trim() !== "Todas"
+      ? actual.textContent.trim() : "Todas las categorías";
+    boton.setAttribute("aria-expanded", "false");
+    boton.addEventListener("click", function () {
+      boton.setAttribute("aria-expanded", String(boton.getAttribute("aria-expanded") !== "true"));
+    });
+    categorias.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && boton.getAttribute("aria-expanded") === "true" && boton.offsetWidth) {
+        boton.setAttribute("aria-expanded", "false");
+        boton.focus();
+      }
+    });
+    categorias.prepend(boton);
+  }
+
   var campo = document.getElementById("rec-q");
   var rejilla = document.getElementById("rec-rejilla");
   if (!campo || !rejilla) return;
