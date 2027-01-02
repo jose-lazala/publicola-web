@@ -32,23 +32,24 @@
   <!-- Con la sesión abierta, esta portada lleva directo a Mi PUBLICOLA (ver acceso-directo.js). -->
   <style>html.comprobando-sesion body { visibility: hidden; }</style>
   <script src="acceso-directo.js?v=20261010b"></script>
+<script type="module" src="/analitica/inicio.js" data-publicola-analytics></script>
 </head>
 <body>
-<a class="b-salto" href="#contenido">Saltar al contenido</a>
+<a class="b-salto" href="#contenido" data-analytics-id="contenido_link_click_contenido" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">Saltar al contenido</a>
 <header class="b-cabecera">
     <div class="b-wrap b-cabecera-interior">
-      <a class="b-logo" href="/" aria-label="Publicola, ir al inicio"><img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168"></a>
+      <a class="b-logo" href="/" aria-label="Publicola, ir al inicio" data-analytics-id="encabezado_menu_click" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="encabezado"><img src="/marca/publicola-logo-blanco-v1.png" alt="Publicola" width="523" height="168"></a>
       <nav class="b-nav" aria-label="Principal">
-        <a href="/" aria-current="page">Inicio</a>
-        <a href="/servicios/">Servicios</a>
-        <a href="/plataforma/">Plataforma</a>
-        <a href="/recursos/">Guías</a>
-        <a href="/quienes-somos/">Quiénes somos</a>
-        <a href="/contacto/">Contacto</a>
+        <a href="/" aria-current="page" data-analytics-id="menu_menu_click" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Inicio</a>
+        <a href="/servicios/" data-analytics-id="menu_menu_click_servicios" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Servicios</a>
+        <a href="/plataforma/" data-analytics-id="menu_menu_click_plataforma" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Plataforma</a>
+        <a href="/recursos/" data-analytics-id="menu_menu_click_recursos" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Guías</a>
+        <a href="/quienes-somos/" data-analytics-id="menu_menu_click_quienes_somos" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Quiénes somos</a>
+        <a href="/contacto/" data-analytics-id="menu_click_contact_contacto" data-analytics-category="contacto" data-analytics-action="click_contact" data-analytics-location="menu">Contacto</a>
       </nav>
       <div class="b-acciones">
-        <a class="b-btn b-secundario b-acceso-clientes" href="/app/?acceso=entrar"><span class="b-entrar-largo">Acceso a clientes</span><span class="b-entrar-corto">Clientes</span></a>
-        <button class="b-menu" type="button" aria-expanded="false" aria-controls="b-menu-movil">
+        <a class="b-btn b-secundario b-acceso-clientes" href="/app/?acceso=entrar" data-analytics-id="encabezado_menu_click_app" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="encabezado"><span class="b-entrar-largo">Acceso a clientes</span><span class="b-entrar-corto">Clientes</span></a>
+        <button class="b-menu" type="button" aria-expanded="false" aria-controls="b-menu-movil" data-analytics-id="encabezado_menu_click_b_menu_movil" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="encabezado">
           <span class="b-sr">Menú</span>
           <svg class="b-abrir-icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="b-cerrar-icono" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
@@ -56,13 +57,13 @@
       </div>
     </div>
     <nav class="b-nav-movil" id="b-menu-movil" aria-label="Principal en el celular">
-      <a href="/" aria-current="page">Inicio</a>
-      <a href="/servicios/">Servicios</a>
-      <a href="/plataforma/">Plataforma</a>
-      <a href="/recursos/">Guías</a>
-      <a href="/quienes-somos/">Quiénes somos</a>
-      <a href="/contacto/">Contacto</a>
-      <a class="b-btn b-primario" href="/app/?acceso=entrar">Acceso a clientes</a>
+      <a href="/" aria-current="page" data-analytics-id="menu_menu_click_2" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Inicio</a>
+      <a href="/servicios/" data-analytics-id="menu_menu_click_servicios_2" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Servicios</a>
+      <a href="/plataforma/" data-analytics-id="menu_menu_click_plataforma_2" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Plataforma</a>
+      <a href="/recursos/" data-analytics-id="menu_menu_click_recursos_2" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Guías</a>
+      <a href="/quienes-somos/" data-analytics-id="menu_menu_click_quienes_somos_2" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Quiénes somos</a>
+      <a href="/contacto/" data-analytics-id="menu_click_contact_contacto_2" data-analytics-category="contacto" data-analytics-action="click_contact" data-analytics-location="menu">Contacto</a>
+      <a class="b-btn b-primario" href="/app/?acceso=entrar" data-analytics-id="menu_menu_click_app" data-analytics-category="navegacion" data-analytics-action="menu_click" data-analytics-location="menu">Acceso a clientes</a>
     </nav>
   </header>
 <div id="publicola-linea-carrusel">
@@ -77,8 +78,8 @@
                 <h1 class="pc-title" id="pc-slide-asesoria">Hacemos que tu empresa <span>gane más contratos del Estado.</span></h1>
                 <p>Partimos de lo que ya vende tu empresa. Te acercamos licitaciones afines. Cuando eliges una, nuestros abogados revisan el pliego, preparan la oferta y la presentan.</p>
                 <div class="pc-actions">
-                  <a class="pub-btn pub-primary" href="/contacto/"><span>Hablar con un abogado</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
-                  <a class="pub-link" href="#pc-asesoria">Ver cómo trabajamos <span aria-hidden="true">↓</span></a>
+                  <a class="pub-btn pub-primary" href="/contacto/" data-analytics-id="principal_click_contact_contacto" data-analytics-category="contacto" data-analytics-action="click_contact" data-analytics-location="principal"><span>Hablar con un abogado</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
+                  <a class="pub-link" href="#pc-asesoria" data-analytics-id="principal_link_click_pc_asesoria" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="principal">Ver cómo trabajamos <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
               <div class="pc-intro" id="pc-panel-documentos" data-slide="documentos" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-documentos" hidden inert>
@@ -86,8 +87,8 @@
                 <h2 class="pc-title" id="pc-slide-documentos">Mantenemos tus documentos <span>listos para ofertar.</span></h2>
                 <p>Revisamos la vigencia de tus documentos, gestionamos los que te faltan y damos seguimiento a sus renovaciones para que puedas responder a tiempo.</p>
                 <div class="pc-actions">
-                  <a class="pub-btn pub-primary" href="/servicios/solicitud-de-documentos/"><span>Organizar mis documentos</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
-                  <a class="pub-link" href="#pc-guias">Ver guías para tu empresa <span aria-hidden="true">↓</span></a>
+                  <a class="pub-btn pub-primary" href="/servicios/solicitud-de-documentos/" data-analytics-id="principal_click_service_solicitud_de_documentos" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="principal" data-analytics-service="solicitud-de-documentos"><span>Organizar mis documentos</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
+                  <a class="pub-link" href="#pc-guias" data-analytics-id="principal_link_click_pc_guias" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="principal">Ver guías para tu empresa <span aria-hidden="true">↓</span></a>
                 </div>
               </div>
               <div class="pc-intro" id="pc-panel-empresa" data-slide="empresa" role="group" aria-roledescription="diapositiva" aria-labelledby="pc-slide-empresa" hidden inert>
@@ -95,13 +96,13 @@
                 <h2 class="pc-title" id="pc-slide-empresa">Preparamos tu empresa <span>para venderle al Estado.</span></h2>
                 <p>Constituimos o modificamos tu empresa, organizamos tus documentos societarios y gestionamos los registros que correspondan a tu actividad.</p>
                 <div class="pc-actions">
-                  <a class="pub-btn pub-primary" href="/servicios/empresas/"><span>Hablar sobre mi empresa</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
+                  <a class="pub-btn pub-primary" href="/servicios/empresas/" data-analytics-id="principal_click_service_empresas" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="principal" data-analytics-service="empresas"><span>Hablar sobre mi empresa</span><span class="pub-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></span></a>
                 </div>
               </div>
             </div>
             <div class="pc-slide-arrows" role="group" aria-label="Navegar por los servicios">
-              <button type="button" class="pub-btn pub-outline" data-shift="-1" aria-label="Servicio anterior" aria-describedby="pc-carousel-help"><span aria-hidden="true">←</span></button>
-              <button type="button" class="pub-btn pub-outline" data-shift="1" aria-label="Servicio siguiente" aria-describedby="pc-carousel-help"><span aria-hidden="true">→</span></button>
+              <button type="button" class="pub-btn pub-outline" data-shift="-1" aria-label="Servicio anterior" aria-describedby="pc-carousel-help" data-analytics-id="principal_button_click_control" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="principal"><span aria-hidden="true">←</span></button>
+              <button type="button" class="pub-btn pub-outline" data-shift="1" aria-label="Servicio siguiente" aria-describedby="pc-carousel-help" data-analytics-id="principal_button_click_control_2" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="principal"><span aria-hidden="true">→</span></button>
             </div>
             <p class="pc-sr" id="pc-carousel-help">Cambiar de servicio detiene el avance automático.</p>
             <p class="pc-sr" aria-live="polite" aria-atomic="true" data-slide-status></p>
@@ -113,37 +114,37 @@
               <div class="bv-vista" data-vista="lista">
                 <h2>¿Qué vende tu empresa?</h2>
                 <p class="bv-s">Escribe el producto o servicio y mira qué compra el Estado hoy.</p>
-                <form class="bv-caja" action="/contacto/" method="get" role="search" data-caja><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" maxlength="160" autocomplete="off" enterkeyhint="search" aria-label="Producto o servicio que ofrece tu empresa" placeholder="Ej. limpieza"></label><button type="submit">Ver licitaciones</button></form>
-                <div class="bv-chips" role="group" aria-label="Búsquedas frecuentes"><button type="button" data-busca="Limpieza" aria-pressed="false">Limpieza</button><button type="button" data-busca="Construcción" aria-pressed="false">Construcción</button><button type="button" data-busca="Transporte" aria-pressed="false">Transporte</button><button type="button" data-busca="Seguridad" aria-pressed="false">Seguridad</button></div>
-                <div class="bv-r" data-resultados>
+                <form class="bv-caja" action="/contacto/" method="get" role="search" data-caja data-clarity-mask="true" data-analytics-id="buscador_busqueda_busqueda" data-analytics-category="formulario" data-analytics-action="busqueda" data-analytics-location="buscador"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input type="search" name="q" maxlength="160" autocomplete="off" enterkeyhint="search" aria-label="Producto o servicio que ofrece tu empresa" placeholder="Ej. limpieza" data-clarity-mask="true"></label><button type="submit">Ver licitaciones</button></form>
+                <div class="bv-chips" role="group" aria-label="Búsquedas frecuentes"><button type="button" data-busca="Limpieza" aria-pressed="false" data-analytics-id="buscador_button_click_data_busca" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador">Limpieza</button><button type="button" data-busca="Construcción" aria-pressed="false" data-analytics-id="buscador_button_click_data_busca_2" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador">Construcción</button><button type="button" data-busca="Transporte" aria-pressed="false" data-analytics-id="buscador_button_click_data_busca_3" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador">Transporte</button><button type="button" data-busca="Seguridad" aria-pressed="false" data-analytics-id="buscador_button_click_data_busca_4" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador">Seguridad</button></div>
+                <div class="bv-r" data-resultados data-clarity-mask="true">
                   <p class="bv-t"><strong data-encabezado>¿Te interesa participar en una?</strong><span data-cuenta role="status">Cargando…</span></p>
                   <ul data-lista><li class="bv-hueco" aria-hidden="true"><div><i></i><i></i><i></i></div></li><li class="bv-hueco" aria-hidden="true"><div><i></i><i></i><i></i></div></li></ul>
-                  <button type="button" class="bv-mas" data-mas hidden>Ver más licitaciones</button>
+                  <button type="button" class="bv-mas" data-mas hidden data-analytics-id="buscador_button_click_data_mas" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador">Ver más licitaciones</button>
                   <div class="bv-nada" data-nada hidden></div>
                   <p class="bv-sinjs">Escribe qué vendes y toca «Ver licitaciones».</p>
                 </div>
               </div>
-              <div class="bv-vista" data-vista="formulario" hidden>
-                <button type="button" class="bv-volver" data-volver><span aria-hidden="true">←</span> Volver a las licitaciones</button>
+              <div class="bv-vista" data-vista="formulario" hidden data-clarity-mask="true">
+                <button type="button" class="bv-volver" data-volver data-analytics-id="buscador_button_click_data_volver" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador"><span aria-hidden="true">←</span> Volver a las licitaciones</button>
                 <h2 class="bv-h" tabindex="-1">Quieres participar en esta licitación</h2>
                 <div class="bv-el" data-ficha></div>
-                <form class="sol" data-tipo="licitacion" action="mailto:info@publicola.com.do" method="post" enctype="text/plain">
-                <input type="hidden" name="codigo" value="">
-                <label class="sol-c">Nombre de tu empresa<input name="empresa" autocomplete="organization" maxlength="120" required></label>
-                <label class="sol-c">Tu correo<input type="email" name="correo" autocomplete="email" inputmode="email" maxlength="160" required></label>
-                <fieldset><legend>¿Estás inscrito como proveedor del Estado (RPE)?</legend><div class="sol-o"><label><input type="radio" name="rpe" value="si" required><span>Sí</span></label><label><input type="radio" name="rpe" value="no"><span>No</span></label><label><input type="radio" name="rpe" value="no_se"><span>No estoy seguro</span></label></div></fieldset>
-                <label class="sol-ac"><input type="checkbox" name="acepto" value="si" required><span>Acepto la <a href="/privacidad/" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
-                <p class="sol-trampa" aria-hidden="true"><label>No llenes esta casilla<input name="no_llenar" tabindex="-1" autocomplete="off"></label></p>
+                <form class="sol" data-tipo="licitacion" action="mailto:info@publicola.com.do" method="post" enctype="text/plain" data-clarity-mask="true" data-analytics-id="buscador_solicitud_licitacion_solicitud_licitacion" data-analytics-category="formulario" data-analytics-action="solicitud_licitacion" data-analytics-location="buscador">
+                <input type="hidden" name="codigo" value="" data-clarity-mask="true">
+                <label class="sol-c">Nombre de tu empresa<input name="empresa" autocomplete="organization" maxlength="120" required data-clarity-mask="true"></label>
+                <label class="sol-c">Tu correo<input type="email" name="correo" autocomplete="email" inputmode="email" maxlength="160" required data-clarity-mask="true"></label>
+                <fieldset><legend>¿Estás inscrito como proveedor del Estado (RPE)?</legend><div class="sol-o"><label><input type="radio" name="rpe" value="si" required data-clarity-mask="true"><span>Sí</span></label><label><input type="radio" name="rpe" value="no" data-clarity-mask="true"><span>No</span></label><label><input type="radio" name="rpe" value="no_se" data-clarity-mask="true"><span>No estoy seguro</span></label></div></fieldset>
+                <label class="sol-ac"><input type="checkbox" name="acepto" value="si" required data-clarity-mask="true"><span>Acepto la <a href="/privacidad/" target="_blank" rel="noopener" data-analytics-id="buscador_link_click_privacidad" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="buscador">Política de Privacidad</a>.</span></label>
+                <p class="sol-trampa" aria-hidden="true"><label>No llenes esta casilla<input name="no_llenar" tabindex="-1" autocomplete="off" data-clarity-mask="true"></label></p>
                 <p class="sol-e" role="alert" hidden></p>
                 <button type="submit">Enviar</button>
               </form>
                 <p class="bv-nota">Te escribimos por correo para conocer tu empresa y decirte cómo podemos ayudarte a participar. Preguntar no tiene costo.</p>
               </div>
-              <div class="bv-vista bv-ok" data-vista="recibida" hidden>
+              <div class="bv-vista bv-ok" data-vista="recibida" hidden data-clarity-mask="true">
                 <span class="bv-visto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
                 <h2 class="bv-h" tabindex="-1">Recibimos tu solicitud</h2>
-                <p class="bv-lista">Te escribiremos a <b data-correo-recibido></b> para conocer tu empresa y decirte cómo podemos ayudarte a participar.</p>
-                <button type="button" class="bv-mas" data-volver>Volver a las licitaciones</button>
+                <p class="bv-lista">Te escribiremos a <b data-correo-recibido data-clarity-mask="true"></b> para conocer tu empresa y decirte cómo podemos ayudarte a participar.</p>
+                <button type="button" class="bv-mas" data-volver data-analytics-id="buscador_button_click_data_volver_2" data-analytics-category="navegacion" data-analytics-action="button_click" data-analytics-location="buscador">Volver a las licitaciones</button>
               </div>
             </section>
           </div>
@@ -152,9 +153,9 @@
       </section>
 
 <!-- 2. RECORRIDO: una licitación real, de principio a fin (portada-etapas.css). Diseño aprobado por José el 21-dic-2026. -->
-<section class="pc-work" id="pc-asesoria" aria-labelledby="pc-work-title"><div class="b-wrap pc-intro2">
-<div class="pc-cab x0 rv"><h2 class="pc-section-title" id="pc-work-title">Un equipo para cada etapa de tu oferta.</h2><div><p class="pc-lead">Sigue una licitación real de principio a fin, con una empresa y precios de ejemplo.</p><a class="pub-link" href="/servicios/asesoria-legal-compras-publicas/">Ver el servicio completo <span aria-hidden="true">→</span></a></div></div>
-<nav class="x0-n rv" aria-label="Las cuatro etapas"><a href="#etapa-1"><b>1</b>Buscamos</a><a href="#etapa-2"><b>2</b>Revisamos</a><a href="#etapa-3"><b>3</b>Preparamos</a><a href="#etapa-4"><b>4</b>Seguimos</a></nav></div>
+<section class="pc-work" id="pc-asesoria" aria-labelledby="pc-work-title" data-analytics-section="pc_asesoria"><div class="b-wrap pc-intro2">
+<div class="pc-cab x0 rv"><h2 class="pc-section-title" id="pc-work-title">Un equipo para cada etapa de tu oferta.</h2><div><p class="pc-lead">Sigue una licitación real de principio a fin, con una empresa y precios de ejemplo.</p><a class="pub-link" href="/servicios/asesoria-legal-compras-publicas/" data-analytics-id="contenido_click_service_asesoria_legal_compras_publicas" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="contenido" data-analytics-service="asesoria-legal-compras-publicas">Ver el servicio completo <span aria-hidden="true">→</span></a></div></div>
+<nav class="x0-n rv" aria-label="Las cuatro etapas"><a href="#etapa-1" data-analytics-id="contenido_link_click_etapa_1" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido"><b>1</b>Buscamos</a><a href="#etapa-2" data-analytics-id="contenido_link_click_etapa_2" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido"><b>2</b>Revisamos</a><a href="#etapa-3" data-analytics-id="contenido_link_click_etapa_3" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido"><b>3</b>Preparamos</a><a href="#etapa-4" data-analytics-id="contenido_link_click_etapa_4" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido"><b>4</b>Seguimos</a></nav></div>
 <ol>
 <li id="etapa-1" class="e1"><div class="b-wrap esc-in"><div class="esc-t rv"><p class="pc-kicker">Etapa 1 de 4</p><h3>Buscamos licitaciones que encajan con tu empresa</h3><p>Identificamos procesos acordes con tu actividad y capacidad de cumplir. Tú decides en cuáles participar.</p></div>
 <div class="esc-g rv"><div class="x1" role="img" aria-label="Ejemplo con una empresa de uniformes: de las licitaciones abiertas se descartan las que no son de su rubro o superan su capacidad, y se elige la de uniformes de EDENORTE. Es de su rubro, la empresa tiene la certificación MIPYME y le da tiempo."><div class="x1-cab"><span class="x1-emp"><b>Tu empresa</b><i>Uniformes y textiles</i><i>MIPYME</i></span><span class="x1-n"><b class="tira t1" style="--k:8" data-tira-abiertas><i><u>0</u><u>64</u><u>131</u><u>207</u><u>289</u><u>355</u><u>418</u><u>467</u><u>494</u></i></b> licitaciones abiertas</span></div>
@@ -211,35 +212,35 @@
 <div class="jn"><div class="j-cab"><span>Lo que exige el pliego</span><span>Lo que responde tu oferta</span></div><ol><li><span class="j-l l1">Experiencia en contratos similares</span><i class="j-c k1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r1">Contratos y actas de recepción</span></li><li><span class="j-l l2">Especificaciones técnicas</span><i class="j-c k2"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r2">Fichas técnicas y catálogos</span></li><li><span class="j-l l3">Plazo de entrega</span><i class="j-c k3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r3">Cronograma de entrega</span></li><li><span class="j-l l4">Precio de cada ítem</span><i class="j-c k4"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"></path></svg></i><span class="j-r r4">Oferta económica completa</span></li></ol></div></div></section>
 
       <!-- 4. PLATAFORMA: qué hace, sin enseñarlo todo -->
-      <section class="inf" id="plataforma" aria-labelledby="pla-titulo"><div class="b-wrap inf-in">
+      <section class="inf" id="plataforma" aria-labelledby="pla-titulo" data-analytics-section="plataforma"><div class="b-wrap inf-in">
         <div class="rv">
           <p class="pc-kicker">Exclusiva para clientes</p>
           <h2 class="pc-section-title" id="pla-titulo">Conoce la plataforma de Publicola</h2>
           <p class="pc-lead">Tu empresa tiene su propio perfil, donde puedes ver toda su información. Desde ahí sigues el trabajo que hacemos por ti, sin tener que llamar para saber cómo va.</p>
           <ul class="inf-l pla-l"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Licitaciones de lo que vendes.</strong> Con avisos por correo cuando sale una nueva.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Tu oferta, etapa por etapa.</strong> Desde que nos pides participar hasta el resultado.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Tus contratos y tus pagos.</strong> Qué entregaste, qué está en trámite y qué ya cobraste.</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span><strong>Precios que ha pagado el Estado.</strong> Para que ofertes con una referencia.</span></li></ul>
-          <p class="pla-v"><a class="b-btn b-primario b-lg" href="/plataforma/">Ver la plataforma <span aria-hidden="true">→</span></a></p>
+          <p class="pla-v"><a class="b-btn b-primario b-lg" href="/plataforma/" data-analytics-id="contenido_link_click_plataforma" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">Ver la plataforma <span aria-hidden="true">→</span></a></p>
         </div>
         <div class="pla-d rv" aria-hidden="true"><img src="/plataforma/pagos.webp" alt="" width="900" height="1380" loading="lazy"><img src="/plataforma/seguimiento.webp" alt="" width="900" height="1761" loading="lazy"></div>
       </div></section>
 
       <!-- 5. GUÍAS -->
-      <section class="pc-guides pc-section" id="pc-guias" aria-labelledby="pc-guides-title"><div class="b-wrap"><div class="pc-cab rv"><h2 class="pc-section-title" id="pc-guides-title">Guías para proveedores del Estado</h2><div><p class="pc-lead">Aprende a <a href="/recursos/portal-transaccional-compras-que-debes-revisar/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">buscar un proceso de compra en el Portal Transaccional</a>, pon al día tu registro, revisa qué exige un pliego y organiza lo que sigue al ganar una licitación.</p><a class="pub-link" href="/recursos/">Ver el centro de guías <span aria-hidden="true">→</span></a></div></div>
-<div class="pc-guide-grid rv"><article class="pc-guide"><p class="pc-kicker">Poner tu empresa al día</p><h3>Cómo actualizar el RPE</h3><p>Comprueba que tus datos, actividades y documentos coincidan con los que figuran en tu registro.</p><a class="pub-link" href="/recursos/actualizar-rpe-republica-dominicana/" aria-label="Leer guía sobre actualizar el RPE">Leer la guía <span aria-hidden="true">→</span></a></article><article class="pc-guide"><p class="pc-kicker">Antes de presentar oferta</p><h3>Qué revisar en el pliego</h3><p>Identifica qué debes cumplir, qué documentos lo prueban y cuánto te costará ejecutar.</p><a class="pub-link" href="/recursos/pliego-de-condiciones-que-revisar-antes-de-ofertar/" aria-label="Leer guía sobre revisar el pliego">Leer la guía <span aria-hidden="true">→</span></a></article><article class="pc-guide"><p class="pc-kicker">Después de la adjudicación</p><h3>Qué hacer cuando ganas una licitación</h3><p>Cómo organizar el paso de la adjudicación a la firma y a la ejecución del contrato.</p><a class="pub-link" href="/recursos/ganaste-licitacion-plazos-firma-garantia/" aria-label="Leer guía sobre adjudicación y firma">Leer la guía <span aria-hidden="true">→</span></a></article></div></div></section>
+      <section class="pc-guides pc-section" id="pc-guias" aria-labelledby="pc-guides-title" data-analytics-section="pc_guias"><div class="b-wrap"><div class="pc-cab rv"><h2 class="pc-section-title" id="pc-guides-title">Guías para proveedores del Estado</h2><div><p class="pc-lead">Aprende a <a href="/recursos/portal-transaccional-compras-que-debes-revisar/" style="color:inherit;text-decoration:underline;text-underline-offset:3px" data-analytics-id="contenido_link_click_recursos_portal_transaccional_compras_que_debes_revisar" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">buscar un proceso de compra en el Portal Transaccional</a>, pon al día tu registro, revisa qué exige un pliego y organiza lo que sigue al ganar una licitación.</p><a class="pub-link" href="/recursos/" data-analytics-id="contenido_link_click_recursos" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">Ver el centro de guías <span aria-hidden="true">→</span></a></div></div>
+<div class="pc-guide-grid rv"><article class="pc-guide"><p class="pc-kicker">Poner tu empresa al día</p><h3>Cómo actualizar el RPE</h3><p>Comprueba que tus datos, actividades y documentos coincidan con los que figuran en tu registro.</p><a class="pub-link" href="/recursos/actualizar-rpe-republica-dominicana/" aria-label="Leer guía sobre actualizar el RPE" data-analytics-id="contenido_link_click_recursos_actualizar_rpe_republica_dominicana" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">Leer la guía <span aria-hidden="true">→</span></a></article><article class="pc-guide"><p class="pc-kicker">Antes de presentar oferta</p><h3>Qué revisar en el pliego</h3><p>Identifica qué debes cumplir, qué documentos lo prueban y cuánto te costará ejecutar.</p><a class="pub-link" href="/recursos/pliego-de-condiciones-que-revisar-antes-de-ofertar/" aria-label="Leer guía sobre revisar el pliego" data-analytics-id="contenido_link_click_recursos_pliego_de_condiciones_que_revisar_antes_de_ofertar" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">Leer la guía <span aria-hidden="true">→</span></a></article><article class="pc-guide"><p class="pc-kicker">Después de la adjudicación</p><h3>Qué hacer cuando ganas una licitación</h3><p>Cómo organizar el paso de la adjudicación a la firma y a la ejecución del contrato.</p><a class="pub-link" href="/recursos/ganaste-licitacion-plazos-firma-garantia/" aria-label="Leer guía sobre adjudicación y firma" data-analytics-id="contenido_link_click_recursos_ganaste_licitacion_plazos_firma_garantia" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contenido">Leer la guía <span aria-hidden="true">→</span></a></article></div></div></section>
 
       <!-- 6. CIERRE: escribirnos sin salir de la página -->
-      <section class="pc-fin" id="pc-contacto" aria-labelledby="pc-fin-titulo"><div class="b-wrap pc-end">
+      <section class="pc-fin" id="pc-contacto" aria-labelledby="pc-fin-titulo" data-analytics-section="pc_contacto"><div class="b-wrap pc-end">
         <div class="pc-end-t rv">
           <h2 id="pc-fin-titulo">Hablemos de tu próxima licitación.</h2>
           <p>Cuéntanos qué hace tu empresa y te decimos cómo podemos ayudarte.</p>
-          <div class="pc-end-d"><a href="https://wa.me/18297856028" target="_blank" rel="noopener">WhatsApp 829-785-6028</a><a href="mailto:info@publicola.com.do">info@publicola.com.do</a></div>
-          <p class="pc-end-c">¿Ya eres cliente? <a href="/app/?acceso=entrar">Entrar a mi cuenta <span aria-hidden="true">→</span></a></p>
+          <div class="pc-end-d"><a href="https://wa.me/18297856028" target="_blank" rel="noopener" data-analytics-id="contacto_click_whatsapp_whatsapp" data-analytics-category="contacto" data-analytics-action="click_whatsapp" data-analytics-location="contacto">WhatsApp 829-785-6028</a><a href="mailto:info@publicola.com.do" data-analytics-id="contacto_click_email_mailto" data-analytics-category="contacto" data-analytics-action="click_email" data-analytics-location="contacto">info@publicola.com.do</a></div>
+          <p class="pc-end-c">¿Ya eres cliente? <a href="/app/?acceso=entrar" data-analytics-id="contacto_link_click_app" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contacto">Entrar a mi cuenta <span aria-hidden="true">→</span></a></p>
         </div>
-        <div class="pc-end-f"><form class="sol" data-tipo="contacto" action="mailto:info@publicola.com.do" method="post" enctype="text/plain">
-                <label class="sol-c sol-ancho">Qué vende o qué servicio ofrece tu empresa<input name="vende" maxlength="200" required></label>
-                <label class="sol-c sol-ancho">Código de la licitación, si ya tienes una<input name="codigo" maxlength="80" autocomplete="off"></label>
-                <label class="sol-c sol-ancho">Tu correo<input type="email" name="correo" autocomplete="email" inputmode="email" maxlength="160" required></label>
-                <label class="sol-ac"><input type="checkbox" name="acepto" value="si" required><span>Acepto la <a href="/privacidad/" target="_blank" rel="noopener">Política de Privacidad</a>.</span></label>
-                <p class="sol-trampa" aria-hidden="true"><label>No llenes esta casilla<input name="no_llenar" tabindex="-1" autocomplete="off"></label></p>
+        <div class="pc-end-f"><form class="sol" data-tipo="contacto" action="mailto:info@publicola.com.do" method="post" enctype="text/plain" data-clarity-mask="true" data-analytics-id="contacto_solicitud_contacto_solicitud_contacto" data-analytics-category="formulario" data-analytics-action="solicitud_contacto" data-analytics-location="contacto">
+                <label class="sol-c sol-ancho">Qué vende o qué servicio ofrece tu empresa<input name="vende" maxlength="200" required data-clarity-mask="true"></label>
+                <label class="sol-c sol-ancho">Código de la licitación, si ya tienes una<input name="codigo" maxlength="80" autocomplete="off" data-clarity-mask="true"></label>
+                <label class="sol-c sol-ancho">Tu correo<input type="email" name="correo" autocomplete="email" inputmode="email" maxlength="160" required data-clarity-mask="true"></label>
+                <label class="sol-ac"><input type="checkbox" name="acepto" value="si" required data-clarity-mask="true"><span>Acepto la <a href="/privacidad/" target="_blank" rel="noopener" data-analytics-id="contacto_link_click_privacidad" data-analytics-category="navegacion" data-analytics-action="link_click" data-analytics-location="contacto">Política de Privacidad</a>.</span></label>
+                <p class="sol-trampa" aria-hidden="true"><label>No llenes esta casilla<input name="no_llenar" tabindex="-1" autocomplete="off" data-clarity-mask="true"></label></p>
                 <p class="sol-e" role="alert" hidden></p>
                 <button type="submit">Enviar</button>
               </form></div>
@@ -255,25 +256,25 @@
       </div>
       <div class="b-pie-col">
         <h2 id="pie-servicios">Servicios</h2>
-        <nav aria-labelledby="pie-servicios"><a href="/servicios/asesoria-legal-compras-publicas/">Asesoría en licitaciones</a><a href="/servicios/registro-de-proveedores-del-estado/">Registro de Proveedores (RPE)</a><a href="/servicios/compras-y-contrataciones-publicas/">Compras y contrataciones públicas</a><a href="/servicios/solicitud-de-documentos/">Gestión de documentos</a><a href="/servicios/empresas/">Empresas</a><a href="/servicios/">Todos los servicios</a></nav>
+        <nav aria-labelledby="pie-servicios"><a href="/servicios/asesoria-legal-compras-publicas/" data-analytics-id="pie_click_service_asesoria_legal_compras_publicas" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="pie" data-analytics-service="asesoria-legal-compras-publicas">Asesoría en licitaciones</a><a href="/servicios/registro-de-proveedores-del-estado/" data-analytics-id="pie_click_service_registro_de_proveedores_del_estado" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="pie" data-analytics-service="registro-de-proveedores-del-estado">Registro de Proveedores (RPE)</a><a href="/servicios/compras-y-contrataciones-publicas/" data-analytics-id="pie_click_service_compras_y_contrataciones_publicas" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="pie" data-analytics-service="compras-y-contrataciones-publicas">Compras y contrataciones públicas</a><a href="/servicios/solicitud-de-documentos/" data-analytics-id="pie_click_service_solicitud_de_documentos" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="pie" data-analytics-service="solicitud-de-documentos">Gestión de documentos</a><a href="/servicios/empresas/" data-analytics-id="pie_click_service_empresas" data-analytics-category="servicio" data-analytics-action="click_service" data-analytics-location="pie" data-analytics-service="empresas">Empresas</a><a href="/servicios/" data-analytics-id="pie_footer_click_servicios" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Todos los servicios</a></nav>
       </div>
       <div class="b-pie-col">
         <h2 id="pie-publicola">Publicola</h2>
-        <nav aria-labelledby="pie-publicola"><a href="/plataforma/">La plataforma</a><a href="/recursos/">Guías</a><a href="/preguntas-frecuentes/">Preguntas frecuentes</a><a href="/app/?acceso=entrar">Acceso a clientes</a><a href="/fuentes/">Fuentes y metodología</a></nav>
+        <nav aria-labelledby="pie-publicola"><a href="/plataforma/" data-analytics-id="pie_footer_click_plataforma" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">La plataforma</a><a href="/recursos/" data-analytics-id="pie_footer_click_recursos" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Guías</a><a href="/preguntas-frecuentes/" data-analytics-id="pie_footer_click_preguntas_frecuentes" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Preguntas frecuentes</a><a href="/app/?acceso=entrar" data-analytics-id="pie_footer_click_app" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Acceso a clientes</a><a href="/fuentes/" data-analytics-id="pie_footer_click_fuentes" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Fuentes y metodología</a></nav>
       </div>
       <div class="b-pie-col">
         <h2 id="pie-legal">Legal</h2>
-        <nav aria-labelledby="pie-legal"><a href="/legal/">Términos y condiciones</a><a href="/privacidad/">Privacidad</a></nav>
+        <nav aria-labelledby="pie-legal"><a href="/legal/" data-analytics-id="pie_footer_click_legal" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Términos y condiciones</a><a href="/privacidad/" data-analytics-id="pie_footer_click_privacidad" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Privacidad</a></nav>
       </div>
       <div class="b-pie-col b-pie-col-ancha">
         <h2 id="pie-contacto">Contacto</h2>
-        <nav aria-labelledby="pie-contacto"><a href="mailto:info@publicola.com.do">info@publicola.com.do</a><a href="tel:+18297856028">+1 (829) 785-6028</a><a href="https://linkedin.com/company/publicolasrl" rel="noopener">LinkedIn</a><a href="https://instagram.com/publicolard" rel="noopener">Instagram · @publicolard</a></nav>
+        <nav aria-labelledby="pie-contacto"><a href="mailto:info@publicola.com.do" data-analytics-id="pie_click_email_mailto" data-analytics-category="contacto" data-analytics-action="click_email" data-analytics-location="pie">info@publicola.com.do</a><a href="tel:+18297856028" data-analytics-id="pie_click_phone_tel" data-analytics-category="contacto" data-analytics-action="click_phone" data-analytics-location="pie">+1 (829) 785-6028</a><a href="https://linkedin.com/company/publicolasrl" rel="noopener" data-analytics-id="pie_social_click_linkedin" data-analytics-category="redes" data-analytics-action="social_click" data-analytics-location="pie">LinkedIn</a><a href="https://instagram.com/publicolard" rel="noopener" data-analytics-id="pie_social_click_instagram" data-analytics-category="redes" data-analytics-action="social_click" data-analytics-location="pie">Instagram · @publicolard</a></nav>
         <address class="b-pie-direccion">Av. Abraham Lincoln no. 1003, Torre Profesional Biltmore I, Suite 301, Piantini, Santo Domingo</address>
       </div>
     </div>
     <div class="b-pie-legal">
       <p>Publicola es una entidad privada e independiente de asesoría. No está afiliada, patrocinada ni respaldada por la Dirección General de Contrataciones Públicas.</p>
-      <p>Datos de fuentes oficiales · <a href="/fuentes/">Fuentes y metodología</a></p>
+      <p>Datos de fuentes oficiales · <a href="/fuentes/" data-analytics-id="pie_footer_click_fuentes_2" data-analytics-category="navegacion" data-analytics-action="footer_click" data-analytics-location="pie">Fuentes y metodología</a></p>
     </div>
   </div>
 </footer>

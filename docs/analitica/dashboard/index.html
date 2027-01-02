@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Publicola | Analítica web</title>
+<link rel="stylesheet" href="dashboard.css">
+<script defer src="dashboard.js"></script>
+<body>
+<header class="cabecera">
+  <div><span class="marca">PUBLICOLA</span><h1>Analítica web</h1></div>
+  <p class="estado">Datos de demostración</p>
+</header>
+<nav class="indice" aria-label="Paneles"></nav>
+<main>
+  <form class="filtros" aria-label="Filtros del reporte">
+    <label>Período<select name="periodo">
+      <option value="hoy">Hoy</option><option value="ayer">Ayer</option><option value="7">Últimos 7 días</option>
+      <option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option>
+      <option value="mes">Mes actual</option><option value="mesAnterior">Mes anterior</option>
+      <option value="anio">Año actual</option><option value="personalizado">Rango personalizado</option>
+    </select></label>
+    <label hidden>Desde<input name="desde" type="date"></label><label hidden>Hasta<input name="hasta" type="date"></label>
+    <label>Servicio<select name="servicio"></select></label><label>Dispositivo<select name="dispositivo"></select></label>
+    <label>País<select name="pais"></select></label><label>Ciudad<select name="ciudad"></select></label>
+    <label>Fuente<select name="fuente"></select></label><label>Campaña<select name="campana"></select></label>
+    <p class="rango" aria-live="polite"></p>
+  </form>
+  <div id="paneles"></div>
+</main>
+</body>
+</html>

@@ -274,7 +274,7 @@
     p.append(c.monto > 0 ? nodo("b", "", textoMonto(c)) : textoMonto(c), ` · ${textoCierre(c.cierre)}`);
     return p;
   }
-  function fila(c) {
+  function fila(c, posicion) {
     const li = document.createElement("li");
     li.tabIndex = -1;
     const datos = nodo("div");
@@ -283,12 +283,17 @@
     const boton = nodo("button", "bv-pedir", "Quiero participar");
     boton.type = "button";
     boton.setAttribute("aria-label", `Quiero participar en ${c.titulo}`);
+    boton.dataset.analyticsId = "resultados_participar";
+    boton.dataset.analyticsCategory = "contacto";
+    boton.dataset.analyticsAction = "click_contact";
+    boton.dataset.analyticsLocation = "buscador";
+    boton.dataset.analyticsPosition = String(posicion);
     boton.addEventListener("click", () => abrirFormulario(c, boton));
     li.append(datos, boton);
     return li;
   }
   function mostrar(cuantas, enfocar) {
-    const nuevas = filas.slice(mostradas, mostradas + cuantas).map(fila);
+    const nuevas = filas.slice(mostradas, mostradas + cuantas).map((datos, indice) => fila(datos, mostradas + indice + 1));
     lista.append(...nuevas);
     mostradas += nuevas.length;
     mas.hidden = !(mostradas < filas.length || (busqueda && busqueda.hayMas()));
@@ -310,6 +315,10 @@
     cuenta.textContent = "";
     const boton = nodo("button", "bv-pedir", "Escribirnos");
     boton.type = "button";
+    boton.dataset.analyticsId = "buscador_contacto_sin_resultados";
+    boton.dataset.analyticsCategory = "contacto";
+    boton.dataset.analyticsAction = "click_contact";
+    boton.dataset.analyticsLocation = "buscador";
     boton.addEventListener("click", () => {
       const destino = document.getElementById("pc-contacto");
       const campo = destino?.querySelector('[name="vende"]');
@@ -387,6 +396,11 @@
     if (busqueda.hayMas()) return `Más de ${n}`;
     return n === 1 ? "1 encontrada" : `${n} encontradas`;
   }
+  function informarBusqueda(outcome) {
+    cuadro.dispatchEvent(new CustomEvent("publicola:analytics", {
+      bubbles: true, detail: { type: "search", source: "licitaciones", outcome }
+    }));
+  }
   async function buscar(texto) {
     const escrito = texto.trim();
     for (const c of chips) c.setAttribute("aria-pressed", String(plegar(c.dataset.busca) === plegar(escrito)));
@@ -421,10 +435,14 @@
         encontradas = await nueva.traer();
       }
     } catch {
-      if (mio === turno) mensaje("La búsqueda no respondió. Inténtalo otra vez o escríbenos.", escrito);
+      if (mio === turno) {
+        informarBusqueda("error");
+        mensaje("La búsqueda no respondió. Inténtalo otra vez o escríbenos.", escrito);
+      }
       return;
     }
     if (mio !== turno) return;
+    informarBusqueda(encontradas.length ? "resultados" : "vacia");
     if (!encontradas.length) {
       mensaje(`Hoy no hay licitaciones abiertas de «${escrito}». Cuéntanos qué vende tu empresa y te decimos cómo podemos ayudarte.`, escrito);
       return;

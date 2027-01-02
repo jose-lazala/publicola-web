@@ -25,6 +25,9 @@
     const aviso = form.querySelector(".sol-e");
     const rotulo = boton.textContent;
     const desde = performance.now();
+    const informar = (tipo, datos = {}) => form.dispatchEvent(new CustomEvent("publicola:analytics", {
+      bubbles: true, detail: { type: tipo, ...datos }
+    }));
     let clave = nueva();                          // la misma en los reintentos: el servidor no la guarda dos veces
     form.noValidate = true;
 
@@ -53,7 +56,16 @@
       ].filter(Boolean);
       const asunto = d.tipo === "licitacion" ? `Quiero participar: ${d.codigo}` : "Consulta desde la web";
       const a = document.createElement("a");
-      a.href = `mailto:${CORREO}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(lineas.join("\n"))}`;
+      const redactado = "mailto:" + CORREO + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(lineas.join("\n"));
+      a.href = "mailto:" + CORREO;
+      a.dataset.analyticsId = "vitrina_contacto_correo_alternativo";
+      a.dataset.analyticsCategory = "contacto";
+      a.dataset.analyticsAction = "click_email";
+      a.dataset.analyticsLocation = "contacto";
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        location.href = redactado;
+      });
       a.textContent = CORREO;
       return a;
     }
@@ -65,6 +77,7 @@
       if (propio) return;
       const caja = document.createElement("div");
       caja.className = "sol-listo";
+      caja.setAttribute("data-clarity-mask", "true");
       caja.tabIndex = -1;
       const h = document.createElement("h3");
       h.textContent = "Recibimos tu mensaje";
@@ -84,24 +97,46 @@
       limpiar();
       const d = reunir();
       const falta = REVISIONES.find(([campo, vale]) => form.elements[campo] && !vale(d[campo]));
-      if (falta) { avisar(falta[2], falta[0]); return; }
-      if (!d.acepto) { avisar("Para enviarla necesitamos que aceptes la Política de Privacidad.", "acepto"); return; }
+      if (falta) {
+        informar("error", { reason: "validation" });
+        avisar(falta[2], falta[0]);
+        return;
+      }
+      if (!d.acepto) {
+        informar("error", { reason: "validation" });
+        avisar("Para enviarla necesitamos que aceptes la Política de Privacidad.", "acepto");
+        return;
+      }
+      if (!d.no_llenar) informar("submit");
 
       boton.disabled = true;
       boton.textContent = "Enviando…";
       const corte = new AbortController();
       const reloj = setTimeout(() => corte.abort(), ESPERA_MS);
+      let causa = "network";
       try {
         const res = await fetch(DESTINO, {
           method: "POST", credentials: "omit", signal: corte.signal,
           headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(d)
         });
-        if (res.ok) { listo(d); return; }
+        if (res.ok) {
+          if (!d.no_llenar) informar("success", { lead: true });
+          listo(d);
+          return;
+        }
         const detalle = await res.json().then(j => j.detail, () => null);
-        if (res.status === 422 && detalle?.texto) avisar(detalle.texto, detalle.campo);
-        else if (res.status === 429) avisar(["Recibimos varias solicitudes seguidas desde esta conexión. Inténtalo más tarde o escríbenos a ", enlaceCorreo(d), "."]);
-        else throw new Error(String(res.status));
+        if (res.status === 422 && detalle?.texto) {
+          informar("error", { reason: "validation" });
+          avisar(detalle.texto, detalle.campo);
+        } else if (res.status === 429) {
+          informar("error", { reason: "rate_limited" });
+          avisar(["Recibimos varias solicitudes seguidas desde esta conexión. Inténtalo más tarde o escríbenos a ", enlaceCorreo(d), "."]);
+        } else {
+          causa = "server";
+          throw new Error(String(res.status));
+        }
       } catch {
+        informar("error", { reason: causa });
         avisar(["No pudimos enviarla. Inténtalo otra vez o escríbenos a ", enlaceCorreo(d), "; el mensaje sale ya redactado."]);
       } finally {
         clearTimeout(reloj);

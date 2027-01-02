@@ -9,6 +9,10 @@
     var boton = document.createElement("button");
     boton.type = "button";
     boton.className = "s-rec-toggle";
+    boton.dataset.analyticsId = "guias_menu_categorias";
+    boton.dataset.analyticsCategory = "navegacion";
+    boton.dataset.analyticsAction = "menu_click";
+    boton.dataset.analyticsLocation = "menu";
     boton.textContent = actual && actual.textContent.trim() !== "Todas"
       ? actual.textContent.trim() : "Todas las categorías";
     boton.setAttribute("aria-expanded", "false");
@@ -31,6 +35,8 @@
   var original = rejilla.innerHTML;
   var indice = null;
   var cargando = false;
+  var relojBusqueda;
+  var ultimaBusqueda;
   var ocultables = document.querySelectorAll(".rec-destacados, .rec-subtitulo, .rec-paginacion, .rec-categorias");
 
   function normalizar(texto) {
@@ -43,6 +49,10 @@
     var art = document.createElement("a");
     art.className = "s-art";
     art.href = "/recursos/" + a.slug + "/";
+    art.dataset.analyticsId = "resultados_guia";
+    art.dataset.analyticsCategory = "navegacion";
+    art.dataset.analyticsAction = "card_click";
+    art.dataset.analyticsLocation = "buscador";
     var chip = document.createElement("p");
     chip.className = "s-cat"; chip.textContent = a.categoria;
     var h3 = document.createElement("h3"); h3.textContent = a.titulo;
@@ -61,14 +71,19 @@
       rejilla.appendChild(vacio);
       return;
     }
-    resultados.forEach(function (a) { rejilla.appendChild(tarjeta(a)); });
+    resultados.forEach(function (a, indice) {
+      var enlace = tarjeta(a);
+      enlace.dataset.analyticsPosition = String(indice + 1);
+      rejilla.appendChild(enlace);
+    });
   }
 
   function buscar() {
     var consulta = campo.value.trim();
     var vacia = consulta.length === 0;
     ocultables.forEach(function (e) { e.style.display = vacia ? "" : "none"; });
-    if (vacia) { rejilla.innerHTML = original; return; }
+    clearTimeout(relojBusqueda);
+    if (vacia) { ultimaBusqueda = null; rejilla.innerHTML = original; return; }
     if (!indice) return;
     var terminos = normalizar(consulta).split(/\s+/).filter(Boolean);
     var resultados = indice.filter(function (a) {
@@ -76,6 +91,13 @@
       return terminos.every(function (t) { return pajar.indexOf(t) !== -1; });
     });
     mostrar(resultados, consulta);
+    relojBusqueda = setTimeout(function () {
+      if (consulta === ultimaBusqueda) return;
+      ultimaBusqueda = consulta;
+      rejilla.dispatchEvent(new CustomEvent("publicola:analytics", {
+        bubbles: true, detail: { type: "search", source: "guias", outcome: resultados.length ? "resultados" : "vacia" }
+      }));
+    }, 650);
   }
 
   function cargarIndice() {

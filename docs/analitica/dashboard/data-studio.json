@@ -1,0 +1,61 @@
+{
+  "name": "Publicola | Analítica web",
+  "access": "Restringido a personas autorizadas",
+  "edition": "Google Data Studio sin costo",
+  "sources": [
+    { "name": "Web pública", "connector": "Google Analytics", "configuration": "Propiedad GA4 de publicola.com.do", "credential": "Credenciales del lector" },
+    { "name": "Búsqueda orgánica por consulta", "connector": "Search Console", "configuration": "https://publicola.com.do/ · Impresión del sitio · Web" },
+    { "name": "Búsqueda orgánica por URL", "connector": "Search Console", "configuration": "https://publicola.com.do/ · Impresión de URL · Web" },
+    { "name": "Registro comercial agregado", "connector": "Google Sheets", "configuration": "Hoja privada opcional, basada en comercial-agregado.csv" },
+    { "name": "Embudos y niveles de intención", "connector": "Google Sheets", "configuration": "Exportaciones agregadas de Exploraciones de GA4, cuando se necesiten" }
+  ],
+  "filters": {
+    "presets": ["Hoy", "Ayer", "Últimos 7 días", "Últimos 30 días", "Últimos 90 días", "Mes actual", "Mes anterior", "Año actual", "Rango personalizado"],
+    "ga4": ["service_name", "Device category", "Country", "City", "Session source", "Session campaign"],
+    "searchConsole": ["Date", "Page", "Query", "Country", "Device"],
+    "commercial": ["fecha", "servicio", "canal", "campana"],
+    "default": "Últimos 30 días, con comparación al período anterior"
+  },
+  "pages": [
+    {
+      "title": "Resumen ejecutivo",
+      "components": ["Indicadores de usuarios activos, nuevos y recurrentes", "Sesiones, vistas, interacción y rebote", "Prospectos, conversión y clics en WhatsApp", "Serie diaria y comparación con el período anterior"],
+      "calc": ["Prospectos = Event count filtrado por generate_lead", "Intención WhatsApp = Event count filtrado por click_whatsapp", "Conversión = Session key event rate para generate_lead"]
+    },
+    {
+      "title": "Comportamiento",
+      "components": ["Elementos y llamadas a la acción por element_id", "Secciones por section_view", "Distribución de profundidad y tiempo", "Páginas de entrada y salidas", "Vínculos restringidos a Clarity y Exploración de rutas"],
+      "calc": ["Profundidad = sesiones de scroll_depth por umbral", "Tiempo activo de lectura = umbrales active_time, outcome seg_10 a seg_600", "Salidas y rutas = Exploraciones de GA4 o exportación agregada; no inferir secuencias desde totales"]
+    },
+    {
+      "title": "Inteligencia comercial",
+      "components": ["Clasificación de servicios por vistas", "Clasificación por prospectos y por conversión", "Clics por canal e indicadores de formularios", "Distribución por nivel máximo de intención"],
+      "calc": ["Tabla principal por service_name", "Ranking por view_service y generate_lead", "Inicio y aceptación por form_start y form_success", "Categorías excluyentes por máximo nivel observado en una Exploración de usuarios"]
+    },
+    {
+      "title": "Adquisición",
+      "components": ["Fuente/medio y canal de la sesión", "Campañas y cohorte de adquisición", "Clics e interés por campaña"],
+      "calc": ["Google, Instagram, Facebook, LinkedIn, WhatsApp, directo, orgánico y referencia desde dimensiones nativas", "Session manual ad content y Session manual term si hay volumen y valores permitidos", "First user source/medium y Session source/medium, además de first_source y last_source de la vitrina"]
+    },
+    {
+      "title": "Geografía",
+      "components": ["Mapa geográfico de sesiones por país", "Mapa o tabla de provincias/regiones y ciudades", "República Dominicana y contactos por ubicación aproximada"],
+      "calc": ["Country, Region y City nativos de GA4, con la precisión que informe el proveedor"]
+    },
+    {
+      "title": "Dispositivos",
+      "components": ["Celular, computadora y tablet", "Sistema, navegador y resolución", "Contacto y conversión por dispositivo"],
+      "calc": ["Device category, Operating system, Browser y Screen resolution de GA4"]
+    },
+    {
+      "title": "Embudo comercial",
+      "components": ["Visualización de secuencia y abandono", "Tiempo entre etapas y evolución", "Comparación por servicio", "Rutas directas de WhatsApp, correo y teléfono"],
+      "calc": ["Secuencia en GA4 Explore por stage", "Tramos externos verificados en la hoja agregada, en un gráfico aparte", "Exportar únicamente métricas agregadas por período y servicio"]
+    },
+    {
+      "title": "SEO",
+      "components": ["Impresiones, clics, CTR y posición media", "Página y consulta orgánica", "Tendencia y consultas con impresiones altas y CTR bajo"],
+      "calc": ["Impresiones del sitio para consultas, impresiones de URL para páginas", "CTR = clics / impresiones", "Posición media desde Search Console"]
+    }
+  ]
+}

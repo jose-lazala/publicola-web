@@ -1,0 +1,28 @@
+{
+  "stream": {
+    "defaultUri": "https://publicola.com.do",
+    "displayName": "Publicola | Web pública",
+    "timeZone": "America/Santo_Domingo",
+    "enhancedMeasurement": false,
+    "googleSignals": false,
+    "adsPersonalization": false,
+    "retentionMonths": 2,
+    "doNotResetRetentionOnNewActivity": true
+  },
+  "keyEvents": [
+    { "eventName": "generate_lead", "countingMethod": "ONCE_PER_EVENT", "state": "habilitar con la propiedad" },
+    { "eventName": "quote_confirmed", "countingMethod": "ONCE_PER_EVENT", "state": "cuando haya confirmación específica" },
+    { "eventName": "appointment_booked", "countingMethod": "ONCE_PER_EVENT", "state": "cuando haya agenda con confirmación" }
+  ],
+  "eventDimensions": [
+    "element_id", "element_category", "element_location", "service_name", "origin_page",
+    "interaction_type", "outcome", "stage", "lead_band", "first_source", "last_source"
+  ],
+  "eventMetrics": [
+    { "parameter": "scroll_depth", "measurementUnit": "STANDARD" },
+    { "parameter": "engagement_seconds", "measurementUnit": "SECONDS" },
+    { "parameter": "elapsed_seconds", "measurementUnit": "SECONDS" },
+    { "parameter": "session_page_count", "measurementUnit": "STANDARD" },
+    { "parameter": "lead_score", "measurementUnit": "STANDARD" }
+  ]
+}

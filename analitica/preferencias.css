@@ -1,0 +1,40 @@
+.pa-aviso, .pa-dialog {
+  box-sizing: border-box;
+  font: 400 1rem/1.45 system-ui, sans-serif;
+  color: #132844;
+  background: #fff;
+  border: 1px solid #ced8e5;
+  border-radius: 12px;
+  box-shadow: 0 12px 42px #11294425;
+}
+.pa-aviso {
+  position: fixed;
+  inset: auto 1rem max(1rem, env(safe-area-inset-bottom)) auto;
+  width: min(37rem, calc(100% - 2rem));
+  padding: 1rem;
+  z-index: 90;
+}
+.pa-aviso[hidden], .pa-dialog label[hidden] { display: none; }
+.pa-aviso p, .pa-dialog p { margin: 0 0 .75rem; }
+.pa-dialog { width: min(33rem, calc(100% - 2rem)); max-height: calc(100% - 2rem); padding: 1.25rem; }
+.pa-dialog::backdrop { background: #11294465; }
+.pa-dialog .pa-encabezado { display: flex; justify-content: space-between; align-items: start; gap: .75rem; margin-bottom: .75rem; }
+.pa-dialog h2 { color: #132844; font: 700 1.25rem/1.3 system-ui, sans-serif; margin: 0; }
+.pa-dialog label { display: flex; gap: .65rem; align-items: start; padding: .6rem 0; }
+.pa-dialog label input { width: 1.15rem; height: 1.15rem; margin: .12rem 0 0; accent-color: #163b62; }
+.pa-dialog small { display: block; color: #3e5269; }
+.pa-botones { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; flex-wrap: wrap; padding-top: .25rem; }
+.pa-botones button, .pa-cerrar {
+  min-height: 44px;
+  padding: .35rem .75rem;
+  border: 1px solid #9eafc0;
+  border-radius: 6px;
+  background: #fff;
+  color: #193956;
+  font: 600 .875rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.pa-botones button[data-aceptar] { color: #fff; background: #15395e; border-color: #15395e; }
+.pa-dialog a { color: #164777; text-decoration: underline; }
+.pa-preferencias { background: transparent; border: 0; padding: .45rem .75rem; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.pa-aviso button:focus-visible, .pa-dialog :focus-visible, .pa-preferencias:focus-visible { outline: 3px solid #aa6700; outline-offset: 2px; }
